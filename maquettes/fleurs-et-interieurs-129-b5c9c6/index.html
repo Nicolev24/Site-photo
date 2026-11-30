@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fleurs et Intérieurs — fleurs séchées et décoration florale à Jurbise</title>
+<meta name="description" content="Fleurs et Intérieurs, Marie, Jurbise : compositions en fleurs séchées et décoration florale sur mesure pour vos évènements.">
+<style>@font-face{font-family:"Cormorant Garamond";src:url("/maquettes/polices/cormorant-garamond.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url("/maquettes/polices/cormorant-garamond-italic.woff2") format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Manrope";src:url("/maquettes/polices/manrope.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+
+:root{
+  --terre:#53453c;      /* principale : le brun de son site */
+  --peche:#f0c7ae;      /* accent : le rond de son logo */
+  --peche-clair:#f8e6da;
+  --creme:#fbf7f2;      /* neutre clair */
+  --taupe:#7a5f4f;      /* neutre foncé, texte secondaire (AA sur crème) */
+  --filet:#e6d6ca;
+  --r:2px;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;--s8:128px;
+  --titre:"Cormorant Garamond",serif;
+  --texte:"Manrope",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--terre);font-family:var(--texte);font-size:17px;line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--terre);outline-offset:3px}
+h1,h2,h3{font-family:var(--titre);font-weight:500;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+.wrap{width:min(1180px,100% - 2*var(--s3));margin-inline:auto}
+
+/* bandeau maquette */
+.maquette{background:var(--terre);color:var(--creme);font-size:13px;text-align:center;padding:6px var(--s2);letter-spacing:.02em}
+
+/* en-tête */
+header{position:sticky;top:0;z-index:20;background:rgba(251,247,242,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--filet)}
+.entete{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);min-height:72px}
+.marque{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marque img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.marque span{font-family:"Courier New",ui-monospace,monospace;font-size:15px;letter-spacing:.02em}
+nav ul{list-style:none;display:flex;gap:var(--s4);margin:0;padding:0}
+nav a{text-decoration:none;font-size:15px;padding:12px 0;background:linear-gradient(var(--terre),var(--terre)) left calc(100% - 6px)/0 1px no-repeat;transition:background-size .35s ease}
+nav a:hover{background-size:100% 1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 var(--s3);border-radius:var(--r);background:var(--terre);color:var(--creme);text-decoration:none;font-size:15px;font-weight:600;letter-spacing:.02em;border:1px solid var(--terre);transition:background .3s ease,color .3s ease,transform .3s ease}
+.btn:hover{background:transparent;color:var(--terre)}
+.lien{display:inline-flex;align-items:center;min-height:48px;font-weight:600;font-size:15px;text-decoration:underline;text-decoration-color:var(--peche);text-decoration-thickness:2px;text-underline-offset:6px;transition:text-decoration-color .3s}
+.lien:hover{text-decoration-color:var(--terre)}
+@media (max-width:859px){nav,.entete .btn{display:none}}
+
+/* ouverture */
+.ouverture{padding:var(--s5) 0 var(--s6);position:relative}
+.ouverture .wrap{display:grid;gap:var(--s5);align-items:center}
+.etiquette{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe);margin-bottom:var(--s3)}
+.ouverture h1{font-size:clamp(2.6rem,7vw,5.4rem);line-height:1;animation:monte 1.2s cubic-bezier(.2,.7,.2,1) both}
+.ouverture h1 em{font-style:italic;color:var(--taupe)}
+.chapo{max-width:34ch;margin-top:var(--s3);font-size:18px;animation:monte 1.2s .2s cubic-bezier(.2,.7,.2,1) both}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:center;margin-top:var(--s4);animation:monte 1.2s .35s cubic-bezier(.2,.7,.2,1) both}
+.arche-zone{position:relative;justify-self:center;width:min(440px,100%)}
+.arche-zone::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:var(--peche);right:-12%;top:-6%;z-index:0}
+.arche{position:relative;z-index:1;border-radius:999px 999px var(--r) var(--r);overflow:hidden;aspect-ratio:3/4;animation:devoile 1.6s .1s cubic-bezier(.6,0,.2,1) both}
+.arche img{width:100%;height:100%;object-fit:cover;animation:zoom 3.2s cubic-bezier(.2,.7,.2,1) both}
+.note{font-family:var(--titre);font-style:italic;font-size:19px;line-height:1.3;color:var(--taupe);margin-top:var(--s2)}
+.arche-zone .note{position:relative;z-index:1;padding-left:var(--s4);border-left:1px solid var(--filet)}
+@media (min-width:860px){
+  .ouverture{padding:var(--s7) 0 var(--s8)}
+  .ouverture .wrap{grid-template-columns:1.15fr .85fr;gap:var(--s7)}
+  .arche-zone{justify-self:end}
+}
+
+/* occasions */
+.occasions{padding:var(--s7) 0;border-top:1px solid var(--filet)}
+.occasions h2{font-size:clamp(2.2rem,5vw,3.8rem);max-width:16ch}
+.occ{display:grid;gap:var(--s5);margin-top:var(--s6)}
+.occ article{display:grid;gap:var(--s2);padding-top:var(--s3);border-top:1px solid var(--terre)}
+.occ h3{font-size:clamp(1.7rem,3vw,2.2rem)}
+.occ p{max-width:42ch}
+.occ .mots{font-family:var(--titre);font-style:italic;font-size:20px;color:var(--taupe)}
+@media (min-width:860px){
+  .occ{grid-template-columns:1fr 1fr 1fr;gap:var(--s5)}
+  .occ article:nth-child(2){margin-top:var(--s7)}
+  .occ article:nth-child(3){margin-top:var(--s5)}
+}
+
+/* bandeau mariage */
+.mariage{position:relative;margin:0 0 var(--s7)}
+.mariage figure{margin:0}
+.mariage .cadre{overflow:hidden;aspect-ratio:4/3}
+.mariage img{width:100%;height:100%;object-fit:cover;object-position:40% 40%}
+.mariage figcaption{padding:var(--s3) 0 0}
+.mariage blockquote{margin:0;font-family:var(--titre);font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.2;max-width:28ch;text-wrap:balance}
+@media (min-width:860px){
+  .mariage .cadre{aspect-ratio:21/9}
+  .mariage figcaption{position:absolute;right:var(--s5);bottom:calc(-1*var(--s6));background:var(--creme);padding:var(--s4) var(--s5);max-width:540px}
+  .mariage{margin-bottom:var(--s8)}
+}
+
+/* herbier */
+.herbier{padding:var(--s6) 0 var(--s7)}
+.herbier-tete{display:grid;gap:var(--s2);margin-bottom:var(--s5)}
+.herbier h2{font-size:clamp(2.2rem,5vw,3.6rem)}
+.herbier-tete p{max-width:46ch;color:var(--taupe)}
+.planche{display:grid;gap:var(--s5)}
+.planche figure{margin:0}
+.p1 .forme{border-radius:999px 999px var(--r) var(--r);overflow:hidden;aspect-ratio:3/4}
+.p2 .forme{overflow:hidden;aspect-ratio:2/3;border-radius:var(--r)}
+.forme img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.planche figure:hover img{transform:scale(1.04)}
+.credit{font-size:13px;color:var(--taupe);margin-top:6px}
+.vide{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;border:1px dashed var(--taupe);text-align:center;padding:var(--s4);font-family:var(--titre);font-style:italic;font-size:21px;color:var(--taupe);background:var(--peche-clair)}
+@media (min-width:860px){
+  .herbier-tete{grid-template-columns:1fr 1fr;align-items:end}
+  .planche{grid-template-columns:5fr 4fr 3fr;align-items:start;gap:var(--s6)}
+  .p2{margin-top:var(--s8)}
+  .p3{margin-top:var(--s6)}
+}
+
+/* commander */
+.commander{background:var(--peche-clair);padding:var(--s7) 0}
+.commander .wrap{display:grid;gap:var(--s6)}
+.marie h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:var(--s3)}
+.marie p+p{margin-top:var(--s2)}
+.marie p{max-width:60ch}
+.signature{font-family:var(--titre);font-style:italic;font-size:26px;margin-top:var(--s3)}
+.voies{display:grid;gap:0;margin:0}
+.voies div{padding:var(--s3) 0;border-top:1px solid var(--taupe)}
+.voies div:last-child{border-bottom:1px solid var(--taupe)}
+.voies dt{font-family:var(--titre);font-size:clamp(1.5rem,2.6vw,1.9rem);line-height:1.15;margin-bottom:var(--s1)}
+.voies dd{margin:0;max-width:52ch}
+.voies .lien{margin-top:var(--s1)}
+@media (min-width:860px){.commander .wrap{grid-template-columns:1fr 1fr;gap:var(--s7);align-items:start}}
+
+/* avis */
+.avis{padding:var(--s7) 0}
+.avis-tete{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s1) var(--s3);margin-bottom:var(--s5)}
+.avis h2{font-size:clamp(2.2rem,5vw,3.4rem)}
+.note-g{color:var(--taupe);font-size:15px}
+.avis-grille{display:grid;gap:var(--s5)}
+.avis blockquote{margin:0}
+.avis blockquote p{font-family:var(--titre);line-height:1.35}
+.avis .grand p{font-size:clamp(1.5rem,2.8vw,2.1rem);line-height:1.25}
+.avis .petit p{font-size:21px}
+.avis cite{display:block;font-style:normal;font-size:14px;color:var(--taupe);margin-top:var(--s2)}
+@media (min-width:860px){
+  .avis-grille{grid-template-columns:1.3fr 1fr;gap:var(--s5) var(--s7)}
+  .avis .grand{grid-row:span 2}
+}
+
+/* atelier */
+.atelier{background:var(--terre);color:var(--creme);padding:var(--s7) 0}
+.atelier .wrap{display:grid;gap:var(--s5)}
+.atelier h2{font-size:clamp(2.2rem,5vw,3.6rem)}
+.atelier p{max-width:44ch;margin-top:var(--s2);color:#efe4da}
+.coord{display:grid;gap:var(--s3);font-size:17px;font-style:normal}
+.coord span{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--peche)}
+.coord a{text-decoration:none;display:inline-flex;min-height:44px;align-items:center;border-bottom:1px solid transparent;transition:border-color .3s}
+.coord a:hover{border-color:var(--peche)}
+.atelier .btn{background:var(--peche);color:var(--terre);border-color:var(--peche);margin-top:var(--s2)}
+.atelier .btn:hover{background:transparent;color:var(--creme)}
+@media (min-width:860px){.atelier .wrap{grid-template-columns:1.2fr 1fr;align-items:end}}
+
+footer{padding:var(--s4) 0;font-size:14px;color:var(--taupe)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);justify-content:space-between}
+
+/* barre téléphone */
+.barre{display:none}
+@media (max-width:859px){
+  body{padding-bottom:84px}
+  .barre{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1);position:fixed;left:0;right:0;bottom:0;z-index:30;padding:var(--s1) var(--s2) calc(var(--s1) + env(safe-area-inset-bottom));background:rgba(251,247,242,.96);border-top:1px solid var(--filet);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .barre a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:var(--r);text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--terre)}
+  .barre a:first-child{background:var(--terre);color:var(--creme)}
+}
+
+/* mouvements */
+@keyframes monte{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes devoile{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes eclot{from{opacity:0;transform:translateY(40px) scale(.98)}to{opacity:1;transform:none}}
+@supports (animation-timeline: view()){
+  .doux{animation:eclot linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  .mariage .cadre img{animation:zoom linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<style>html,body{max-width:100%;overflow-x:clip}img,svg,video{max-width:100%}</style></head>
+<body>
+
+<div class="maquette">Maquette — une proposition de nouveau site, pas le site publié</div>
+
+<header>
+  <div class="wrap entete">
+    <a class="marque" href="#haut" aria-label="fleurs et intérieurs, retour en haut">
+      <img src="https://www.fleursetinterieurs.com/web/image/894-b0e29bae/Logo.webp" alt="Logo fleurs et intérieurs" width="52" height="52">
+      <span>fleurs.et.interieurs</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="#occasions">Occasions</a></li>
+        <li><a href="#herbier">Créations</a></li>
+        <li><a href="#commander">Commander</a></li>
+        <li><a href="#avis">Avis</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="tel:+32493762151">0493 76 21 51</a>
+  </div>
+</header>
+
+<main id="haut">
+
+<section class="ouverture">
+  <div class="wrap">
+    <div>
+      <p class="etiquette">Fleuriste à Jurbise · fleurs séchées</p>
+      <h1>Des fleurs qui traversent le temps <em>sans faner.</em></h1>
+      <p class="chapo">Je crée des compositions de fleurs séchées uniques, au rythme des saisons, pour votre intérieur, vos cadeaux et vos évènements.</p>
+      <div class="actions">
+        <a class="btn" href="#commander">La boutique en ligne</a>
+        <a class="lien" href="#occasions">Une décoration pour votre évènement</a>
+      </div>
+    </div>
+    <div class="arche-zone">
+      <div class="arche">
+        <img src="https://www.fleursetinterieurs.com/web/image/928-b6ce6d45/472353856_485702521218584_3012562471714942547_n.jpg" alt="Composition de fleurs séchées autour d'une rose crème, posée sur un rondin de bois" width="800" height="1067">
+      </div>
+      <p class="note">Rose stabilisée, hortensia et lagurus, sur rondin de bois.</p>
+    </div>
+  </div>
+</section>
+
+<section class="occasions" id="occasions">
+  <div class="wrap">
+    <h2>Une fleur pour chaque moment de la vie.</h2>
+    <div class="occ">
+      <article class="doux">
+        <p class="mots">pour la maison</p>
+        <h3>Des créations florales en harmonie avec votre intérieur.</h3>
+        <p>Dans différents styles, elles s'intègrent parfaitement à votre décoration. Une composition pensée comme un élément du tableau, pas posée au hasard.</p>
+      </article>
+      <article class="doux">
+        <p class="mots">mariage, baptême, fêtes</p>
+        <h3>Une décoration florale dans l'esthétique de votre évènement.</h3>
+        <p>Sur mesure, pour élever l'esthétique et l'atmosphère de votre journée : bouquet de mariée, centres de table, façade décorée pour les fêtes de fin d'année.</p>
+      </article>
+      <article class="doux">
+        <p class="mots">à offrir</p>
+        <h3>Une attention fleurie, originale et durable.</h3>
+        <p>Toutes les opportunités sont bonnes pour offrir des fleurs. Séchées, elles conservent leur beauté longtemps après le jour J.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="mariage" aria-label="Mariage">
+  <figure class="wrap">
+    <div class="cadre">
+      <img src="https://www.fleursetinterieurs.com/web/image/929-65cc2fc9/Design%20sans%20titre%20%281%29.png" alt="Une mariée tient un bouquet de roses blanches et d'eucalyptus" width="800" height="400" loading="lazy">
+    </div>
+    <figcaption>
+      <blockquote>« J'écoute vos préférences, vos souhaits d'ambiance et d'atmosphère, et je m'adapte à votre budget. »</blockquote>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="herbier" id="herbier">
+  <div class="wrap">
+    <div class="herbier-tete">
+      <h2>Carnet d'atelier</h2>
+      <p>Chaque composition est différente. Quelques pièces sorties de l'atelier, pour un salon, une table de fête ou un cadeau.</p>
+    </div>
+    <div class="planche">
+      <figure class="p1 doux">
+        <div class="forme">
+          <img src="https://www.fleursetinterieurs.com/web/image/930-67eaa701/470054127_602113728889350_5507127097883810242_n.jpg" alt="Grand bouquet de fleurs séchées roses, blanches et dorées" width="800" height="1067" loading="lazy">
+        </div>
+        <figcaption class="note">Gypsophile framboise, statice, lagurus et avoine.</figcaption>
+      </figure>
+      <figure class="p2 doux">
+        <div class="forme">
+          <img src="https://lh3.googleusercontent.com/grass-cs/AABkmLcdKx3fH9KFjKNVcjHKl9o2jLwAfopyxopjgEmg_3YauP7vjT3ZXxOOx8gwHyIA4AGaQq0tjs3hxhWNzRpfh45warayOcl7lERj4DFgbFICkFV6Lt4Op9kT_sLVS11We8FZxT7k6iUsVJNX=s4800-w1066" alt="Centre de table fleuri sur un haut vase, dans une verrière dressée pour une réception" width="800" height="1200" loading="lazy">
+        </div>
+        <figcaption class="note">Centre de table pour une réception sous verrière.</figcaption>
+        <p class="credit">Photo : Marie Miceli</p>
+      </figure>
+      <figure class="p3 doux">
+        <div class="vide">Ici, vos photos — par Nicolas</div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="commander" id="commander">
+  <div class="wrap">
+    <div class="marie doux">
+      <h2>Derrière fleurs et intérieurs, il y a moi, Marie.</h2>
+      <p>Passionnée d'art floral et étudiante en décoration d'intérieur, j'attache avant tout de l'importance à l'harmonie : les fleurs font partie du tableau complet d'une décoration.</p>
+      <p>Je vous accompagne dans votre projet et je suis ravie de vous conseiller, pour aboutir ensemble à la décoration florale dont vous rêviez.</p>
+      <p class="signature">Marie</p>
+    </div>
+    <dl class="voies doux">
+      <div>
+        <dt>Pour votre intérieur ou pour offrir</dt>
+        <dd>Les compositions en fleurs séchées sont disponibles sur la boutique en ligne, avec livraison gratuite, ou en retrait à l'atelier à Jurbise.<br><a class="lien" href="https://www.fleursetinterieurs.com/">Voir la boutique en ligne</a></dd>
+      </div>
+      <div>
+        <dt>Pour un mariage, un baptême, une fête</dt>
+        <dd>Une décoration florale sur mesure et sur commande. Racontez-moi votre journée et l'ambiance que vous imaginez.<br><a class="lien" href="mailto:fleurs.interieurs@gmail.com">Écrire à Marie</a></dd>
+      </div>
+      <div>
+        <dt>Bon à savoir</dt>
+        <dd>Il n'y a pas de boutique physique et pas de bouquets frais en vente au quotidien : tout se fait sur commande.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="avis" id="avis">
+  <div class="wrap">
+    <div class="avis-tete">
+      <h2>Ce qu'on en dit</h2>
+      <p class="note-g">5,0 sur 5 · 9 avis Google</p>
+    </div>
+    <div class="avis-grille">
+      <blockquote class="grand doux">
+        <p>« Marie est très à l’écoute de mes demandes et très professionnel. J’ai pu solliciter ses services à plusieurs reprises et je n’ai jamais été déçue ( décoration de tables pour le baptême de mon fils, décoration de la façade lors des fêtes de fin d’année pour mon commerce,.. et j’en passe). Je recommande les yeux fermés ses prestations! »</p>
+        <cite>Alessia Miceli · avis Google</cite>
+      </blockquote>
+      <blockquote class="petit doux">
+        <p>« Que ce soit pour un bouquet de fleurs, pour un montage floral ou encore pour une gerbe mortuaire, je n'ai jamais été déçue des commandes que j'ai faites chez Fleurs et Intérieurs. »</p>
+        <cite>Delizia CAL · avis Google</cite>
+      </blockquote>
+      <blockquote class="petit doux">
+        <p>« Service au top, fleurs de qualité et personnel accueillant et à l’écoute. J’ai été très contente du suivi même à distance. »</p>
+        <cite>patrick bellinzis · avis Google</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="atelier" id="atelier">
+  <div class="wrap">
+    <div>
+      <h2>L'atelier, à Jurbise.</h2>
+      <p>Les commandes se retirent à l'atelier, ou arrivent chez vous. Pour un évènement, un coup de fil suffit pour en parler.</p>
+      <a class="btn" href="https://maps.google.com/?cid=5463849637689874006">Itinéraire vers l'atelier</a>
+    </div>
+    <address class="coord">
+      <div><span>Adresse</span>Chemin de la Ferme 92, 7050 Jurbise</div>
+      <div><span>Téléphone</span><a href="tel:+32493762151">0493 76 21 51</a></div>
+      <div><span>E-mail</span><a href="mailto:fleurs.interieurs@gmail.com">fleurs.interieurs@gmail.com</a></div>
+    </address>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>fleurs et intérieurs · Jurbise</span>
+    <span>Maquette proposée par Nicolas Leveugle — <a href="https://nicolasleveugle.be">nicolasleveugle.be</a></span>
+  </div>
+</footer>
+
+<nav class="barre" aria-label="Actions rapides">
+  <a href="tel:+32493762151">Appeler</a>
+  <a href="https://maps.google.com/?cid=5463849637689874006">Itinéraire</a>
+</nav>
+
+</body>
+</html>
