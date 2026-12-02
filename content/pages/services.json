@@ -217,20 +217,38 @@
       "data": {
         "plans": [
           {
-            "title": "Séance photo commerce",
-            "price": "250€",
+            "title": "Séance Essentielle",
+            "price": "150€",
             "price_suffix": "",
             "highlight": false,
             "badge": "",
             "features": [
-              "1h sur place",
-              "Photos retouchées",
-              "Prêtes pour Google, les réseaux et votre site"
+              "Environ 1h sur place",
+              "Liste des photos préparée ensemble",
+              "Photos retouchées, prêtes pour Google, les réseaux et votre site",
+              "Utilisation publicitaire incluse (site, menus, flyers)"
             ],
             "cta_label": "Choisir cette formule",
             "image": "images/uploads/1793488131122-salon-de-massimo-dsc3986.jpg",
             "alt": "Le barbier sourit en taillant la barbe d'un client",
             "position": "50% 48.6%"
+          },
+          {
+            "title": "Séance Complète",
+            "price": "280€",
+            "price_suffix": "",
+            "highlight": false,
+            "badge": "",
+            "features": [
+              "2h à 3h sur place",
+              "Vos produits, votre lieu et votre équipe",
+              "Liste des photos préparée ensemble",
+              "Utilisation publicitaire incluse (site, menus, flyers)"
+            ],
+            "cta_label": "Choisir cette formule",
+            "image": "images/commerces/coupe-ciseaux.jpg",
+            "alt": "Coupe aux ciseaux, en gros plan",
+            "position": "50% 50%"
           },
           {
             "title": "Site vitrine 1 page",
@@ -267,14 +285,14 @@
           },
           {
             "title": "Pack Photo + Site",
-            "price": "640€",
-            "price_suffix": "au lieu de 740€",
+            "price": "600€",
+            "price_suffix": "au lieu de 640€",
             "highlight": true,
             "badge": "Le plus choisi",
             "features": [
-              "Séance photo commerce incluse",
+              "Séance Essentielle incluse",
               "Site vitrine 1 page inclus",
-              "100€ d'économie"
+              "40€ d'économie"
             ],
             "cta_label": "Choisir cette formule",
             "visuel": "pack",
@@ -388,6 +406,10 @@
           {
             "question": "Où pourrai-je utiliser les photos ?",
             "answer": "Sur votre fiche Google, vos réseaux sociaux et votre site internet : elles sont préparées pour ça."
+          },
+          {
+            "question": "Pourquoi un prix différent des particuliers ?",
+            "answer": "La durée est la même, mais une séance pour un commerce demande un peu plus : on prépare ensemble la liste des photos utiles, je livre des formats prêts pour Google, vos réseaux et votre site, et vous pouvez utiliser les photos pour votre publicité (site, menus, flyers)."
           },
           {
             "question": "La séance se fait dans mon commerce ?",
