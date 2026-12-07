@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Jenny-Flore — artisan fleuriste, rue du Moulin à Ath</title>
+<style>@font-face{font-family:"Fraunces";src:url("/maquettes/polices/fraunces.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("/maquettes/polices/fraunces-italic.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Jost";src:url("/maquettes/polices/jost.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+:root{
+  --vert:#2a482f;
+  --vert-fonce:#1d3322;
+  --rouge:#c74c4d;
+  --rouge-texte:#a83a3b;
+  --creme:#faf6ef;
+  --papier:#f3ede2;
+  --encre:#1f2a21;
+  --gris:#4f5a51;
+  --filet:#ddd3c2;
+  --r:6px;
+  --titre:"Fraunces",serif;
+  --texte:"Jost",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--creme);color:var(--encre);font-family:var(--texte);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--rouge);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--titre);font-weight:400;text-wrap:balance;line-height:1.08;letter-spacing:-.01em}
+em{font-style:italic}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+
+.maquette{background:var(--vert-fonce);color:#e9efe6;font-size:13px;text-align:center;padding:8px 16px;letter-spacing:.02em}
+
+/* En-tête */
+header{position:sticky;top:0;z-index:20;background:rgba(250,246,239,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--filet)}
+.barre{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+.marque{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marque img{width:32px;height:32px;border-radius:var(--r);object-fit:cover}
+.marque span{font-family:var(--titre);font-size:24px;color:var(--vert);letter-spacing:-.01em}
+nav{display:flex;align-items:center;gap:32px;font-size:16px}
+nav a{text-decoration:none;color:var(--gris);padding:8px 0;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+nav a:hover{color:var(--vert);border-color:var(--rouge)}
+
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:var(--r);background:var(--vert);color:#fff;text-decoration:none;font-size:16px;letter-spacing:.02em;border:1px solid var(--vert);transition:background .3s,transform .3s}
+.bouton:hover{background:var(--vert-fonce);transform:translateY(-2px)}
+.lien{color:var(--vert);text-decoration:none;border-bottom:1px solid var(--rouge);padding-bottom:2px;font-size:16px;transition:color .25s}
+.lien:hover{color:var(--rouge-texte)}
+
+/* Ouverture */
+.ouverture{padding:72px 0 96px;position:relative}
+.ouverture .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+.lieu{font-size:15px;color:var(--gris);margin-bottom:24px}
+.lieu b{font-weight:500;color:var(--vert)}
+h1{font-size:clamp(40px,6.4vw,84px);color:var(--vert);line-height:1.02}
+h1 em{color:var(--rouge-texte)}
+.chapeau{margin-top:32px;max-width:52ch;color:var(--gris)}
+.actions{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:24px 32px}
+.note{margin-top:40px;display:flex;align-items:center;gap:16px;font-size:15px;color:var(--gris)}
+.note strong{font-family:var(--titre);font-size:32px;font-weight:400;color:var(--vert);line-height:1}
+
+.arche{position:relative;justify-self:center;width:min(420px,100%)}
+.arche figure{aspect-ratio:3/4;border-radius:999px 999px var(--r) var(--r);overflow:hidden;background:var(--papier);border:1px solid var(--filet)}
+.arche img{width:100%;height:100%;object-fit:cover}
+.arche figcaption,.legende{font-family:var(--titre);font-style:italic;font-size:17px;color:var(--gris)}
+.arche figcaption{margin-top:16px;text-align:right}
+.arche::before{content:"";position:absolute;inset:-16px 16px auto -16px;aspect-ratio:3/4;border:1px solid var(--rouge);border-radius:999px 999px var(--r) var(--r);opacity:.45;z-index:-1}
+
+/* Occasions — planches d'herbier */
+.occasions{padding:96px 0 120px;background:#fff;border-block:1px solid var(--filet)}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:80px}
+h2{font-size:clamp(32px,4.4vw,56px);color:var(--vert)}
+h2 em{color:var(--rouge-texte)}
+.intro p{color:var(--gris);max-width:44ch}
+.planches{display:grid;grid-template-columns:repeat(12,1fr);gap:56px 32px}
+.planche{position:relative;padding-top:24px;border-top:1px solid var(--filet)}
+.planche:nth-child(1){grid-column:1/7}
+.planche:nth-child(2){grid-column:8/13;margin-top:120px}
+.planche:nth-child(3){grid-column:2/7}
+.planche:nth-child(4){grid-column:8/12;margin-top:64px}
+.planche:nth-child(5){grid-column:3/9}
+.planche .num{font-family:var(--titre);font-style:italic;font-size:15px;color:var(--rouge-texte)}
+.planche h3{font-size:clamp(26px,2.6vw,36px);color:var(--vert);margin:8px 0 16px}
+.planche p{color:var(--gris);max-width:40ch}
+.dessin{float:right;width:136px;height:136px;margin:0 0 16px 24px;border-radius:50%;background:var(--creme);display:grid;place-items:center;overflow:hidden;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.dessin img{width:104px;height:104px;object-fit:contain;mix-blend-mode:multiply}
+.planche:hover .dessin{transform:rotate(-4deg) scale(1.04)}
+.brin{float:right;width:96px;height:136px;margin:0 0 16px 24px;color:var(--vert)}
+
+/* Galerie */
+.galerie{padding:120px 0}
+.galerie .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
+.cadre{aspect-ratio:4/5;border-radius:999px 999px var(--r) var(--r);border:1px dashed #b9ab93;background:var(--papier);display:grid;place-items:center;text-align:center;padding:48px 32px;font-family:var(--titre);font-style:italic;font-size:22px;color:var(--gris)}
+.citation{font-family:var(--titre);font-size:clamp(26px,3.2vw,40px);line-height:1.25;color:var(--vert);text-wrap:balance}
+.citation::before{content:"“";display:block;font-size:96px;line-height:.6;color:var(--rouge);margin-bottom:16px}
+.auteur{margin-top:24px;font-size:15px;color:var(--gris)}
+.galerie .texte p.suite{margin-top:40px;color:var(--gris);max-width:46ch}
+
+/* Livraison */
+.livraison{background:var(--vert);color:#eef2ea;padding:112px 0;position:relative;overflow:hidden}
+.livraison .wrap{display:grid;grid-template-columns:auto 1fr;gap:80px;align-items:center}
+.globe{width:300px;height:300px;border-radius:50%;background:var(--creme);display:grid;place-items:center}
+.globe img{width:220px;height:220px;object-fit:contain;mix-blend-mode:multiply}
+.livraison h2{color:#fff}
+.livraison h2 em{color:#f2b9b4}
+.livraison p{margin-top:24px;max-width:58ch;color:#dfe7da}
+.livraison blockquote{margin-top:32px;padding-left:24px;border-left:1px solid #f2b9b4;font-family:var(--titre);font-style:italic;font-size:20px;color:#fff;max-width:52ch}
+.commander{margin-top:48px;display:flex;flex-wrap:wrap;gap:16px 40px;font-size:16px}
+.commander a{color:#fff;text-decoration:none;border-bottom:1px solid #f2b9b4;padding-bottom:2px}
+.commander a:hover{color:#f2b9b4}
+.commander span{display:block;font-size:14px;color:#c8d4c3;margin-bottom:4px}
+
+/* Avis */
+.avis{padding:120px 0 96px}
+.avis h2{margin-bottom:64px;max-width:18ch}
+.mots{display:grid;grid-template-columns:repeat(12,1fr);gap:48px 32px}
+.mot{border-top:1px solid var(--filet);padding-top:24px}
+.mot:nth-child(1){grid-column:1/7}
+.mot:nth-child(2){grid-column:8/13;margin-top:80px}
+.mot p{font-family:var(--titre);font-size:clamp(21px,2vw,26px);line-height:1.35;color:var(--encre)}
+.mot .auteur{margin-top:16px}
+
+/* Horaires */
+.venir{padding:96px 0 120px;background:var(--papier);border-top:1px solid var(--filet)}
+.venir .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.adresse{margin-top:32px;font-size:18px;color:var(--gris)}
+.adresse a{color:var(--vert)}
+.venir .actions{margin-top:32px}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{padding:14px 0;border-bottom:1px solid var(--filet);text-align:left;font-weight:400}
+th{font-family:var(--titre);color:var(--vert)}
+td{text-align:right;color:var(--gris);font-variant-numeric:tabular-nums}
+tr.ferme td{color:var(--rouge-texte);font-style:italic}
+
+footer{background:var(--vert-fonce);color:#cfd9cb;padding:48px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer a{color:#fff}
+.signature{background:#142418;color:#c3cfbf;text-align:center;padding:16px;font-size:13px}
+.signature a{color:#fff}
+
+.mobile{display:none}
+
+/* Animations d'ouverture */
+@keyframes monte{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes devoile{from{clip-path:inset(100% 0 0 0 round 999px 999px 6px 6px)}to{clip-path:inset(0 0 0 0 round 999px 999px 6px 6px)}}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes balance{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.lieu,h1,.chapeau,.actions,.note{animation:monte 1s cubic-bezier(.2,.7,.2,1) both}
+h1{animation-delay:.1s}.chapeau{animation-delay:.3s}.ouverture .actions{animation-delay:.45s}.note{animation-delay:.6s}
+.arche figure{animation:devoile 1.6s cubic-bezier(.65,0,.25,1) .2s both}
+.arche img{animation:zoom 6s ease-out both}
+.colombe img{animation:balance 7s ease-in-out infinite;transform-origin:50% 60%}
+
+@supports (animation-timeline: view()){
+  @keyframes eclot{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  .planche,.mot,.cadre,.galerie .texte,.globe,.venir .wrap>*{animation:eclot linear both;animation-timeline:view();animation-range:entry 5% cover 30%}
+}
+
+@media (max-width:860px){
+  nav a{display:none}
+  .ouverture{padding:48px 0 72px}
+  .ouverture .wrap,.intro,.galerie .wrap,.livraison .wrap,.venir .wrap{grid-template-columns:1fr;gap:48px}
+  .arche{width:min(340px,86%)}
+  .planches,.mots{grid-template-columns:1fr;gap:48px}
+  .planche:nth-child(n),.mot:nth-child(n){grid-column:auto;margin-top:0}
+  .planche:nth-child(even){margin-left:24px}
+  .intro{margin-bottom:56px}
+  .occasions,.galerie,.avis{padding:80px 0}
+  .livraison{padding:80px 0}
+  .globe{width:220px;height:220px}
+  .globe img{width:160px;height:160px}
+  .cadre{max-width:340px;width:100%;justify-self:center}
+  body{padding-bottom:88px}
+  .mobile{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(250,246,239,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--filet)}
+  .mobile a{min-height:48px}
+  .mobile .second{background:transparent;color:var(--vert)}
+}
+@media (max-width:480px){
+  .wrap{width:calc(100% - 40px)}
+  .barre .bouton{padding:0 16px;font-size:15px}
+  .marque span{font-size:21px}
+  .dessin,.brin{width:104px;height:104px;margin-left:16px}
+  .dessin img{width:80px;height:80px}
+  .planche:nth-child(even){margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<style>html,body{max-width:100%;overflow-x:clip}img,svg,video{max-width:100%}</style></head>
+<body>
+
+<div class="maquette">Maquette — une proposition de nouveau site, pas le site publié</div>
+
+<header>
+  <div class="wrap barre">
+    <a class="marque" href="#haut" aria-label="Jenny-Flore, retour en haut">
+      <img src="https://impro.usercontent.one/appid/oneComWsb/domain/jennyflore.be/media/jennyflore.be/onewebmedia/FINAL%20Y8%20-%202019-11-22-v02%20jerome%20-%206x6%20-%20logo%20new%20v02.png?withoutEnlargement&amp;resize=29,29" alt="Logo Jenny-Flore" width="32" height="32">
+      <span>Jenny-Flore</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="#occasions">Les occasions</a>
+      <a href="#livraison">Livraisons</a>
+      <a href="#venir">Horaires</a>
+      <a class="bouton" href="tel:+3268284242">068 28 42 42</a>
+    </nav>
+  </div>
+</header>
+
+<main id="haut">
+  <section class="ouverture">
+    <div class="wrap">
+      <div>
+        <p class="lieu"><b>Artisan fleuriste</b> · 12, rue du Moulin à Ath</p>
+        <h1>Que ce soit à Ath ou au bout du monde, dites-le avec <em>des fleurs.</em></h1>
+        <p class="chapeau">Une vaste sélection de fleurs coupées pour des bouquets uniques. Jérôme compose, conseille et livre : à Ath, partout en Belgique et bien au-delà.</p>
+        <div class="actions">
+          <a class="bouton" href="tel:+3268284242">Commander par téléphone</a>
+          <a class="lien" href="#venir">Horaires et adresse</a>
+        </div>
+        <p class="note"><strong>4,5</strong><span>sur 5 sur Google<br>51 avis</span></p>
+      </div>
+      <div class="arche">
+        <figure>
+          <img src="https://impro.usercontent.one/appid/oneComWsb/domain/jennyflore.be/media/jennyflore.be/onewebmedia/150154047_3223795271055353_26992945599175482_n.jpeg?etag=%22f05e-60618699%22&amp;sourceContentType=image%2Fjpeg&amp;quality=85" alt="Une création de Jenny-Flore" width="420" height="560">
+        </figure>
+        <p class="legende" style="margin-top:16px;text-align:right">Jenny-Flore, rue du Moulin</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="occasions" id="occasions">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Un bouquet pour chaque <em>moment</em> de la vie</h2>
+        <p>Un mariage, un anniversaire, un dernier au revoir ou simplement le hall de votre société : passez rue du Moulin ou appelez, on compose avec vous.</p>
+      </div>
+      <div class="planches">
+        <article class="planche">
+          <span class="dessin"><img src="https://impro.usercontent.one/appid/oneComWsb/domain/jennyflore.be/media/jennyflore.be/onewebmedia/eglise%20mariage%20noire%20et%20rouge.png?etag=%22628b4-60619eb2%22&amp;sourceContentType=image%2Fpng&amp;ignoreAspectRatio&amp;resize=157%2B157" alt="" width="104" height="104"></span>
+          <span class="num">Planche i</span>
+          <h3>Les mariages &amp; cérémonies</h3>
+          <p>Pour les moments importants de votre vie, un service sur mesure. Bouquet de la mariée, église, table : tout se prépare ensemble.</p>
+        </article>
+        <article class="planche">
+          <svg class="brin" viewBox="0 0 96 136" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M48 134C46 100 50 70 47 30"/><path d="M47 30c-10-6-14-16-10-26 8 4 13 14 10 26zM47 30c9-7 18-8 24-4-6 8-15 9-24 4z"/><path d="M48 70c-12-2-22 4-26 14 12 2 21-3 26-14zM49 92c11-3 21 1 26 10-11 3-21-1-26-10z"/><circle cx="47" cy="24" r="3" fill="#c74c4d" stroke="none"/></svg>
+          <span class="num">Planche ii</span>
+          <h3>Les bouquets</h3>
+          <p>Une vaste sélection de fleurs coupées pour des bouquets uniques. Pour un anniversaire, un merci, ou pour rien du tout.</p>
+        </article>
+        <article class="planche">
+          <span class="dessin colombe"><img src="https://impro.usercontent.one/appid/oneComWsb/domain/jennyflore.be/media/jennyflore.be/onewebmedia/de%CC%81ce%CC%80s%20noir___serialized1.png?etag=%2250810-6061a86a%22&amp;sourceContentType=image%2Fpng&amp;ignoreAspectRatio&amp;resize=116%2B124" alt="" width="104" height="104"></span>
+          <span class="num">Planche iii</span>
+          <h3>Les décès</h3>
+          <p>Rendre hommage à un proche disparu, et garder une belle image de ce dernier au revoir.</p>
+        </article>
+        <article class="planche">
+          <span class="dessin"><img src="https://impro.usercontent.one/appid/oneComWsb/domain/jennyflore.be/media/jennyflore.be/onewebmedia/abonnements%20noir___serialized1.png?etag=%22424c9-6061a64e%22&amp;sourceContentType=image%2Fpng&amp;ignoreAspectRatio&amp;resize=106%2B145" alt="" width="104" height="104"></span>
+          <span class="num">Planche iv</span>
+          <h3>Les abonnements pour sociétés</h3>
+          <p>Accueillez vos clients avec une décoration florale personnalisée.</p>
+        </article>
+        <article class="planche">
+          <span class="dessin"><img src="https://impro.usercontent.one/appid/oneComWsb/domain/jennyflore.be/media/jennyflore.be/onewebmedia/milieu%20de%20table%20noir___serialized1.png?etag=%22415cf-6061ae05%22&amp;sourceContentType=image%2Fpng&amp;ignoreAspectRatio&amp;resize=81%2B122" alt="" width="104" height="104"></span>
+          <span class="num">Planche v</span>
+          <h3>Les plantes</h3>
+          <p>Petites et sympathiques sur votre table, ou luxuriantes et imposantes dans votre séjour.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="galerie" aria-label="Galerie">
+    <div class="wrap">
+      <div class="cadre">Ici, vos photos — par Nicolas</div>
+      <div class="texte">
+        <p class="citation">Vous avez réussi l impensable en créant un magnifique bouquet a l occasion de l anniversaire de mon mari. ( c était le bouquet au 44 roses). Encore merci a vous</p>
+        <p class="auteur">Jonathan Montignie · avis Google</p>
+        <p class="suite">Le bouquet aux 44 roses, une table de mariage, une gerbe : chaque création a sa place ici, en grand.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="livraison" id="livraison">
+    <div class="wrap">
+      <div class="globe"><img src="https://impro.usercontent.one/appid/oneComWsb/domain/jennyflore.be/media/jennyflore.be/onewebmedia/%20mapemonde.png?etag=%2289a2e-6061a811%22&amp;sourceContentType=image%2Fpng&amp;ignoreAspectRatio&amp;resize=157%2B157" alt="Mappemonde Interflora" width="220" height="220"></div>
+      <div>
+        <h2>Envie de faire livrer des fleurs <em>à l’autre bout du monde ?</em></h2>
+        <p>Jérôme, artisan fleuriste, vous garantit des livraisons dans les meilleurs délais, partout en Belgique et bien au-delà.</p>
+        <blockquote>Grâce à ses 56.000 fleuristes répartis dans 140 pays, le réseau Fleurop-Interflora achemine vos bouquets et arrangements floraux en un temps record.</blockquote>
+        <div class="commander">
+          <div><span>Par téléphone</span><a href="tel:+3268284242">068 28 42 42</a></div>
+          <div><span>Par e-mail</span><a href="mailto:contact@jennyflore.be">contact@jennyflore.be</a></div>
+          <div><span>Au magasin</span><a href="#venir">12, rue du Moulin, Ath</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="avis" aria-labelledby="titre-avis">
+    <div class="wrap">
+      <h2 id="titre-avis">Ce qu’en disent ceux qui ont <em>offert</em> ses fleurs</h2>
+      <div class="mots">
+        <figure class="mot">
+          <p>Commande en ligne pour une livraison, bouquet magnifique et service parfait. Quel bonheur d'avoir un fleuriste de cette qualité dans Ath</p>
+          <figcaption class="auteur">Océane Zenzerovich · avis Google</figcaption>
+        </figure>
+        <figure class="mot">
+          <p>Toujours au top.de bon conseil et la une qualité 5 étoiles</p>
+          <figcaption class="auteur">martine cools · avis Google</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="venir" id="venir">
+    <div class="wrap">
+      <div>
+        <h2>Passer rue du <em>Moulin</em></h2>
+        <p class="adresse">12, rue du Moulin<br>7800 Ath<br><a href="tel:+3268284242">068 28 42 42</a> · <a href="mailto:contact@jennyflore.be">contact@jennyflore.be</a></p>
+        <div class="actions">
+          <a class="bouton" href="https://maps.google.com/?cid=6469935440906052718">Itinéraire</a>
+          <a class="lien" href="tel:+3268284242">Appeler le magasin</a>
+        </div>
+      </div>
+      <table aria-label="Horaires d'ouverture">
+        <tr class="ferme"><th scope="row">Lundi</th><td>Fermé</td></tr>
+        <tr><th scope="row">Mardi</th><td>9 h 30 – 18 h</td></tr>
+        <tr><th scope="row">Mercredi</th><td>9 h 30 – 18 h</td></tr>
+        <tr><th scope="row">Jeudi</th><td>9 h 30 – 18 h</td></tr>
+        <tr><th scope="row">Vendredi</th><td>9 h 30 – 18 h</td></tr>
+        <tr><th scope="row">Samedi</th><td>9 h 30 – 18 h</td></tr>
+        <tr><th scope="row">Dimanche</th><td>10 h – 13 h</td></tr>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Jenny-Flore · artisan fleuriste · 12, rue du Moulin, 7800 Ath</span>
+    <span><a href="tel:+3268284242">068 28 42 42</a> · <a href="mailto:contact@jennyflore.be">contact@jennyflore.be</a></span>
+  </div>
+</footer>
+<div class="signature">Maquette proposée par Nicolas Leveugle — <a href="https://nicolasleveugle.be">nicolasleveugle.be</a></div>
+
+<div class="mobile">
+  <a class="bouton" href="tel:+3268284242">Appeler</a>
+  <a class="bouton second" href="https://maps.google.com/?cid=6469935440906052718">Itinéraire</a>
+</div>
+
+</body>
+</html>
