@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<base href="../" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<script>
+  // Maquette : la page « tarifs » est lue depuis un fichier vide, la maquette dessine tout elle-même
+  // (les prix viennent toujours de content/pages/services.json). Le site en ligne n'est pas touché.
+  (function () {
+    var f = window.fetch.bind(window);
+    window.fetch = function (url, opt) {
+      if (typeof url === "string" && /^content\/pages\/tarifs/.test(url)) url = "labo/contenu/tarifs-vide.json";
+      return f(url, opt);
+    };
+  })();
+</script>
+<title>Formules – Nicolas Leveugle, photographe à Ath (maquette)</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/theme-site-auto.css?v=2" />
+<link rel="stylesheet" href="css/theme-site.css?v=3" />
+<link rel="stylesheet" href="css/entete.css?v=3" />
+<link rel="stylesheet" href="labo/tarifs.css?v=8" />
+<script src="js/theme.js?v=4"></script>
+<script src="js/univers.js"></script>
+<link rel="icon" href="favicon.ico" sizes="48x48" />
+<meta name="theme-color" content="#ededf0" />
+</head>
+<body>
+
+<div class="univers-barre" id="univers-barre">
+  <div class="container univers-barre-inner">
+    <span class="univers-libelle">Vous êtes</span>
+    <div class="univers-switch" role="group" aria-label="Vous êtes">
+      <button type="button" data-univers="particuliers" aria-pressed="false">Particulier</button>
+      <button type="button" data-univers="commerces" aria-pressed="false">Commerce</button>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo js-logo">Nicolas Leveugle</a>
+    <div class="header-nav">
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links"></ul>
+      <a href="contact.html" class="btn btn-primary btn-small" id="header-cta"></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="sections-root"></div>
+  <div id="tarifs-app" class="tarifs-page" data-vue="detail"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <a href="index.html" class="logo js-logo">Nicolas Leveugle</a>
+    <ul class="footer-links" id="footer-links"></ul>
+    <p class="footer-copy" id="footer-copy" style="margin-top:16px"></p>
+  </div>
+</footer>
+
+<script src="js/main.js?v=3"></script>
+<script src="js/sections-renderer.js"></script>
+<script src="js/render.js?v=2"></script>
+<script src="labo/tarifs.js?v=5"></script>
+</body>
+</html>

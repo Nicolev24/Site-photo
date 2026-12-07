@@ -1,95 +1,187 @@
-/* Maquette v2 de la page Tarifs : simple. Un choix (Particulier / Commerce), 3 cartes, un bouton par carte.
-   Les prix et listes viennent de content/pages/services.json. */
+/* Maquette v3 des tarifs : une page d'accueil des tarifs (un choix par type de projet)
+   + une page de formules par type de projet, avec des prix fixes.
+   Prix connus : content/pages/services.json. prix: null = « à compléter » par Nicolas. */
 (function () {
   const app = document.getElementById("tarifs-app");
+  const vue = app.dataset.vue;
   const esc = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const mini = (src, taille) => "images/tailles/" + src.replace(/^images\//, "").replace(/\.[a-z]+$/i, "") + "-" + taille + ".webp";
-
-  // « Pour qui » : une ligne par carte pour savoir tout de suite laquelle me concerne.
-  const POUR_QUI = {
-    "Formule découverte": "Portrait, photo de profil, petit souvenir",
-    "Formule complète": "Couple, famille, séance en plusieurs lieux",
-    "Sur devis": "Mariage, événement, entreprise",
-    "Séance Essentielle": "Des photos pour Google et vos réseaux",
-    "Séance Complète": "Votre lieu, vos produits et votre équipe",
-    "Pack Photo + Site": "Photos et site vitrine, tout en un",
-  };
-  const NOM = { "Sur devis": "Mariage & événements" };
-
-  let DATA = null;
-  let univers = "particuliers";
-  const sec = (tab, type) => (DATA.sections || []).find((s) => s.type === type && s.tab === tab);
-  const lien = (titre) => "contact.html?formule=" + encodeURIComponent(titre) + "&pour=" + univers;
+  const img = (chemin, taille) => `images/tailles/${chemin}-${taille}.webp`;
+  const nb = (prix) => parseInt(String(prix).replace(/[^\d]/g, ""), 10);
+  const prixHtml = (p) => (p == null ? '<span class="tp-a-completer" title="Prix à compléter par Nicolas">… €</span>' : esc(p));
   const coche = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const fleche = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11M11 5.500l4.500 4.500-4.500 4.500" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-  function carte(p) {
-    const devis = /devis/i.test(p.price);
-    return `
-    <article class="tp-carte${p.highlight ? " est-phare" : ""}">
-      ${p.highlight ? `<p class="tp-badge">${esc(p.badge || "Le plus choisi")}</p>` : ""}
-      <div class="tp-carte-photo"><img src="${esc(mini(p.image, 800))}" alt="${esc(p.alt || "")}" loading="lazy" style="object-position:${esc(p.position || "50% 50%")}" /></div>
-      <div class="tp-carte-corps">
-        <h3>${esc(NOM[p.title] || p.title)}</h3>
-        <p class="tp-pourqui">${esc(POUR_QUI[p.title] || p.subtitle || "")}</p>
-        <p class="tp-prix">${devis ? '<strong class="est-devis">Sur devis</strong>' : `<strong>${esc(p.price)}</strong>`}${!devis && p.price_suffix ? `<small>${esc(p.price_suffix)}</small>` : ""}</p>
-        <ul>${p.features.slice(0, 3).map((f) => `<li>${coche}<span>${esc(f)}</span></li>`).join("")}</ul>
-        <a class="btn ${p.highlight ? "btn-primary" : "btn-contour"}" href="${esc(lien(p.title))}">${devis ? "Demander un devis" : "Réserver cette formule"}</a>
-      </div>
-    </article>`;
+  // ---------- Les projets ----------
+  function projets(services) {
+    const plans = (tab) => (services.sections.find((s) => s.type === "tarifs" && s.tab === tab) || { data: { plans: [] } }).data.plans;
+    const P = plans("particuliers"), C = plans("commerces");
+    const trouve = (liste, re) => liste.find((p) => re.test(p.title)) || {};
+    const dec = trouve(P, /découverte/i), comp = trouve(P, /complète/i);
+    const ess = trouve(C, /essentielle/i), cc = trouve(C, /complète/i), site = trouve(C, /site vitrine/i), pack = trouve(C, /pack/i);
+    return {
+      particuliers: [
+        {
+          id: "mariage", nom: "Mariage", photo: "mariages/premiere-danse-etincelles", position: "50% 40%",
+          pourqui: "Des préparatifs à la première danse",
+          formules: [
+            { nom: "Cérémonie", duree: "Environ 2 h", prix: null, inclus: ["La cérémonie", "Les photos de groupe", "Une courte séance à deux"] },
+            { nom: "Demi-journée", duree: "Environ 5 h", prix: null, phare: true, inclus: ["Préparatifs ou vin d'honneur", "La cérémonie et les groupes", "Votre séance de couple"] },
+            { nom: "Journée complète", duree: "Environ 10 h", prix: null, inclus: ["Des préparatifs à la première danse", "Tous les moments clés", "Votre séance de couple"] },
+          ],
+          options: [["Heure supplémentaire", null, "par heure"], ["Déplacement au-delà de la région d'Ath", null, "par km"]],
+          note: "Un acompte bloque la date, le solde se règle le jour J.",
+        },
+        {
+          id: "seance", nom: "Séance photo", photo: "portfolio/portraits/img1", position: "50% 55%",
+          pourqui: "Portrait, couple, famille",
+          formules: [
+            { nom: dec.title, duree: "Environ 1 h", prix: dec.price, inclus: ["1 lieu", "Idéal pour un portrait ou une photo de profil", "Galerie privée en ligne"] },
+            { nom: comp.title, duree: "Environ 2 h", prix: comp.price, phare: true, inclus: ["Plusieurs lieux possibles", "Idéal pour un couple ou une famille", "Galerie privée en ligne"] },
+          ],
+          options: [["Déplacement au-delà de la région d'Ath", null, "par km"]],
+        },
+        {
+          id: "evenement", nom: "Événement", photo: "mariages/sortie-confettis", position: "50% 45%",
+          pourqui: "Anniversaire, baptême, fête, entreprise",
+          formules: [
+            { nom: "2 heures", duree: "Environ 2 h", prix: null, inclus: ["Les moments forts", "Photos de groupe", "Galerie privée en ligne"] },
+            { nom: "4 heures", duree: "Environ 4 h", prix: null, phare: true, inclus: ["Tout l'événement ou presque", "Photos de groupe et d'ambiance", "Galerie privée en ligne"] },
+          ],
+          options: [["Heure supplémentaire", null, "par heure"], ["Déplacement au-delà de la région d'Ath", null, "par km"]],
+        },
+      ],
+      commerces: [
+        {
+          id: "photos-commerce", nom: "Photos de votre commerce", photo: "commerces/salon-vue-ensemble", position: "50% 45%",
+          pourqui: "Pour Google, vos réseaux et votre site",
+          formules: [
+            { nom: ess.title, duree: "Environ 1 h sur place", prix: ess.price, inclus: ["Liste des photos préparée ensemble", "Photos retouchées, prêtes à publier", "Utilisation publicitaire incluse"] },
+            { nom: cc.title, duree: "Environ 2 h sur place", prix: cc.price, phare: true, inclus: ["Votre lieu, vos produits et votre équipe", "Liste des photos préparée ensemble", "Utilisation publicitaire incluse"] },
+          ],
+          note: "Prix TVA comprise.",
+        },
+        {
+          id: "site", nom: "Site web", photo: "formules/site-vitrine", position: "50% 50%",
+          pourqui: "Un site simple pour être trouvé",
+          formules: [
+            { nom: site.title, duree: "Votre site en une page", prix: site.price, inclus: ["Moderne et rapide", "Adapté à tous les écrans", "Maquette gratuite avant de commencer"] },
+            { nom: pack.title, duree: "Photos + site", prix: pack.price, barre: pack.price_suffix, phare: true, inclus: ["Séance Essentielle incluse", "Site vitrine 1 page inclus", "40 € d'économie"] },
+          ],
+          note: "Prix TVA comprise.",
+        },
+      ],
+    };
   }
 
-  function dessiner() {
-    const t = sec(univers, "tarifs");
-    let plans = t ? t.data.plans.slice() : [];
-    let siteSeul = null;
-    if (univers === "commerces") {
-      // 3 cartes seulement : le site seul passe en une ligne sous les cartes.
-      siteSeul = plans.find((p) => /site vitrine/i.test(p.title));
-      plans = plans.filter((p) => p !== siteSeul);
-      const pack = plans.find((p) => /pack/i.test(p.title));
-      if (pack && !pack.image) { pack.image = "images/commerces/salon-vue-ensemble.jpg"; pack.position = "50% 45%"; pack.alt = "Le salon de barbier vu en entier"; }
-    }
-    const faq = sec(univers, "faq");
-    const commerce = univers === "commerces";
+  const aPartirDe = (p) => {
+    const prix = p.formules.map((f) => f.prix).filter((x) => x != null).map(nb);
+    return prix.length === p.formules.length ? Math.min(...prix) + " €" : null;
+  };
+  const lienDetail = (u, p) => `labo/tarifs-detail.html?pour=${u}&projet=${p.id}`;
+  const lienContact = (u, titre) => `contact.html?formule=${encodeURIComponent(titre)}&pour=${u}`;
 
+  function promesse() {
+    return `<ul class="tp-promesse">
+      <li>Les mêmes prix pour tous</li><li>Tout est écrit à l'avance</li><li>Aucun frais caché</li></ul>`;
+  }
+
+  // ---------- Page « Tarifs » : choisir son projet ----------
+  function accueil(P, u) {
+    const liste = P[u];
     app.innerHTML = `
     <section class="tp-tete container">
       <p class="tp-eyebrow">Tarifs</p>
-      <h1>Combien ça coûte ?</h1>
-      <p class="tp-chapo">${commerce ? "Des prix fixes, TVA comprise. Choisissez une formule, je vous réponds sous 48 h." : "Des prix fixes et sans surprise. Choisissez une formule, je vous réponds sous 48 h."}</p>
-      <div class="tp-bascule" role="group" aria-label="Les tarifs pour">
-        <button type="button" data-u="particuliers" aria-pressed="${!commerce}">Particulier</button>
-        <button type="button" data-u="commerces" aria-pressed="${commerce}">Commerce</button>
+      <h1>Des prix clairs, <em>pour tous</em></h1>
+      <p class="tp-chapo">Choisissez votre projet pour voir les formules et leurs prix.</p>
+      <div class="tp-bascule" role="group" aria-label="Vous êtes">
+        <button type="button" data-u="particuliers" aria-pressed="${u === "particuliers"}">Particulier</button>
+        <button type="button" data-u="commerces" aria-pressed="${u === "commerces"}">Commerce</button>
       </div>
+    </section>
+    <section class="container tp-projets-grille tp-n${liste.length}" aria-label="Vos projets">
+      ${liste.map((p) => `
+      <a class="tp-tuile" href="${esc(lienDetail(u, p))}">
+        <img src="${esc(img(p.photo, 800))}" alt="" loading="lazy" style="object-position:${esc(p.position)}" />
+        <span class="tp-tuile-voile"></span>
+        <span class="tp-tuile-texte">
+          <b>${esc(p.nom)}</b>
+          <small>${esc(p.pourqui)}</small>
+          <span class="tp-tuile-prix">dès ${aPartirDe(p) ? esc(aPartirDe(p)) : prixHtml(null)}</span>
+          <span class="tp-tuile-lien">Voir les formules ${fleche}</span>
+        </span>
+      </a>`).join("")}
+    </section>
+    <section class="container tp-bas">${promesse()}
+      <p class="tp-aide">Pas sûr de votre choix ? <a href="contact.html?pour=${u}">Écrivez-moi</a>, je vous conseille.</p>
+    </section>`;
+    app.querySelectorAll("[data-u]").forEach((b) => b.addEventListener("click", () => window.Univers && window.Univers.definir(b.dataset.u)));
+  }
+
+  // ---------- Page d'un projet : ses formules ----------
+  function detail(P, u, id, faq) {
+    const p = P[u].find((x) => x.id === id) || P[u][0];
+    document.title = `Tarifs ${p.nom} – Nicolas Leveugle, photographe à Ath (maquette)`;
+    const autres = P[u].filter((x) => x !== p);
+    app.innerHTML = `
+    <section class="container tp-fil"><a href="labo/tarifs.html?pour=${u}">← Tous les tarifs</a></section>
+    <section class="container tp-detail-tete">
+      <div>
+        <p class="tp-eyebrow">Tarifs · ${u === "commerces" ? "Commerce" : "Particulier"}</p>
+        <h1>${esc(p.nom)}</h1>
+        <p class="tp-chapo">${esc(p.pourqui)}. Prix fixes, les mêmes pour tous.</p>
+      </div>
+      <figure><img src="${esc(img(p.photo, 1200))}" alt="" style="object-position:${esc(p.position)}" /></figure>
     </section>
 
     <section class="container tp-formules" aria-label="Les formules">
-      <div class="tp-grille">${plans.map(carte).join("")}</div>
-      ${siteSeul ? `<p class="tp-extra">Seulement un site vitrine ? <b>${esc(siteSeul.price)}</b> — <a href="${esc(lien(siteSeul.title))}">en parler</a></p>` : ""}
-      <p class="tp-inclus">Toujours inclus : <span>galerie privée en ligne</span><span>aucune limite de photos</span><span>déplacements autour d'Ath</span></p>
+      <div class="tp-grille tp-n${p.formules.length}">
+        ${p.formules.map((f) => `
+        <article class="tp-carte${f.phare ? " est-phare" : ""}">
+          ${f.phare ? '<p class="tp-badge">Le plus choisi</p>' : ""}
+          <h2>${esc(f.nom)}</h2>
+          <p class="tp-duree">${esc(f.duree)}</p>
+          <p class="tp-prix"><strong>${prixHtml(f.prix)}</strong>${f.barre ? `<small>${esc(f.barre)}</small>` : ""}</p>
+          <ul>${f.inclus.map((x) => `<li>${coche}<span>${esc(x)}</span></li>`).join("")}</ul>
+          <a class="btn ${f.phare ? "btn-primary" : "btn-contour"}" href="${esc(lienContact(u, f.nom))}">Réserver</a>
+        </article>`).join("")}
+      </div>
+      <p class="tp-inclus">Toujours inclus : <span>galerie privée en ligne</span><span>aucune limite de photos</span><span>réponse sous 48&nbsp;h</span></p>
+      ${!p.options && p.note ? `<p class="tp-note">${esc(p.note)}</p>` : ""}
     </section>
+
+    ${p.options ? `
+    <section class="container tp-options" aria-labelledby="tp-opt-t">
+      <h2 id="tp-opt-t">Options, à prix fixe</h2>
+      <ul>${p.options.map(([n, prix, unite]) => `<li><span>${esc(n)}</span><b>${prixHtml(prix)} <small>${esc(unite)}</small></b></li>`).join("")}</ul>
+      ${p.note ? `<p class="tp-note">${esc(p.note)}</p>` : ""}
+    </section>` : ""}
 
     ${faq ? `
     <section class="container tp-faq" aria-labelledby="tp-faq-t">
       <h2 id="tp-faq-t">Vos questions</h2>
-      ${faq.data.items.slice(0, 5).map((q) => `<details><summary>${esc(q.question)}</summary><p>${esc(q.answer)}</p></details>`).join("")}
+      ${faq.data.items.slice(0, 4).map((q) => `<details><summary>${esc(q.question)}</summary><p>${esc(q.answer)}</p></details>`).join("")}
     </section>` : ""}
 
-    <section class="container tp-fin">
-      <h2>Vous hésitez ?</h2>
-      <p>Dites-moi votre projet en deux lignes, je vous conseille la bonne formule.</p>
-      <a class="btn btn-contour" href="contact.html?pour=${univers}">M'écrire</a>
+    <section class="container tp-autres" aria-label="Autres tarifs">
+      <p class="tp-eyebrow">Voir aussi</p>
+      <div>${autres.map((x) => `<a href="${esc(lienDetail(u, x))}"><span>${esc(x.nom)}</span><small>dès ${aPartirDe(x) ? esc(aPartirDe(x)) : prixHtml(null)}</small>${fleche}</a>`).join("")}</div>
     </section>`;
-
-    app.querySelectorAll("[data-u]").forEach((b) => b.addEventListener("click", () => window.Univers && window.Univers.definir(b.dataset.u)));
   }
 
   const courant = () => (document.documentElement.dataset.univers === "commerces" ? "commerces" : "particuliers");
-  fetch("content/pages/services.json").then((r) => r.json()).then((d) => {
-    DATA = d;
-    univers = courant();
+  fetch("content/pages/services.json").then((r) => r.json()).then((services) => {
+    const P = projets(services);
+    const id = new URLSearchParams(location.search).get("projet");
+    const faqDe = (u) => services.sections.find((s) => s.type === "faq" && s.tab === u);
+    const pourUrl = new URLSearchParams(location.search).get("pour");
+    let u = vue === "detail" && /^(particuliers|commerces)$/.test(pourUrl || "") ? pourUrl : courant();
+    const dessiner = () => (vue === "detail" ? detail(P, u, id, faqDe(u)) : accueil(P, u));
     dessiner();
-    new MutationObserver(() => { if (courant() !== univers) { univers = courant(); dessiner(); } })
-      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-univers"] });
+    new MutationObserver(() => {
+      if (courant() === u) return;
+      u = courant();
+      if (vue === "detail") location.href = `labo/tarifs.html?pour=${u}`;
+      else dessiner();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-univers"] });
   });
 })();

@@ -1,74 +1,118 @@
-/* Maquette v2 : page Tarifs simple. Couleurs = celles du site (jour/nuit). */
+/* Maquette v3 : tarifs en deux niveaux (choisir son projet → voir ses formules). Couleurs du site, jour/nuit. */
 .tarifs-page { color: var(--couleur-texte); }
 .tarifs-page section { padding: 0; }
 .tarifs-page h1, .tarifs-page h2, .tarifs-page h3 { font-family: "Cormorant Garamond", serif; font-weight: 400; margin: 0; }
-.tarifs-page h1, .tarifs-page h2 { text-transform: uppercase; }
+.tarifs-page h1 { text-transform: uppercase; font-size: clamp(2.3rem, 5vw, 3.6rem); line-height: 1.05; }
+.tarifs-page h1 em { font-style: italic; }
 .tarifs-page p { margin: 0; }
 .tp-eyebrow { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--couleur-texte-attenue); margin-bottom: 12px !important; }
+.tp-chapo { margin-top: 14px !important; max-width: 34em; color: var(--couleur-texte-attenue); line-height: 1.6; }
+.tp-a-completer { display: inline-block; padding: 0 .25em; border: 1px dashed currentColor; border-radius: 6px; opacity: .55; }
 
-/* En-tête : une question, une phrase, un choix */
-.tarifs-page .tp-tete { text-align: center; padding: 56px 24px 8px; }
-.tp-tete h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.05; }
-.tp-chapo { margin: 14px auto 0 !important; max-width: 34em; color: var(--couleur-texte-attenue); line-height: 1.6; }
-.tp-bascule { display: inline-flex; margin-top: 28px; padding: 4px; border: 1px solid var(--couleur-bordure); border-radius: 999px; background: var(--couleur-carte); }
+/* ---------- Page « Tarifs » ---------- */
+.tarifs-page .tp-tete { text-align: center; padding: 56px 24px 0; }
+.tp-tete .tp-chapo { margin-left: auto; margin-right: auto; }
+.tp-bascule { display: inline-flex; margin-top: 26px; padding: 4px; border: 1px solid var(--couleur-bordure); border-radius: 999px; background: var(--couleur-carte); }
 .tp-bascule button { border: 0; background: transparent; color: var(--couleur-texte); font: inherit; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; padding: 12px 26px; border-radius: 999px; cursor: pointer; transition: background .25s, color .25s; }
 .tp-bascule button[aria-pressed="true"] { background: var(--couleur-texte); color: var(--couleur-sur-accent); }
 
-/* Les 3 cartes */
-.tarifs-page .tp-formules { padding: 44px 24px 16px; }
-.tp-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; max-width: 1080px; margin: 0 auto; }
-.tp-carte { position: relative; display: flex; flex-direction: column; background: var(--couleur-carte); border: 1px solid var(--couleur-bordure); border-radius: var(--rayon-bordure); overflow: hidden; }
-.tp-carte.est-phare { border-color: var(--couleur-texte); box-shadow: 0 0 0 1px var(--couleur-texte); }
-.tp-badge { position: absolute; z-index: 1; top: 12px; left: 50%; transform: translateX(-50%); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: var(--couleur-texte); color: var(--couleur-sur-accent); white-space: nowrap; }
-.tp-carte-photo { aspect-ratio: 16/9; overflow: hidden; background: var(--couleur-fond-alt); }
-.tp-carte-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.tp-carte-corps { display: flex; flex-direction: column; flex: 1; padding: 22px 24px 24px; text-align: center; }
-.tp-carte h3 { font-size: 1.55rem; }
-.tp-pourqui { margin-top: 4px !important; font-size: .9rem; color: var(--couleur-texte-attenue); min-height: 2.8em; }
-.tp-prix { margin: 8px 0 18px !important; min-height: 3.4rem; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 2px 10px; }
-.tp-prix strong { font-family: "Cormorant Garamond", serif; font-weight: 400; font-size: 3rem; line-height: 1; }
-.tp-prix strong.est-devis { font-size: 2.3rem; }
-.tp-prix small { font-size: .82rem; color: var(--couleur-texte-attenue); }
-.tp-carte ul { list-style: none; padding: 16px 0 0; margin: 0 0 24px; border-top: 1px solid var(--couleur-bordure); display: grid; gap: 10px; flex: 1; align-content: start; text-align: left; }
-.tp-carte li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; font-size: .92rem; line-height: 1.45; }
-.tp-carte li svg { margin-top: 2px; }
-.tarifs-page .tp-carte .btn, .tarifs-page .tp-fin .btn { justify-content: center; text-align: center; border: 1px solid var(--couleur-texte); }
-.tarifs-page .tp-carte .btn-primary { background: var(--couleur-texte); color: var(--couleur-sur-accent); }
-.tarifs-page .tp-carte .btn-contour:hover, .tarifs-page .tp-fin .btn:hover { background: var(--couleur-texte); color: var(--couleur-sur-accent); }
+.tarifs-page .tp-projets-grille { display: grid; gap: 20px; padding: 40px 24px 0; max-width: 1180px; }
+.tp-projets-grille.tp-n3 { grid-template-columns: repeat(3, 1fr); }
+.tp-projets-grille.tp-n2 { grid-template-columns: repeat(2, 1fr); max-width: 900px; }
+.tp-tuile { position: relative; display: block; aspect-ratio: 4/5; overflow: hidden; border-radius: var(--rayon-bordure); color: #f3f3f5; text-decoration: none; background: #222; }
+.tp-projets-grille.tp-n2 .tp-tuile { aspect-ratio: 4/4.4; }
+.tp-tuile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.tp-tuile-voile { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,12,.82) 0%, rgba(10,10,12,.35) 45%, rgba(10,10,12,0) 70%); }
+.tp-tuile-texte { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 26px 24px; display: grid; gap: 4px; }
+.tp-tuile b { font-family: "Cormorant Garamond", serif; font-weight: 400; font-size: 2.1rem; line-height: 1.05; text-transform: uppercase; }
+.tp-tuile small { font-size: .9rem; opacity: .85; }
+.tp-tuile-prix { margin-top: 10px; font-family: "Cormorant Garamond", serif; font-size: 1.6rem; }
+.tp-tuile-lien { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; border: 1px solid rgba(243,243,245,.7); border-radius: 999px; padding: 10px 16px; justify-self: start; transition: background .25s, color .25s; }
+.tp-tuile:hover img { transform: scale(1.05); }
+.tp-tuile:hover .tp-tuile-lien { background: #f3f3f5; color: #121214; }
 
-.tp-extra { text-align: center; margin-top: 22px !important; font-size: .95rem; color: var(--couleur-texte-attenue); }
-.tp-extra b { color: var(--couleur-texte); font-weight: 500; }
-.tp-extra a { color: var(--couleur-texte); }
-.tp-inclus { text-align: center; margin-top: 18px !important; font-size: .9rem; color: var(--couleur-texte-attenue); }
+.tarifs-page .tp-bas { padding: 34px 24px 80px; text-align: center; }
+.tp-promesse { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
+.tp-promesse li { display: inline-flex; align-items: center; gap: 8px; }
+.tp-promesse li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--couleur-texte); }
+.tp-aide { margin-top: 18px !important; color: var(--couleur-texte-attenue); }
+.tp-aide a, .tp-fil a { color: var(--couleur-texte); }
+
+/* ---------- Page d'un projet ---------- */
+.tarifs-page .tp-fil { padding: 22px 24px 0; font-size: .85rem; }
+.tp-fil a { text-decoration: none; letter-spacing: .04em; }
+.tarifs-page .tp-detail-tete { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; padding: 18px 24px 0; }
+.tp-detail-tete figure { margin: 0; aspect-ratio: 16/10; overflow: hidden; border-radius: var(--rayon-bordure); }
+.tp-detail-tete img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.tarifs-page .tp-formules { padding: 48px 24px 0; }
+.tp-grille { display: grid; gap: 22px; margin: 0 auto; align-items: stretch; }
+.tp-grille.tp-n3 { grid-template-columns: repeat(3, 1fr); max-width: 1080px; }
+.tp-grille.tp-n2 { grid-template-columns: repeat(2, 1fr); max-width: 760px; }
+.tp-carte { position: relative; display: flex; flex-direction: column; padding: 34px 28px 28px; text-align: center; background: var(--couleur-carte); border: 1px solid var(--couleur-bordure); border-radius: var(--rayon-bordure); }
+.tp-carte.est-phare { border-color: var(--couleur-texte); box-shadow: 0 0 0 1px var(--couleur-texte); }
+.tp-badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: var(--couleur-texte); color: var(--couleur-sur-accent); white-space: nowrap; }
+.tp-carte h2 { font-size: 1.7rem; }
+.tp-duree { margin-top: 4px !important; font-size: .9rem; color: var(--couleur-texte-attenue); }
+.tp-prix { margin: 16px 0 20px !important; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.tp-prix strong { font-family: "Cormorant Garamond", serif; font-weight: 400; font-size: 3.2rem; line-height: 1; }
+.tp-prix small { font-size: .82rem; color: var(--couleur-texte-attenue); }
+.tp-carte ul { list-style: none; padding: 18px 0 0; margin: 0 0 26px; border-top: 1px solid var(--couleur-bordure); display: grid; gap: 10px; flex: 1; align-content: start; text-align: left; }
+.tp-carte li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; font-size: .93rem; line-height: 1.45; }
+.tp-carte li svg { margin-top: 2px; }
+.tarifs-page .tp-carte .btn { justify-content: center; border: 1px solid var(--couleur-texte); }
+.tarifs-page .tp-carte .btn-primary { background: var(--couleur-texte); color: var(--couleur-sur-accent); }
+.tarifs-page .tp-carte .btn-contour:hover { background: var(--couleur-texte); color: var(--couleur-sur-accent); }
+.tp-inclus { text-align: center; margin-top: 22px !important; font-size: .9rem; color: var(--couleur-texte-attenue); }
 .tp-inclus span { color: var(--couleur-texte); }
 .tp-inclus span + span::before { content: " · "; color: var(--couleur-texte-attenue); }
 
-/* Questions */
-.tarifs-page .tp-faq { max-width: 760px; margin: 0 auto; padding: 64px 24px 8px; }
-.tp-faq h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); margin-bottom: 16px; text-align: center; }
+.tarifs-page .tp-options { max-width: 760px; margin: 0 auto; padding: 56px 24px 0; }
+.tp-options h2, .tp-faq h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); text-transform: uppercase; margin-bottom: 14px; text-align: center; }
+.tp-options ul { list-style: none; margin: 0; padding: 0; }
+.tp-options li { display: flex; justify-content: space-between; gap: 20px; padding: 15px 2px; border-top: 1px solid var(--couleur-bordure); }
+.tp-options li:last-child { border-bottom: 1px solid var(--couleur-bordure); }
+.tp-options b { font-weight: 500; white-space: nowrap; }
+.tp-options small { font-weight: 400; color: var(--couleur-texte-attenue); }
+.tp-note { margin-top: 14px !important; text-align: center; font-size: .88rem; color: var(--couleur-texte-attenue); }
+.tarifs-page .tp-note-seule { padding-top: 12px; }
+
+.tarifs-page .tp-faq { max-width: 760px; margin: 0 auto; padding: 56px 24px 0; }
 .tp-faq details { border-top: 1px solid var(--couleur-bordure); }
 .tp-faq details:last-of-type { border-bottom: 1px solid var(--couleur-bordure); }
-.tp-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 18px 2px; font-size: 1rem; }
+.tp-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 17px 2px; }
 .tp-faq summary::-webkit-details-marker { display: none; }
 .tp-faq summary::after { content: "+"; font-size: 1.4rem; line-height: 1; transition: transform .25s; }
 .tp-faq details[open] summary::after { transform: rotate(45deg); }
-.tp-faq details p { padding: 0 2px 20px; line-height: 1.65; color: var(--couleur-texte-attenue); }
+.tp-faq details p { padding: 0 2px 18px; line-height: 1.65; color: var(--couleur-texte-attenue); }
 
-/* Fin */
-.tarifs-page .tp-fin { text-align: center; padding: 56px 24px 80px; }
-.tp-fin h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); margin-bottom: 10px; }
-.tp-fin p { color: var(--couleur-texte-attenue); margin-bottom: 22px !important; }
+.tarifs-page .tp-autres { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; text-align: center; }
+.tp-autres div { display: grid; gap: 10px; }
+.tp-autres a { display: grid; grid-template-columns: 1fr auto 20px; align-items: center; gap: 14px; padding: 18px 22px; border: 1px solid var(--couleur-bordure); border-radius: 14px; color: var(--couleur-texte); text-decoration: none; text-align: left; transition: border-color .25s, background .25s; }
+.tp-autres a span { font-family: "Cormorant Garamond", serif; font-size: 1.35rem; }
+.tp-autres a small { color: var(--couleur-texte-attenue); }
+.tp-autres a:hover { border-color: var(--couleur-texte); background: var(--couleur-carte); }
 
-/* Téléphone : cartes l'une sous l'autre, la formule mise en avant en premier */
+/* ---------- Téléphone ---------- */
 @media (max-width: 860px) {
-  .tarifs-page .tp-tete { padding: 32px 20px 0; }
+  .tarifs-page .tp-tete { padding: 30px 20px 0; }
   .tp-bascule { display: flex; max-width: 360px; margin-left: auto; margin-right: auto; }
   .tp-bascule button { flex: 1; padding: 13px 10px; }
-  .tarifs-page .tp-formules { padding: 28px 20px 8px; }
-  .tp-grille { grid-template-columns: 1fr; gap: 18px; max-width: 460px; }
-  .tp-pourqui { min-height: 0; }
+  .tarifs-page .tp-projets-grille { padding: 26px 20px 0; gap: 14px; }
+  .tp-projets-grille.tp-n3, .tp-projets-grille.tp-n2 { grid-template-columns: 1fr; }
+  .tp-tuile, .tp-projets-grille.tp-n2 .tp-tuile { aspect-ratio: 4/3.4; }
+  .tp-tuile-texte { padding: 20px; }
+  .tp-tuile b { font-size: 1.8rem; }
+  .tp-tuile-prix { margin-top: 4px; font-size: 1.35rem; }
+  .tp-tuile-lien { margin-top: 8px; }
+  .tarifs-page .tp-bas { padding: 28px 20px 56px; }
+  .tp-promesse { flex-direction: column; align-items: center; }
+  .tarifs-page .tp-detail-tete { grid-template-columns: 1fr; gap: 20px; padding: 14px 20px 0; }
+  .tp-detail-tete figure { order: -1; }
+  .tarifs-page .tp-formules { padding: 40px 20px 0; }
+  .tp-grille.tp-n3, .tp-grille.tp-n2 { grid-template-columns: 1fr; gap: 26px; }
   .tp-inclus span { display: block; }
   .tp-inclus span + span::before { content: ""; }
-  .tarifs-page .tp-faq { padding-top: 48px; }
-  .tarifs-page .tp-fin { padding-bottom: 56px; }
+  .tarifs-page .tp-options, .tarifs-page .tp-faq { padding: 44px 20px 0; }
+  .tarifs-page .tp-autres { padding: 44px 20px 56px; }
 }
