@@ -32,9 +32,6 @@
 .tp-tuile:hover .tp-tuile-lien { background: #f3f3f5; color: #121214; }
 
 .tarifs-page .tp-bas { padding: 34px 24px 80px; text-align: center; }
-.tp-promesse { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
-.tp-promesse li { display: inline-flex; align-items: center; gap: 8px; }
-.tp-promesse li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--couleur-texte); }
 .tp-aide { margin-top: 18px !important; color: var(--couleur-texte-attenue); }
 .tp-aide a, .tp-fil a { color: var(--couleur-texte); }
 
@@ -72,7 +69,8 @@
 .tp-options ul { list-style: none; margin: 0; padding: 0; }
 .tp-options li { display: flex; justify-content: space-between; gap: 20px; padding: 15px 2px; border-top: 1px solid var(--couleur-bordure); }
 .tp-options li:last-child { border-bottom: 1px solid var(--couleur-bordure); }
-.tp-options b { font-weight: 500; white-space: nowrap; }
+.tp-options b { font-weight: 500; text-align: right; }
+.tp-options small { display: block; }
 .tp-options small { font-weight: 400; color: var(--couleur-texte-attenue); }
 .tp-note { margin-top: 14px !important; text-align: center; font-size: .88rem; color: var(--couleur-texte-attenue); }
 .tarifs-page .tp-note-seule { padding-top: 12px; }
@@ -106,7 +104,6 @@
   .tp-tuile-prix { margin-top: 4px; font-size: 1.35rem; }
   .tp-tuile-lien { margin-top: 8px; }
   .tarifs-page .tp-bas { padding: 28px 20px 56px; }
-  .tp-promesse { flex-direction: column; align-items: center; }
   .tarifs-page .tp-detail-tete { grid-template-columns: 1fr; gap: 20px; padding: 14px 20px 0; }
   .tp-detail-tete figure { order: -1; }
   .tarifs-page .tp-formules { padding: 40px 20px 0; }

@@ -11,6 +11,15 @@
   const coche = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const fleche = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11M11 5.500l4.500 4.500-4.500 4.500" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+  // ---------- Options (grille de l'app de gestion, décembre 2026) ----------
+  const CATALOGUE = {
+    heure: ["Heure supplémentaire sur place", "70 €", "par heure"],
+    lieu: ["Lieu supplémentaire", "30 €", ""],
+    express: ["Livraison express (photos sous 48 h)", "50 €", ""],
+  };
+  const DEPLACEMENT = ["Déplacement", "Gratuit jusqu'à 15 km d'Ath", "puis 0,40 € par km, aller-retour"];
+  const OPTIONS = (cles) => [...cles.map((c) => CATALOGUE[c]), DEPLACEMENT];
+
   // ---------- Les projets ----------
   function projets(services) {
     const plans = (tab) => (services.sections.find((s) => s.type === "tarifs" && s.tab === tab) || { data: { plans: [] } }).data.plans;
@@ -22,14 +31,14 @@
       particuliers: [
         {
           id: "mariage", nom: "Mariage", photo: "mariages/premiere-danse-etincelles", position: "50% 40%",
-          pourqui: "Des préparatifs à la première danse",
+          pourqui: "De la cérémonie à l'ouverture du bal",
           formules: [
-            { nom: "Cérémonie", duree: "Environ 2 h", prix: null, inclus: ["La cérémonie", "Les photos de groupe", "Une courte séance à deux"] },
-            { nom: "Demi-journée", duree: "Environ 5 h", prix: null, phare: true, inclus: ["Préparatifs ou vin d'honneur", "La cérémonie et les groupes", "Votre séance de couple"] },
-            { nom: "Journée complète", duree: "Environ 10 h", prix: null, inclus: ["Des préparatifs à la première danse", "Tous les moments clés", "Votre séance de couple"] },
+            { nom: "Cérémonie", duree: "Environ 2 h 30", prix: "300 €", inclus: ["Mairie ou église", "Les photos de groupe", "Votre séance de couple"] },
+            { nom: "Demi-journée", duree: "Environ 5 h 30", prix: "590 €", phare: true, inclus: ["Préparatifs ou cérémonie", "Le vin d'honneur", "Photos de groupe et de couple"] },
+            { nom: "Journée complète", duree: "Environ 10 h", prix: "990 €", inclus: ["Des préparatifs à l'ouverture du bal", "Tous les moments clés", "Photos de groupe et de couple"] },
           ],
-          options: [["Heure supplémentaire", null, "par heure"], ["Déplacement au-delà de la région d'Ath", null, "par km"]],
-          note: "Un acompte bloque la date, le solde se règle le jour J.",
+          options: OPTIONS(["heure", "express"]),
+          note: "Un acompte de 30 % bloque la date, le solde se règle le jour J.",
         },
         {
           id: "seance", nom: "Séance photo", photo: "portfolio/portraits/img1", position: "50% 55%",
@@ -38,16 +47,17 @@
             { nom: dec.title, duree: "Environ 1 h", prix: dec.price, inclus: ["1 lieu", "Idéal pour un portrait ou une photo de profil", "Galerie privée en ligne"] },
             { nom: comp.title, duree: "Environ 2 h", prix: comp.price, phare: true, inclus: ["Plusieurs lieux possibles", "Idéal pour un couple ou une famille", "Galerie privée en ligne"] },
           ],
-          options: [["Déplacement au-delà de la région d'Ath", null, "par km"]],
+          options: OPTIONS(["lieu", "express"]),
         },
         {
           id: "evenement", nom: "Événement", photo: "mariages/sortie-confettis", position: "50% 45%",
-          pourqui: "Anniversaire, baptême, fête, entreprise",
+          pourqui: "Anniversaire, baptême, communion, fête, entreprise",
           formules: [
-            { nom: "2 heures", duree: "Environ 2 h", prix: null, inclus: ["Les moments forts", "Photos de groupe", "Galerie privée en ligne"] },
-            { nom: "4 heures", duree: "Environ 4 h", prix: null, phare: true, inclus: ["Tout l'événement ou presque", "Photos de groupe et d'ambiance", "Galerie privée en ligne"] },
+            { nom: "2 heures", duree: "Jusqu'à 2 h sur place", prix: "200 €", inclus: ["Anniversaire, baptême, communion", "Photos de groupe et d'ambiance", "Galerie privée en ligne"] },
+            { nom: "4 heures", duree: "Jusqu'à 4 h sur place", prix: "360 €", phare: true, inclus: ["Tout l'événement ou presque", "Photos de groupe et d'ambiance", "Galerie privée en ligne"] },
+            { nom: "6 heures", duree: "Jusqu'à 6 h sur place", prix: "490 €", inclus: ["Fête, soirée, journée d'entreprise", "Photos de groupe et d'ambiance", "Galerie privée en ligne"] },
           ],
-          options: [["Heure supplémentaire", null, "par heure"], ["Déplacement au-delà de la région d'Ath", null, "par km"]],
+          options: OPTIONS(["heure", "express"]),
         },
       ],
       commerces: [
@@ -58,6 +68,7 @@
             { nom: ess.title, duree: "Environ 1 h sur place", prix: ess.price, inclus: ["Liste des photos préparée ensemble", "Photos retouchées, prêtes à publier", "Utilisation publicitaire incluse"] },
             { nom: cc.title, duree: "Environ 2 h sur place", prix: cc.price, phare: true, inclus: ["Votre lieu, vos produits et votre équipe", "Liste des photos préparée ensemble", "Utilisation publicitaire incluse"] },
           ],
+          options: OPTIONS(["express"]),
           note: "Prix TVA comprise.",
         },
         {
@@ -80,18 +91,13 @@
   const lienDetail = (u, p) => `labo/tarifs-detail.html?pour=${u}&projet=${p.id}`;
   const lienContact = (u, titre) => `contact.html?formule=${encodeURIComponent(titre)}&pour=${u}`;
 
-  function promesse() {
-    return `<ul class="tp-promesse">
-      <li>Les mêmes prix pour tous</li><li>Tout est écrit à l'avance</li><li>Aucun frais caché</li></ul>`;
-  }
-
   // ---------- Page « Tarifs » : choisir son projet ----------
   function accueil(P, u) {
     const liste = P[u];
     app.innerHTML = `
     <section class="tp-tete container">
       <p class="tp-eyebrow">Tarifs</p>
-      <h1>Des prix clairs, <em>pour tous</em></h1>
+      <h1>Mes <em>tarifs</em></h1>
       <p class="tp-chapo">Choisissez votre projet pour voir les formules et leurs prix.</p>
       <div class="tp-bascule" role="group" aria-label="Vous êtes">
         <button type="button" data-u="particuliers" aria-pressed="${u === "particuliers"}">Particulier</button>
@@ -111,7 +117,7 @@
         </span>
       </a>`).join("")}
     </section>
-    <section class="container tp-bas">${promesse()}
+    <section class="container tp-bas">
       <p class="tp-aide">Pas sûr de votre choix ? <a href="contact.html?pour=${u}">Écrivez-moi</a>, je vous conseille.</p>
     </section>`;
     app.querySelectorAll("[data-u]").forEach((b) => b.addEventListener("click", () => window.Univers && window.Univers.definir(b.dataset.u)));
@@ -128,7 +134,7 @@
       <div>
         <p class="tp-eyebrow">Tarifs · ${u === "commerces" ? "Commerce" : "Particulier"}</p>
         <h1>${esc(p.nom)}</h1>
-        <p class="tp-chapo">${esc(p.pourqui)}. Prix fixes, les mêmes pour tous.</p>
+        <p class="tp-chapo">${esc(p.pourqui)}.</p>
       </div>
       <figure><img src="${esc(img(p.photo, 1200))}" alt="" style="object-position:${esc(p.position)}" /></figure>
     </section>
@@ -140,7 +146,7 @@
           ${f.phare ? '<p class="tp-badge">Le plus choisi</p>' : ""}
           <h2>${esc(f.nom)}</h2>
           <p class="tp-duree">${esc(f.duree)}</p>
-          <p class="tp-prix"><strong>${prixHtml(f.prix)}</strong>${f.barre ? `<small>${esc(f.barre)}</small>` : ""}</p>
+          <p class="tp-prix"><strong>${f.prix == null ? prixHtml(null) : nb(f.prix) + " €"}</strong>${f.barre ? `<small>${esc(f.barre)}</small>` : ""}</p>
           <ul>${f.inclus.map((x) => `<li>${coche}<span>${esc(x)}</span></li>`).join("")}</ul>
           <a class="btn ${f.phare ? "btn-primary" : "btn-contour"}" href="${esc(lienContact(u, f.nom))}">Réserver</a>
         </article>`).join("")}
@@ -151,8 +157,8 @@
 
     ${p.options ? `
     <section class="container tp-options" aria-labelledby="tp-opt-t">
-      <h2 id="tp-opt-t">Options, à prix fixe</h2>
-      <ul>${p.options.map(([n, prix, unite]) => `<li><span>${esc(n)}</span><b>${prixHtml(prix)} <small>${esc(unite)}</small></b></li>`).join("")}</ul>
+      <h2 id="tp-opt-t">Options</h2>
+      <ul>${p.options.map(([n, prix, unite]) => `<li><span>${esc(n)}</span><b>${prixHtml(prix)}${unite ? ` <small>${esc(unite)}</small>` : ""}</b></li>`).join("")}</ul>
       ${p.note ? `<p class="tp-note">${esc(p.note)}</p>` : ""}
     </section>` : ""}
 
