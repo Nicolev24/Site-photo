@@ -7,7 +7,7 @@ Fichiers : `index.html`, `css/accueil.css`, `js/accueil.js` (autonomes : n'utili
 ## Ce que voit le visiteur
 1. **Ouverture** : titre « Photographe à Ath — La lumière d'abord. » en haut, **3 Polaroïds** au milieu (une photo devant, deux qui dépassent derrière), phrase + Particulier/Commerce + « Les formules » en bas. Ordinateur : texte à gauche, pile à droite.
 2. **Au défilement** (l'écran reste en place) : la photo de devant monte à la vitesse du doigt, les deux autres s'écartent sur les côtés, le titre s'efface, puis **« Derrière l'objectif — Je suis Nicolas »** apparaît en fondu (photo entière centrée + texte + liens).
-3. Ensuite : **les formules** (lues dans `content/pages/services.json`, selon l'univers) → **les 4 étapes** (01 et 03 à gauche, 02 et 04 alignées à droite) → 3 points forts → « À vous de passer devant l'objectif » (Réserver) → pied.
+3. Ensuite : **les formules** = une carte par projet (Mariage, Séance photo… lus dans `content/tarifs.json`, selon l'univers, sans prix) avec « Voir les formules » vers la page du projet → **les 4 étapes** (01 et 03 à gauche, 02 et 04 alignées à droite) → 3 points forts → « À vous de passer devant l'objectif » (Réserver) → pied.
 
 ## Comment c'est fait
 - Classes posées dans le `<head>` : `js`, `chapitres` (toujours), `large` (≥ 900 px), `calme` (mouvements réduits : pas de Polaroïds, tout est posé), `data-theme`.

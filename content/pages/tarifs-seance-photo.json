@@ -1,0 +1,16 @@
+{
+  "seo": {
+    "title": "Tarifs séance photo – Portrait, couple, famille à Ath | Nicolas Leveugle",
+    "description": "Séance photo à Ath : formule découverte 120 € (environ 1 h), formule complète 200 € (environ 2 h). Portrait, couple, famille. Galerie privée en ligne.",
+    "og_image": "images/portfolio/portraits/img1.jpg"
+  },
+  "sections": [
+    {
+      "id": "formules",
+      "type": "tarifs_projet",
+      "data": {
+        "projet": "seance"
+      }
+    }
+  ]
+}

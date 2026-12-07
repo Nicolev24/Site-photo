@@ -610,18 +610,13 @@ function activerEnvoi(form, email) {
 async function remplirFormules(select, basePath) {
   const groupes = [];
   try {
-    const page = await fetchJson(basePath, "content/pages/services.json");
-    const sections = page.sections || [];
-    const onglets = sections.find((s) => s.type === "onglets_tarifs")?.data?.tabs || [];
-    sections
-      .filter((s) => s.type === "tarifs")
-      .forEach((s) => {
-        const titres = (s.data?.plans || []).map((p) => p.title).filter(Boolean);
-        if (!titres.length) return;
-        if (!estDeLUnivers(s.tab)) return;
-        const libelle = universCourant() ? "" : onglets.find((t) => t.id === s.tab)?.label || "";
-        groupes.push({ libelle, titres });
-      });
+    // Décembre 2026 : les formules viennent de content/tarifs.json (un groupe par projet).
+    const tarifs = await chargerTarifs(basePath);
+    (tarifs.projets || []).forEach((p) => {
+      if (!estDeLUnivers(p.univers)) return;
+      const titres = (p.formules || []).map((f) => f.nom).filter(Boolean);
+      if (titres.length) groupes.push({ libelle: p.nom, titres });
+    });
   } catch (e) {
     console.error(e);
   }
@@ -784,15 +779,13 @@ function buildCitation(data) {
 async function buildApercuFormules(data, basePath) {
   let colonnes = [];
   try {
-    const page = await fetchJson(basePath, "content/pages/services.json");
-    const sections = page.sections || [];
-    const onglets = sections.find((s) => s.type === "onglets_tarifs")?.data?.tabs || [];
-    colonnes = sections
-      .filter((s) => s.type === "tarifs" && s.tab)
-      .map((s) => ({
-        univers: s.tab,
-        nom: onglets.find((t) => t.id === s.tab)?.label || s.tab,
-        plans: (s.data?.plans || []).filter((p) => p.title),
+    // Décembre 2026 : un projet par ligne (Mariage, Séance photo…), avec son prix de départ.
+    const tarifs = await chargerTarifs(basePath);
+    colonnes = [["particuliers", "Particuliers"], ["commerces", "Commerces"]]
+      .map(([univers, nom]) => ({
+        univers,
+        nom,
+        plans: (tarifs.projets || []).filter((p) => p.univers === univers).map((p) => ({ title: p.nom, price: prixDepart(p) ? "dès " + prixDepart(p) : "" })),
       }))
       .filter((c) => c.plans.length);
   } catch (e) {
@@ -905,7 +898,7 @@ function buildLiensPhotos(data, basePath) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       if (!window.Univers || window.Univers.aChoisi() || typeof window.ouvrirChoixUnivers !== "function") return;
       // seules les pages qui changent selon l'univers posent la question
-      if (!/^(a-propos|moi|travail|services|contact)\.html/.test((tuile.getAttribute("href") || "").replace(/^.*\//, ""))) return;
+      if (!/^(a-propos|moi|travail|services|contact|tarifs-[a-z-]+)\.html/.test((tuile.getAttribute("href") || "").replace(/^.*\//, ""))) return;
       e.preventDefault();
       window.ouvrirChoixUnivers(tuile.getAttribute("href"), { titre: data.choix_titre, intro: data.choix_intro });
     });
@@ -1294,6 +1287,157 @@ function buildEtapes(data, basePath) {
   return section;
 }
 
+// ---------- Tarifs (décembre 2026) ----------
+//
+// Tous les prix sont dans content/tarifs.json (modifiable dans l'admin, page « Tarifs »).
+// « tarifs_projets » : la page Tarifs (services.html) = un choix par type de projet,
+// selon l'univers (Particulier / Commerce). « tarifs_projet » : la page d'un projet
+// (tarifs-mariage.html…) = ses formules, ses options, les questions fréquentes.
+
+function chargerTarifs(basePath) {
+  return fetchJson(basePath, "content/tarifs.json");
+}
+
+function prixDepart(projet) {
+  const prix = (projet.formules || []).map((f) => parseInt(String(f.prix || "").replace(/[^\d]/g, ""), 10)).filter((n) => n > 0);
+  return prix.length ? Math.min(...prix) + " €" : "";
+}
+
+const TP_COCHE = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const TP_FLECHE = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function lienProjet(projet, basePath) {
+  return `${resolveHref(projet.page + ".html", basePath)}?pour=${encodeURIComponent(projet.univers)}`;
+}
+
+async function buildTarifsProjets(data, basePath) {
+  const tarifs = await chargerTarifs(basePath);
+  const u = universCourant() || "particuliers";
+  const projets = (tarifs.projets || []).filter((p) => p.univers === u);
+  const bascule = ["particuliers", "commerces"]
+    .map((id) => `<button type="button" data-tp-univers="${id}" aria-pressed="${id === u}">${id === "commerces" ? "Commerce" : "Particulier"}</button>`)
+    .join("");
+  const noeud = el(
+    "div",
+    { class: "tarifs-page" },
+    `
+    <section class="tp-tete container">
+      ${data.eyebrow ? `<p class="tp-eyebrow">${escapeHtml(data.eyebrow)}</p>` : ""}
+      <h1>${titreHtml(data.title || "Mes *tarifs*")}</h1>
+      ${data.text ? `<p class="tp-chapo">${escapeHtml(data.text)}</p>` : ""}
+      <div class="tp-bascule" role="group" aria-label="Vous êtes">${bascule}</div>
+    </section>
+    <section class="container tp-projets-grille tp-n${projets.length}" aria-label="Vos projets">
+      ${projets
+        .map(
+          (p) => `
+      <a class="tp-tuile" href="${escapeHtml(lienProjet(p, basePath))}">
+        <img src="${resolveSrc(p.image, basePath)}"${attributsTaillesHtml(p.image, basePath, "(max-width: 860px) 100vw, 33vw")} alt="${escapeHtml(p.alt || "")}" loading="lazy" decoding="async" style="object-position:${escapeHtml(p.position || "50% 50%")}" />
+        <span class="tp-tuile-voile"></span>
+        <span class="tp-tuile-texte">
+          <span class="tp-tuile-nom">${escapeHtml(p.nom)}</span>
+          <span class="tp-tuile-pourqui">${escapeHtml(p.pourqui || "")}</span>
+          ${prixDepart(p) ? `<span class="tp-tuile-prix">dès ${escapeHtml(prixDepart(p))}</span>` : ""}
+          <span class="tp-tuile-lien">Voir les formules ${TP_FLECHE}</span>
+        </span>
+      </a>`
+        )
+        .join("")}
+    </section>
+    <section class="container tp-bas">
+      <p class="tp-aide">${escapeHtml(data.aide || "Pas sûr de votre choix ?")} <a href="${resolveHref("contact.html", basePath)}?pour=${u}">Écrivez-moi</a>, je vous conseille.</p>
+    </section>`
+  );
+  noeud.querySelectorAll("[data-tp-univers]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const barre = document.querySelector(`#univers-barre [data-univers="${b.dataset.tpUnivers}"]`);
+      if (barre) barre.click();
+      else if (window.Univers) window.Univers.definir(b.dataset.tpUnivers);
+    })
+  );
+  return noeud;
+}
+
+async function buildTarifsProjet(data, basePath) {
+  const tarifs = await chargerTarifs(basePath);
+  const projets = tarifs.projets || [];
+  const p = projets.find((x) => x.id === data.projet) || projets[0];
+  if (!p) return null;
+  // La page d'un projet appartient à un univers : on l'affiche dans le bon. Si le visiteur
+  // change d'univers depuis la barre, on le ramène à la page Tarifs de l'autre univers.
+  if (window.Univers && universCourant() !== p.univers) {
+    if (window.__tarifsProjetAffiche === p.id && typeof window.naviguerVers === "function") {
+      setTimeout(() => window.naviguerVers(resolveHref("services.html", basePath)), 0);
+    } else {
+      window.Univers.definir(p.univers);
+      document.querySelectorAll("#univers-barre [data-univers]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.univers === p.univers)));
+    }
+  }
+  window.__tarifsProjetAffiche = p.id;
+  const contact = (titre) => `${resolveHref("contact.html", basePath)}?formule=${encodeURIComponent(titre)}&pour=${p.univers}`;
+  const options = [...(p.options || []).filter((o) => o && o.nom), tarifs.deplacement].filter(Boolean);
+  const faq = ((tarifs.faq || {})[p.univers] || []).filter((q) => q && q.question);
+  const autres = projets.filter((x) => x.univers === p.univers && x !== p);
+  const inclus = (tarifs.inclus || []).filter(Boolean);
+  return el(
+    "div",
+    { class: "tarifs-page" },
+    `
+    <section class="container tp-fil"><a href="${resolveHref("services.html", basePath)}?pour=${p.univers}">← Tous les tarifs</a></section>
+    <section class="container tp-detail-tete">
+      <div>
+        <p class="tp-eyebrow">Tarifs · ${p.univers === "commerces" ? "Commerce" : "Particulier"}</p>
+        <h1>${escapeHtml(p.nom)}</h1>
+        ${p.pourqui ? `<p class="tp-chapo">${escapeHtml(p.pourqui)}.</p>` : ""}
+      </div>
+      <figure><img src="${resolveSrc(p.image, basePath)}"${attributsTaillesHtml(p.image, basePath, "(max-width: 860px) 100vw, 50vw")} alt="${escapeHtml(p.alt || "")}" fetchpriority="high" decoding="async" style="object-position:${escapeHtml(p.position || "50% 50%")}" /></figure>
+    </section>
+    <section class="container tp-formules" aria-label="Les formules">
+      <div class="tp-grille tp-n${(p.formules || []).length}">
+        ${(p.formules || [])
+          .map(
+            (f) => `
+        <article class="tp-carte${f.phare ? " est-phare" : ""}">
+          ${f.phare ? '<p class="tp-badge">Le plus choisi</p>' : ""}
+          <h2>${escapeHtml(f.nom)}</h2>
+          ${f.duree ? `<p class="tp-duree">${escapeHtml(f.duree)}</p>` : ""}
+          <p class="tp-prix"><strong>${escapeHtml(f.prix)}</strong>${f.detail_prix ? `<small>${escapeHtml(f.detail_prix)}</small>` : ""}</p>
+          <ul>${(f.inclus || []).filter(Boolean).map((x) => `<li>${TP_COCHE}<span>${escapeHtml(x)}</span></li>`).join("")}</ul>
+          <a class="btn ${f.phare ? "btn-primary" : "btn-contour"}" href="${escapeHtml(contact(f.nom))}">Réserver</a>
+        </article>`
+          )
+          .join("")}
+      </div>
+      ${inclus.length ? `<p class="tp-inclus">Toujours inclus : ${inclus.map((x) => `<span>${escapeHtml(x)}</span>`).join("")}</p>` : ""}
+    </section>
+    ${
+      options.length
+        ? `<section class="container tp-options" aria-labelledby="tp-opt-t">
+      <h2 id="tp-opt-t">Options</h2>
+      <ul>${options.map((o) => `<li><span>${escapeHtml(o.nom)}</span><b>${escapeHtml(o.prix)}${o.detail ? `<small>${escapeHtml(o.detail)}</small>` : ""}</b></li>`).join("")}</ul>
+      ${p.note ? `<p class="tp-note">${escapeHtml(p.note)}</p>` : ""}
+    </section>`
+        : ""
+    }
+    ${
+      faq.length
+        ? `<section class="container tp-faq" aria-labelledby="tp-faq-t">
+      <h2 id="tp-faq-t">Vos questions</h2>
+      ${faq.map((q) => `<details><summary>${escapeHtml(q.question)}</summary><p>${escapeHtml(q.answer)}</p></details>`).join("")}
+    </section>`
+        : ""
+    }
+    ${
+      autres.length
+        ? `<section class="container tp-autres" aria-label="Autres tarifs">
+      <p class="tp-eyebrow">Voir aussi</p>
+      <div>${autres.map((x) => `<a href="${escapeHtml(lienProjet(x, basePath))}"><span>${escapeHtml(x.nom)}</span><small>${prixDepart(x) ? "dès " + escapeHtml(prixDepart(x)) : ""}</small>${TP_FLECHE}</a>`).join("")}</div>
+    </section>`
+        : ""
+    }`
+  );
+}
+
 const SECTION_BUILDERS = {
   hero: buildHero,
   texte_image: buildTexteImage,
@@ -1320,6 +1464,8 @@ const SECTION_BUILDERS = {
   bande_photos: buildBandePhotos,
   instagram: buildInstagram,
   etapes: buildEtapes,
+  tarifs_projets: buildTarifsProjets,
+  tarifs_projet: buildTarifsProjet,
 };
 
 // Met en évidence toute note du type "[À COMPLÉTER]" ou

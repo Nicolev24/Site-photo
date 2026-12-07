@@ -68,16 +68,16 @@
     particuliers: { image: "images/mariages/maries-colonnes.jpg", pos: "50% 35%" },
     commerces: { image: "images/commerces/barbier-sourire-client.jpg", pos: "50% 30%" },
   };
+  // Secours si content/tarifs.json ne se charge pas : un projet par carte (pas de prix sur l'accueil).
   const FORMULES = {
     particuliers: [
-      { title: "Formule découverte", features: ["Environ 1h de séance", "1 lieu", "Galerie privée en ligne"], image: "images/portfolio/portraits/img1.jpg" },
-      { title: "Formule complète", badge: "Le plus demandé", features: ["2h à 3h de séance", "Plusieurs lieux possibles", "Galerie privée en ligne"], image: "images/mariages/baiser-pont-chateau.jpg" },
-      { title: "Sur devis", features: ["Événements, journées complètes, entreprises...", "Durée et lieux adaptés à votre besoin", "Galerie privée en ligne"], image: "images/mariages/premiere-danse-etincelles.jpg" },
+      { title: "Mariage", features: ["Cérémonie", "Demi-journée", "Journée complète"], image: "images/mariages/premiere-danse-etincelles.jpg", lien: "tarifs-mariage.html" },
+      { title: "Séance photo", features: ["Portrait, couple, famille", "Formule découverte", "Formule complète"], image: "images/portfolio/portraits/img1.jpg", lien: "tarifs-seance-photo.html" },
+      { title: "Événement", features: ["Anniversaire, baptême, communion", "2 h, 4 h ou 6 h"], image: "images/mariages/sortie-confettis.jpg", lien: "tarifs-evenement.html" },
     ],
     commerces: [
-      { title: "Séance photo commerce", features: ["1h sur place", "Photos retouchées", "Prêtes pour Google, les réseaux et votre site"], image: "images/commerces/barbier-sourire-client.jpg" },
-      { title: "Site vitrine 1 page", features: ["Un site moderne et rapide", "Adapté à tous les écrans", "Vos photos intégrées"], image: "images/formules/site-vitrine.jpg" },
-      { title: "Pack Photo + Site", badge: "Le plus choisi", features: ["Séance photo commerce incluse", "Site vitrine 1 page inclus"], image: "images/commerces/salon-vue-ensemble.jpg" },
+      { title: "Photos de votre commerce", features: ["Pour Google, vos réseaux et votre site", "Séance Essentielle", "Séance Complète"], image: "images/commerces/salon-vue-ensemble.jpg", lien: "tarifs-photos-commerce.html" },
+      { title: "Site web", features: ["Site vitrine 1 page", "Pack Photo + Site"], image: "images/formules/site-vitrine.jpg", lien: "tarifs-site-web.html" },
     ],
   };
 
@@ -163,7 +163,7 @@
           ${p.badge ? `<p class="carte-badge">${echapper(p.badge)}</p>` : ""}
           <h3 class="carte-titre">${echapper(titre)}</h3>
           ${points.length ? `<ul class="carte-points">${points.map((f) => `<li>${echapper(f)}</li>`).join("")}</ul>` : ""}
-          <div class="actions"><a class="lien" href="${BASE}contact.html?pour=${u}&amp;formule=${encodeURIComponent(titre)}">Réserver cette formule</a></div>
+          <div class="actions">${p.lien ? `<a class="lien" href="${BASE}${p.lien}?pour=${u}">Voir les formules</a>` : `<a class="lien" href="${BASE}contact.html?pour=${u}&amp;formule=${encodeURIComponent(titre)}">Réserver cette formule</a>`}</div>
         </li>`;
       })
       .join("");
@@ -219,7 +219,7 @@
   // ---------- Données du site (admin) ----------
   function chargerDonnees() {
     const lire = (f) => fetch(BASE + f, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    return Promise.all([lire("content/pages/services.json"), lire("content/contact.json"), lire("content/images.json"), lire("content/accueil.json")]).then(([services, contact, images, perso]) => {
+    return Promise.all([lire("content/pages/services.json"), lire("content/contact.json"), lire("content/images.json"), lire("content/accueil.json"), lire("content/tarifs.json")]).then(([services, contact, images, perso, tarifs]) => {
       if (perso) {
         PERSO = perso;
         ["particuliers", "commerces"].forEach((u) => {
@@ -229,11 +229,21 @@
       manifeste = (images && images.images) || {};
       const d = { plans: { particuliers: [], commerces: [] } };
       ((services && services.sections) || []).forEach((s) => {
-        if (s.type === "tarifs" && d.plans[s.tab]) d.plans[s.tab] = s.data.plans || [];
         if (s.type === "reassurance") {
           const items = (s.data.items || []).filter((it) => it && it.text).slice(0, 3);
           if (items.length) listeEtiquettes.innerHTML = items.map((it) => `<li>${echapper(it.text)}</li>`).join("");
         }
+      });
+      // Décembre 2026 : une carte par projet (Mariage, Séance photo…), qui mène à sa page de formules.
+      ((tarifs && tarifs.projets) || []).forEach((p) => {
+        if (!d.plans[p.univers]) return;
+        d.plans[p.univers].push({
+          title: p.nom,
+          image: p.image,
+          alt: p.alt,
+          features: [p.pourqui].concat((p.formules || []).map((f) => f.nom)).filter(Boolean).slice(0, 3),
+          lien: `${p.page}.html`,
+        });
       });
       donnees = d;
       if (contact) {

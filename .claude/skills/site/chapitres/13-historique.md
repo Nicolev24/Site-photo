@@ -1,9 +1,12 @@
 # Décisions et essais passés
 
-*Mis à jour : 17 novembre 2026* — pour ne pas reproposer ce qui a déjà été refusé.
+*Mis à jour : 7 décembre 2026* — pour ne pas reproposer ce qui a déjà été refusé.
 
 | Quand | Essai | Résultat |
 |---|---|---|
+| déc. 2026 | Page Tarifs v1 (labo) : choix du projet en boutons, conseil, composeur de pack, étapes | refusé : « trop de boutons, on ne sait pas où cliquer » |
+| déc. 2026 | Page Tarifs v2 : 3 cartes par univers, mariage « sur devis » | refusé : « on est revenu à la page de départ », « sur devis » fait penser à des prix à la tête du client |
+| déc. 2026 | Page Tarifs v3 : choix du projet (grandes photos) → une page de formules par projet, prix fixes de l'app de gestion | **validé** et publié (7 déc.) ; phrases « aucun frais caché… » retirées à sa demande |
 | nov. 2026 | Accueils successifs : diptyque, Polaroïds sur photo « cinéma », etc. (branches `accueil-*`, `refonte-*`) | remplacés |
 | nov. 2026 | Accueil « de la lentille à la photo » : Leica 3D en direct (Three.js, `labo/appareil/`) puis modèles scannés Nikon/Olympus | refusé : « trop faux, ça se voit que c'est de la 3D » |
 | nov. 2026 | Même idée en **film calculé** (Blender Cycles, 216 images, `labo/accueil/sequence/`) joué au défilement | beau sur PC mais flou/saccadé, lourd (~17 Mo), long à recalculer → abandonné pour les Polaroïds |

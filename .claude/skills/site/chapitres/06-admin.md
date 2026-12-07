@@ -1,6 +1,6 @@
 # L'admin et le contenu
 
-*Mis à jour : 17 novembre 2026*
+*Mis à jour : 7 décembre 2026*
 
 ## Connexion
 - Adresse : `https://nicolasleveugle.be/admin/` (`noindex`, interdit dans `robots.txt`).
@@ -16,6 +16,7 @@
 
 ## À savoir
 - La page **« Accueil »** de l'admin est un formulaire propre (`openAccueilEditor` dans `admin/app.js`) qui écrit `content/accueil.json` (chapitre 4), avec la vue actuelle du site en dessous. L'ancien `content/pages/index.json` n'est plus affiché.
+- La page **« Tarifs »** et les pages **« Tarifs · … »** de l'admin ouvrent un formulaire propre (`openTarifsEditor`, vue `#view-tarifs`) qui écrit `content/tarifs.json` : par projet, nom, « pour qui », photo, formules (nom, prix, durée, texte sous le prix, ce qui est inclus, mise en avant), options ; puis « toujours inclus », déplacement, questions particuliers et commerces. Un projet ne s'ajoute pas depuis l'admin (il faut créer sa page, chapitre 3).
 - La **couleur d'accent** (`appearance.json`) n'a plus d'effet.
 - `admin/preview.html` : aperçu d'un brouillon (même style que le site).
 - Thème de l'admin : jour/nuit propre à l'admin (`localStorage` `admin-theme`, attribut `data-theme="dark"`), couleurs accordées au site.

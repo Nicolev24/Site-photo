@@ -1,0 +1,16 @@
+{
+  "seo": {
+    "title": "Tarifs site vitrine pour commerce | Nicolas Leveugle",
+    "description": "Site vitrine 1 page 490 € ou pack Photo + Site 600 € (au lieu de 640 €). Maquette gratuite avant de commencer. Prix TVA comprise.",
+    "og_image": "images/formules/site-vitrine.jpg"
+  },
+  "sections": [
+    {
+      "id": "formules",
+      "type": "tarifs_projet",
+      "data": {
+        "projet": "site"
+      }
+    }
+  ]
+}

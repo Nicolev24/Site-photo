@@ -998,7 +998,9 @@ function renderSidebarPagesList() {
     btn.className = "admin-sidebar-item";
     btn.textContent = p.title;
     btn.dataset.slug = p.slug;
-    btn.addEventListener("click", () => (p.slug === "index" ? openAccueilEditor(btn) : openPageEditor(p.slug, p.title)));
+    btn.addEventListener("click", () =>
+      p.slug === "index" ? openAccueilEditor(btn) : p.slug === "services" || /^tarifs-/.test(p.slug) ? openTarifsEditor(btn, p.slug) : openPageEditor(p.slug, p.title)
+    );
     list.appendChild(btn);
   });
 }
@@ -1596,6 +1598,209 @@ document.getElementById("accueil-save").addEventListener("click", async (e) => {
     showStatus("Enregistrement…", "loading");
     await putJsonFileWithRetry("content/accueil.json", accueilEtat, "Mise à jour de l'accueil (admin)");
     showStatus("Accueil enregistré ✓ — visible sur le site dans environ 1 minute.", "success");
+  } catch (err) {
+    showStatus(`Erreur : ${err.message}`, "error");
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+
+// ========================================================================
+// Tarifs (décembre 2026) : toutes les formules et leurs prix dans content/tarifs.json.
+// La page Tarifs (services) et les pages « Tarifs · … » ouvrent ce formulaire.
+// ========================================================================
+
+let tarifsEtat = null;
+
+async function openTarifsEditor(btn, slug) {
+  try {
+    showStatus("Chargement des tarifs…", "loading");
+    const { data } = await getJsonFile("content/tarifs.json");
+    tarifsEtat = data;
+    statusEl.hidden = true;
+  } catch (err) {
+    showStatus(`Erreur : ${err.message}`, "error");
+    return;
+  }
+  showView("view-tarifs");
+  setActiveSidebarItem(btn);
+  renderTarifsForm();
+  // Page « Tarifs · Mariage » → le projet Mariage ouvert ; page Tarifs → tout fermé sauf le premier.
+  const i = (tarifsEtat.projets || []).findIndex((p) => p.page === slug);
+  if (i >= 0) {
+    document.querySelectorAll("#tarifs-form details.tarifs-projet").forEach((x) => (x.open = false));
+    const cible = document.querySelector(`#tarifs-form [data-photo="${i}"]`)?.closest("details");
+    if (cible) {
+      cible.open = true;
+      cible.scrollIntoView({ block: "start" });
+    }
+  }
+}
+
+function renderTarifsForm() {
+  const d = tarifsEtat;
+  const esc = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const champ = (cle, label, valeur, lignes = 1, aide = "") =>
+    `<div class="admin-field"><label>${label}</label>${
+      lignes > 1 ? `<textarea rows="${lignes}" data-cle="${cle}">${esc(valeur)}</textarea>` : `<input type="text" data-cle="${cle}" value="${esc(valeur)}" />`
+    }${aide ? `<small class="admin-hint">${aide}</small>` : ""}</div>`;
+  const liste = (cle, label, valeurs, lignes = 3) =>
+    `<div class="admin-field"><label>${label}</label><textarea rows="${lignes}" data-liste="${cle}">${esc((valeurs || []).join("\n"))}</textarea><small class="admin-hint">Une ligne par point.</small></div>`;
+  const vignette = (chemin) => `../images/tailles/${String(chemin || "").replace(/^images\//, "").replace(/\.[a-z]+$/i, "")}-480.webp`;
+
+  const projet = (p, i) => `
+    <details class="admin-card tarifs-projet"${i === 0 ? " open" : ""}>
+      <summary><b>${esc(p.nom)}</b> <span>${p.univers === "commerces" ? "Commerce" : "Particulier"} · ${(p.formules || []).map((f) => esc(f.prix)).join(" · ")}</span></summary>
+      <div class="tarifs-projet-tete">
+        <button type="button" class="accueil-pola tarifs-photo" data-photo="${i}" title="Changer la photo"><img src="${vignette(p.image)}" alt="" /><span>Changer</span></button>
+        <div>
+          ${champ(`projets.${i}.nom`, "Nom du projet", p.nom)}
+          ${champ(`projets.${i}.pourqui`, "Pour qui (une ligne)", p.pourqui)}
+          ${champ(`projets.${i}.note`, "Petite note sous les options (facultatif)", p.note)}
+        </div>
+      </div>
+      <h4>Formules</h4>
+      <div class="tarifs-formules">
+        ${(p.formules || [])
+          .map(
+            (f, j) => `
+        <div class="tarifs-formule${f.phare ? " est-phare" : ""}">
+          ${champ(`projets.${i}.formules.${j}.nom`, "Nom", f.nom)}
+          <div class="tarifs-duo">
+            ${champ(`projets.${i}.formules.${j}.prix`, "Prix", f.prix, 1, "ex. 200 €")}
+            ${champ(`projets.${i}.formules.${j}.duree`, "Durée", f.duree)}
+          </div>
+          ${champ(`projets.${i}.formules.${j}.detail_prix`, "Sous le prix (facultatif)", f.detail_prix, 1, "ex. au lieu de 640 €")}
+          ${liste(`projets.${i}.formules.${j}.inclus`, "Ce qui est inclus", f.inclus)}
+          <label class="tarifs-case"><input type="checkbox" data-phare="${i}.${j}" ${f.phare ? "checked" : ""} /> Mise en avant (« Le plus choisi »)</label>
+          <button type="button" class="btn-outline btn-small" data-retirer-formule="${i}.${j}">Retirer cette formule</button>
+        </div>`
+          )
+          .join("")}
+      </div>
+      <button type="button" class="btn-outline btn-small" data-ajouter-formule="${i}">+ Ajouter une formule</button>
+      <h4>Options de ce projet</h4>
+      ${(p.options || [])
+        .map(
+          (o, j) => `
+      <div class="tarifs-duo tarifs-option">
+        ${champ(`projets.${i}.options.${j}.nom`, "Option", o.nom)}
+        ${champ(`projets.${i}.options.${j}.prix`, "Prix", o.prix)}
+        <button type="button" class="btn-outline btn-small" data-retirer-option="${i}.${j}">Retirer</button>
+      </div>`
+        )
+        .join("")}
+      <button type="button" class="btn-outline btn-small" data-ajouter-option="${i}">+ Ajouter une option</button>
+      <p class="admin-hint">Le déplacement est ajouté tout seul à chaque projet (réglé plus bas).</p>
+    </details>`;
+
+  const faq = (u, nom) => `
+    <div class="admin-card">
+      <h3>Questions fréquentes · ${nom}</h3>
+      ${((d.faq || {})[u] || [])
+        .map(
+          (q, j) => `
+      <div class="tarifs-question">
+        ${champ(`faq.${u}.${j}.question`, "Question", q.question)}
+        ${champ(`faq.${u}.${j}.answer`, "Réponse", q.answer, 3)}
+        <button type="button" class="btn-outline btn-small" data-retirer-question="${u}.${j}">Retirer cette question</button>
+      </div>`
+        )
+        .join("")}
+      <button type="button" class="btn-outline btn-small" data-ajouter-question="${u}">+ Ajouter une question</button>
+    </div>`;
+
+  document.getElementById("tarifs-form").innerHTML = `
+    <h3>Particuliers</h3>
+    ${(d.projets || []).map((p, i) => (p.univers === "particuliers" ? projet(p, i) : "")).join("")}
+    <h3>Commerces</h3>
+    ${(d.projets || []).map((p, i) => (p.univers === "commerces" ? projet(p, i) : "")).join("")}
+    <div class="admin-card">
+      <h3>Sur toutes les pages de tarifs</h3>
+      ${liste("inclus", "« Toujours inclus »", d.inclus, 3)}
+      <div class="tarifs-duo">
+        ${champ("deplacement.prix", "Déplacement", (d.deplacement || {}).prix)}
+        ${champ("deplacement.detail", "Détail du déplacement", (d.deplacement || {}).detail)}
+      </div>
+    </div>
+    ${faq("particuliers", "Particuliers")}
+    ${faq("commerces", "Commerces")}`;
+
+  const form = document.getElementById("tarifs-form");
+  const viser = (chemin) => {
+    const parts = chemin.split(".");
+    let o = tarifsEtat;
+    parts.slice(0, -1).forEach((k) => (o = o[k] = o[k] || {}));
+    return [o, parts[parts.length - 1]];
+  };
+  form.querySelectorAll("[data-cle]").forEach((el) =>
+    el.addEventListener("input", () => {
+      const [o, k] = viser(el.dataset.cle);
+      o[k] = el.value;
+    })
+  );
+  form.querySelectorAll("[data-liste]").forEach((el) =>
+    el.addEventListener("input", () => {
+      const [o, k] = viser(el.dataset.liste);
+      o[k] = el.value.split("\n").map((x) => x.trim()).filter(Boolean);
+    })
+  );
+  const garderOuverts = () => Array.from(form.querySelectorAll("details.tarifs-projet")).map((x) => x.open);
+  const redessiner = () => {
+    const ouverts = garderOuverts();
+    renderTarifsForm();
+    document.querySelectorAll("#tarifs-form details.tarifs-projet").forEach((x, i) => (x.open = !!ouverts[i]));
+  };
+  const surClic = (attr, faire) =>
+    form.querySelectorAll(`[${attr}]`).forEach((b) =>
+      b.addEventListener("click", () => {
+        faire(b.getAttribute(attr).split("."));
+        redessiner();
+      })
+    );
+  form.querySelectorAll("[data-phare]").forEach((c) =>
+    c.addEventListener("change", () => {
+      const [i, j] = c.dataset.phare.split(".").map(Number);
+      tarifsEtat.projets[i].formules.forEach((f, k) => (f.phare = k === j ? c.checked : false));
+      redessiner();
+    })
+  );
+  surClic("data-ajouter-formule", ([i]) => tarifsEtat.projets[i].formules.push({ nom: "Nouvelle formule", duree: "", prix: "", detail_prix: "", phare: false, inclus: [] }));
+  surClic("data-retirer-formule", ([i, j]) => {
+    if (tarifsEtat.projets[i].formules.length > 1 && confirm("Retirer cette formule ?")) tarifsEtat.projets[i].formules.splice(Number(j), 1);
+  });
+  surClic("data-ajouter-option", ([i]) => (tarifsEtat.projets[i].options = tarifsEtat.projets[i].options || []).push({ nom: "", prix: "", detail: "" }));
+  surClic("data-retirer-option", ([i, j]) => tarifsEtat.projets[i].options.splice(Number(j), 1));
+  surClic("data-ajouter-question", ([u]) => ((tarifsEtat.faq = tarifsEtat.faq || {})[u] = tarifsEtat.faq[u] || []).push({ question: "", answer: "" }));
+  surClic("data-retirer-question", ([u, j]) => {
+    if (confirm("Retirer cette question ?")) tarifsEtat.faq[u].splice(Number(j), 1);
+  });
+  form.querySelectorAll("[data-photo]").forEach((b) =>
+    b.addEventListener("click", () =>
+      ouvrirPhototheque({
+        surChoix: ([photo]) => {
+          tarifsEtat.projets[Number(b.dataset.photo)].image = photo.chemin;
+          b.querySelector("img").src = vignette(photo.chemin);
+        },
+        surFichiers: () => showStatus("Pour une nouvelle photo, importe-la d'abord dans la photothèque (Mon travail), puis choisis-la ici.", "error"),
+      })
+    )
+  );
+}
+
+document.getElementById("tarifs-save").addEventListener("click", async (e) => {
+  const btn = e.currentTarget;
+  const vides = (tarifsEtat.projets || []).flatMap((p) => (p.formules || []).filter((f) => !String(f.nom || "").trim() || !String(f.prix || "").trim()).map((f) => `${p.nom} : ${f.nom || "formule sans nom"}`));
+  if (vides.length) {
+    showStatus(`Il manque un nom ou un prix : ${vides.join(", ")}`, "error");
+    return;
+  }
+  btn.disabled = true;
+  try {
+    showStatus("Enregistrement…", "loading");
+    await putJsonFileWithRetry("content/tarifs.json", tarifsEtat, "Mise à jour des tarifs (admin)");
+    showStatus("Tarifs enregistrés ✓ — visibles sur le site dans environ 1 minute.", "success");
   } catch (err) {
     showStatus(`Erreur : ${err.message}`, "error");
   } finally {

@@ -1,0 +1,16 @@
+{
+  "seo": {
+    "title": "Tarifs photographe d'événement à Ath | Nicolas Leveugle",
+    "description": "Photographe pour anniversaire, baptême, communion, fête ou entreprise : 2 h 200 €, 4 h 360 €, 6 h 490 €. Ath, Wallonie, Bruxelles.",
+    "og_image": "images/mariages/sortie-confettis.jpg"
+  },
+  "sections": [
+    {
+      "id": "formules",
+      "type": "tarifs_projet",
+      "data": {
+        "projet": "evenement"
+      }
+    }
+  ]
+}

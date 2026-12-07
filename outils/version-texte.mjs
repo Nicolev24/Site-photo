@@ -41,6 +41,11 @@ const echapper = (v) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
+function prixDepartTexte(projet) {
+  const prix = (projet.formules || []).map((f) => parseInt(String(f.prix || "").replace(/[^\d]/g, ""), 10)).filter((n) => n > 0);
+  return prix.length ? `${Math.min(...prix)} €` : "";
+}
+
 function prixNumerique(prix) {
   const m = String(prix || "").replace(/\s/g, "").match(/^(\d+(?:[.,]\d+)?)€?$/);
   return m ? m[1].replace(",", ".") : null;
@@ -103,6 +108,36 @@ function versionTexte(page, donnees) {
         }
         if (d.note) morceaux.push(`<p>${echapper(d.note)}</p>`);
         break;
+      case "tarifs_projets": {
+        const u = Object.keys(UNIVERS);
+        morceaux.push(titre(d.title || "Tarifs", 1));
+        if (d.text) morceaux.push(`<p>${echapper(d.text)}</p>`);
+        for (const univers of u) {
+          morceaux.push(`<h2>${echapper(UNIVERS[univers])}</h2>`);
+          morceaux.push(`<ul>${(donnees.tarifs.projets || []).filter((p) => p.univers === univers).map((p) => `<li><a href="${echapper(p.page)}.html">${echapper(p.nom)}</a> : ${echapper(p.pourqui)}${prixDepartTexte(p) ? ` (dès ${echapper(prixDepartTexte(p))})` : ""}</li>`).join("")}</ul>`);
+        }
+        break;
+      }
+      case "tarifs_projet": {
+        const p = (donnees.tarifs.projets || []).find((x) => x.id === d.projet);
+        if (!p) break;
+        morceaux.push(titre(`Tarifs ${p.nom}`, 1));
+        if (p.pourqui) morceaux.push(`<p>${echapper(p.pourqui)}</p>`);
+        for (const f of p.formules || []) {
+          morceaux.push(`<h2>${echapper(f.nom)} : ${echapper(f.prix)}${f.detail_prix ? ` (${echapper(f.detail_prix)})` : ""}</h2>`);
+          if (f.duree) morceaux.push(`<p>${echapper(f.duree)}</p>`);
+          morceaux.push(`<ul>${(f.inclus || []).map((x) => `<li>${echapper(x)}</li>`).join("")}</ul>`);
+        }
+        const options = [...(p.options || []), donnees.tarifs.deplacement].filter((o) => o && o.nom);
+        if (options.length) morceaux.push(`<h2>Options</h2><ul>${options.map((o) => `<li>${echapper(o.nom)} : ${echapper(o.prix)}${o.detail ? ` ${echapper(o.detail)}` : ""}</li>`).join("")}</ul>`);
+        if (p.note) morceaux.push(`<p>${echapper(p.note)}</p>`);
+        const faq = ((donnees.tarifs.faq || {})[p.univers] || []).filter((q) => q && q.question);
+        if (faq.length) {
+          morceaux.push(`<h2>Questions fréquentes</h2>`);
+          for (const q of faq) morceaux.push(`<h3>${echapper(q.question)}</h3><p>${echapper(q.answer)}</p>`);
+        }
+        break;
+      }
       case "faq":
         morceaux.push(`<h2>${echapper((d.title || "Questions fréquentes") + suffixe(s))}</h2>`);
         for (const q of d.items || []) {
@@ -219,21 +254,19 @@ function versionTexte(page, donnees) {
 async function donneesStructurees(donnees) {
   const { contact } = donnees;
   const accueil = await lireJson("content/pages/index.json");
-  const services = await lireJson("content/pages/services.json").catch(() => ({ sections: [] }));
-
+  // Décembre 2026 : toutes les formules sont dans content/tarifs.json (une page par projet).
   const offres = [];
-  for (const s of services.sections || []) {
-    if (s.type !== "tarifs") continue;
-    for (const p of (s.data && s.data.plans) || []) {
-      const prix = prixNumerique(p.price);
+  for (const p of donnees.tarifs.projets || []) {
+    for (const f of p.formules || []) {
+      const prix = prixNumerique(f.prix);
       if (!prix) continue;
       offres.push({
         "@type": "Offer",
-        name: p.title,
-        category: UNIVERS[s.tab] || undefined,
+        name: /^(événement|séance|formule|site|pack)/i.test(f.nom) ? f.nom : `${p.nom} — ${f.nom}`,
+        category: UNIVERS[p.univers] || undefined,
         price: prix,
         priceCurrency: "EUR",
-        url: `${SITE}services.html${s.tab === "commerces" ? "?pour=commerces" : ""}`,
+        url: `${SITE}${p.page}.html`,
       });
     }
   }
@@ -277,6 +310,7 @@ function remplacerEntre(html, debut, fin, contenu, ancre) {
 const donnees = {
   contact: await lireJson("content/contact.json"),
   images: (await lireJson("content/images.json").catch(() => ({ images: {} }))).images || {},
+  tarifs: await lireJson("content/tarifs.json").catch(() => ({ projets: [] })),
 };
 const site = await lireJson("content/site.json");
 

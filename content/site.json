@@ -17,6 +17,26 @@
       "title": "Tarifs"
     },
     {
+      "slug": "tarifs-mariage",
+      "title": "Tarifs · Mariage"
+    },
+    {
+      "slug": "tarifs-seance-photo",
+      "title": "Tarifs · Séance photo"
+    },
+    {
+      "slug": "tarifs-evenement",
+      "title": "Tarifs · Événement"
+    },
+    {
+      "slug": "tarifs-photos-commerce",
+      "title": "Tarifs · Photos de votre commerce"
+    },
+    {
+      "slug": "tarifs-site-web",
+      "title": "Tarifs · Site web"
+    },
+    {
       "slug": "contact",
       "title": "Contact"
     },

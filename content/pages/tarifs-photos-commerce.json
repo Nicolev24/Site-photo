@@ -1,0 +1,16 @@
+{
+  "seo": {
+    "title": "Tarifs photos pour commerce à Ath | Nicolas Leveugle",
+    "description": "Photos de votre commerce pour Google, vos réseaux et votre site : séance Essentielle 150 €, séance Complète 230 €. Prix TVA comprise.",
+    "og_image": "images/commerces/salon-vue-ensemble.jpg"
+  },
+  "sections": [
+    {
+      "id": "formules",
+      "type": "tarifs_projet",
+      "data": {
+        "projet": "photos-commerce"
+      }
+    }
+  ]
+}
