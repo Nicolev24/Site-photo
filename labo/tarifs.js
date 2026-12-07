@@ -64,7 +64,7 @@
           pourqui: "Pour Google, vos réseaux et votre site",
           formules: [
             { nom: ess.title, duree: "Environ 1 h sur place", prix: ess.price, inclus: ["Liste des photos préparée ensemble", "Photos retouchées, prêtes à publier", "Utilisation publicitaire incluse"] },
-            { nom: cc.title, duree: "Environ 2 h sur place", prix: cc.price, phare: true, inclus: ["Votre lieu, vos produits et votre équipe", "Liste des photos préparée ensemble", "Utilisation publicitaire incluse"] },
+            { nom: cc.title, duree: "Environ 2 h sur place", prix: "230 €" /* même écart de 30 € qu’en 1 h (7 déc. 2026) */, phare: true, inclus: ["Votre lieu, vos produits et votre équipe", "Liste des photos préparée ensemble", "Utilisation publicitaire incluse"] },
           ],
           options: OPTIONS([]),
           note: "Prix TVA comprise.",
