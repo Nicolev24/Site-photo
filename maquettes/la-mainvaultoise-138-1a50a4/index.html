@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>La Mainvaultoise — Boucherie-Charcuterie à Mainvault (maquette)</title>
+<style>@font-face{font-family:"Fraunces";src:url("/maquettes/polices/fraunces.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("/maquettes/polices/fraunces-italic.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Manrope";src:url("/maquettes/polices/manrope.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+
+:root{
+  --vert:#1f5634;
+  --vert-fonce:#143d24;
+  --brique:#9c3f26;
+  --creme:#f4eddc;
+  --papier:#faf6ec;
+  --encre:#2a2119;
+  --gris:#5e5244;
+  --filet:rgba(42,33,25,.16);
+  --rayon:4px;
+  --titre:"Fraunces", serif;
+  --texte:"Manrope", sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papier);color:var(--encre);font-family:var(--texte);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brique);outline-offset:3px;border-radius:var(--rayon)}
+h1,h2,h3{font-family:var(--titre);font-weight:500;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0 0 16px;max-width:62ch}
+.enveloppe{width:min(1200px,100% - 48px);margin-inline:auto}
+
+/* Maquette */
+.maquette{background:var(--encre);color:var(--creme);font-size:13px;text-align:center;padding:8px 16px;letter-spacing:.02em}
+
+/* En-tête */
+.entete{border-bottom:1px solid var(--filet);background:var(--papier)}
+.entete .enveloppe{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.marque{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.marque strong{font-family:var(--titre);font-style:italic;font-weight:600;font-size:26px;color:var(--vert)}
+.marque small{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--brique);margin-top:6px;font-weight:600}
+.entete nav{display:flex;gap:32px;font-size:15px}
+.entete nav a{text-decoration:none;padding:12px 0;border-bottom:1px solid transparent;transition:border-color .2s}
+.entete nav a:hover{border-color:var(--brique)}
+.tel-entete{font-weight:700;color:var(--vert);text-decoration:none;white-space:nowrap}
+
+/* Bouton unique */
+.bouton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:var(--vert);color:var(--creme);text-decoration:none;font-weight:700;border-radius:var(--rayon);font-size:16px;transition:background .25s,transform .25s}
+.bouton:hover{background:var(--vert-fonce);transform:translateY(-2px)}
+.lien{font-weight:700;color:var(--brique);text-underline-offset:5px;text-decoration-thickness:1px;padding:12px 0;display:inline-block}
+.lien:hover{text-decoration-thickness:2px}
+
+/* Ouverture */
+.ouverture{padding:56px 0 72px}
+.ouverture .enveloppe{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.ouverture .lieu{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--brique);font-weight:700;margin-bottom:24px}
+.ouverture h1{font-size:clamp(52px,9vw,120px);color:var(--vert);font-style:italic;font-weight:600;line-height:.95;animation:monte 1s cubic-bezier(.2,.7,.2,1) both}
+.ouverture .sous{font-family:var(--titre);font-size:clamp(22px,2.6vw,30px);line-height:1.25;margin:24px 0 32px;max-width:24ch;animation:monte 1s .15s cubic-bezier(.2,.7,.2,1) both}
+.ouverture .sous em{color:var(--brique)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:24px;animation:monte 1s .3s cubic-bezier(.2,.7,.2,1) both}
+.sachet{margin:0;position:relative}
+.sachet .cadre{overflow:hidden;border-radius:var(--rayon);aspect-ratio:4/5;animation:devoile 1.4s .2s cubic-bezier(.7,0,.2,1) both}
+.sachet img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:zoom 14s ease-out both}
+.sachet figcaption,.credit{font-size:12px;color:var(--gris);margin-top:8px}
+.sachet .note{position:absolute;left:-32px;bottom:48px;background:var(--creme);border:1px solid var(--filet);padding:16px 20px;border-radius:var(--rayon);max-width:220px;font-size:14px;line-height:1.4}
+.sachet .note strong{display:block;font-family:var(--titre);font-size:32px;color:var(--vert);line-height:1}
+@keyframes monte{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes devoile{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+
+/* Bandeau qui défile */
+.defile{background:var(--vert);color:var(--creme);overflow:hidden;padding:16px 0;border-block:1px solid var(--vert-fonce)}
+.defile .piste{display:flex;width:max-content;animation:defile 38s linear infinite}
+.defile span{font-family:var(--titre);font-style:italic;font-size:clamp(22px,3vw,34px);padding-right:40px;white-space:nowrap}
+.defile span::after{content:"✶";font-style:normal;font-size:.55em;color:#e9c9a4;margin-left:40px;vertical-align:middle}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* Spécialités plein écran */
+.specialite{min-height:100svh;display:grid;align-items:center;position:relative;overflow:hidden;padding:96px 0}
+.specialite .enveloppe{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+.specialite .geant{grid-column:1/-1;font-family:var(--titre);font-weight:700;font-size:clamp(84px,19vw,280px);line-height:.85;letter-spacing:-.04em}
+.boudins{background:var(--creme)}
+.boudins .geant{color:var(--brique)}
+.boudins .texte{grid-column:1/7}
+.boudins .ici{grid-column:8/13}
+.tripes{background:var(--encre);color:var(--creme)}
+.tripes .geant{color:var(--creme);text-align:right}
+.tripes .texte{grid-column:6/13}
+.ruban{display:inline-block;font-family:var(--titre);font-style:italic;font-size:18px;color:var(--vert);border:1px solid currentColor;padding:6px 20px;border-radius:var(--rayon);margin-bottom:24px;position:relative}
+.tripes .ruban{color:#e9c9a4}
+.specialite h2{font-size:clamp(28px,3.4vw,44px);margin-bottom:16px}
+.specialite blockquote{margin:24px 0 0;padding-left:20px;border-left:2px solid var(--brique);font-family:var(--titre);font-style:italic;font-size:20px;line-height:1.45;max-width:40ch}
+.tripes blockquote{border-color:#e9c9a4}
+.specialite cite{display:block;font-family:var(--texte);font-style:normal;font-size:14px;margin-top:8px;opacity:.85}
+.ici{aspect-ratio:4/3;border:1.5px dashed rgba(42,33,25,.35);border-radius:var(--rayon);display:grid;place-items:center;text-align:center;padding:24px;color:var(--gris);font-family:var(--titre);font-style:italic;font-size:20px}
+
+/* L'étal */
+.etal{padding:120px 0}
+.etal .enveloppe{display:grid;grid-template-columns:4fr 8fr;gap:64px}
+.etal h2{font-size:clamp(40px,5vw,64px);color:var(--vert)}
+.etal .intro p{margin-top:24px;color:var(--gris)}
+.viandes{list-style:none;margin:0;padding:0;border-top:1px solid var(--filet)}
+.viandes li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--filet);padding:16px 0}
+.viandes .nom{font-family:var(--titre);font-size:clamp(32px,5vw,56px);line-height:1.1;transition:color .3s,transform .3s;transform-origin:left center}
+.viandes li:hover .nom{color:var(--brique);transform:scale(1.03)}
+.viandes .det{font-size:15px;color:var(--gris);text-align:right}
+.etal .suite{margin-top:32px;font-family:var(--titre);font-size:22px;font-style:italic;max-width:40ch}
+
+/* Horaires façon enseigne */
+.horaires{background:var(--vert);color:var(--creme);padding:96px 0}
+.horaires .enveloppe{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+.horaires h2{font-size:clamp(44px,6vw,80px);font-style:italic}
+.horaires .intro p{margin-top:24px;opacity:.92}
+.enseigne{border:2px solid var(--creme);border-radius:var(--rayon);padding:32px;outline:1px solid rgba(244,237,220,.4);outline-offset:6px}
+.enseigne table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.enseigne th,.enseigne td{padding:12px 0;border-bottom:1px solid rgba(244,237,220,.22);text-align:left;vertical-align:top}
+.enseigne tr:last-child th,.enseigne tr:last-child td{border-bottom:0}
+.enseigne th{font-family:var(--titre);font-weight:500;font-size:22px;width:38%}
+.enseigne td{font-size:17px;font-weight:600;text-align:right}
+.enseigne .ferme td,.enseigne .ferme th{opacity:.6}
+.enseigne .ferme td{font-weight:400;font-style:italic}
+
+/* La maison */
+.maison{padding:120px 0 96px}
+.maison .enveloppe{display:grid;grid-template-columns:6fr 5fr;gap:80px;align-items:center}
+.maison figure{margin:0}
+.maison .cadre{overflow:hidden;border-radius:var(--rayon);aspect-ratio:4/5}
+.maison img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.maison figure:hover img{transform:scale(1.04)}
+.maison h2{font-size:clamp(36px,4.4vw,58px);color:var(--vert);margin-bottom:24px}
+.maison .villages{font-family:var(--titre);font-style:italic;font-size:22px;color:var(--brique);margin-top:24px}
+
+/* Avis */
+.avis{background:var(--creme);padding:112px 0}
+.avis .tete{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:56px;flex-wrap:wrap}
+.avis h2{font-size:clamp(36px,4.4vw,58px);max-width:16ch}
+.avis .note{text-align:right}
+.avis .note strong{display:block;font-family:var(--titre);font-size:clamp(64px,8vw,104px);line-height:.9;color:var(--vert)}
+.avis .note span{font-size:15px;color:var(--gris)}
+.citations{display:grid;grid-template-columns:1.4fr 1fr;gap:24px 64px}
+.citations blockquote{margin:0;padding-top:24px;border-top:1px solid var(--filet)}
+.citations blockquote:first-child{grid-row:span 2}
+.citations p{font-family:var(--titre);font-size:21px;line-height:1.45}
+.citations blockquote:first-child p{font-size:clamp(24px,2.6vw,32px);line-height:1.3}
+.citations cite{font-style:normal;font-size:14px;color:var(--gris)}
+
+/* Venir */
+.venir{padding:112px 0 96px}
+.venir .enveloppe{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:end}
+.venir h2{font-size:clamp(44px,7vw,96px);color:var(--vert);line-height:.98}
+.venir address{font-style:normal;font-size:20px;line-height:1.55;margin-bottom:24px}
+.venir address a{font-weight:700;color:var(--vert);text-decoration:none}
+.venir address a:hover{text-decoration:underline}
+.venir .actions{animation:none}
+
+/* Pied */
+.pied{border-top:1px solid var(--filet);padding:32px 0 40px;font-size:14px;color:var(--gris)}
+.pied .enveloppe{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pied a{color:var(--vert);font-weight:700}
+
+/* Barre téléphone */
+.barre{display:none}
+
+@media (max-width:860px){
+  body{padding-bottom:88px}
+  .enveloppe{width:min(100% - 40px,1200px)}
+  .entete nav{display:none}
+  .ouverture{padding:32px 0 56px}
+  .ouverture .enveloppe,.etal .enveloppe,.horaires .enveloppe,.maison .enveloppe,.venir .enveloppe{grid-template-columns:1fr;gap:40px}
+  .sachet .note{left:16px;bottom:40px}
+  .specialite{min-height:auto;padding:80px 0}
+  .specialite .enveloppe{grid-template-columns:1fr}
+  .specialite .texte,.boudins .ici{grid-column:1/-1}
+  .tripes .geant{text-align:left}
+  .etal,.maison,.avis,.venir{padding:80px 0}
+  .horaires{padding:72px 0}
+  .enseigne{padding:20px}
+  .enseigne th{font-size:19px}
+  .enseigne td{font-size:15px}
+  .viandes .det{display:none}
+  .citations{grid-template-columns:1fr}
+  .citations blockquote:first-child{grid-row:auto}
+  .avis .note{text-align:left}
+  .barre{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(250,246,236,.96);border-top:1px solid var(--filet);backdrop-filter:blur(8px)}
+  .barre .bouton{min-height:48px;padding:12px}
+  .barre .bouton.clair{background:var(--creme);color:var(--vert);box-shadow:inset 0 0 0 1.5px var(--vert)}
+}
+@media (max-width:420px){
+  .tel-entete{font-size:15px}
+  .marque strong{font-size:22px}
+  .enseigne td{white-space:normal}
+}
+
+@supports (animation-timeline: view()){
+  .apparait{animation:monte linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  .specialite .geant{animation:glisse linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+  .maison .cadre{animation:devoile linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  @keyframes glisse{from{opacity:.2;transform:translateX(-6%)}to{opacity:1;transform:none}}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<style>html,body{max-width:100%;overflow-x:clip}img,svg,video{max-width:100%}</style></head>
+<body>
+
+<div class="maquette">Maquette — une proposition de nouveau site, pas le site publié</div>
+
+<header class="entete">
+  <div class="enveloppe">
+    <a class="marque" href="#haut" aria-label="La Mainvaultoise, retour en haut">
+      <strong>La Mainvaultoise</strong>
+      <small>Boucherie · Charcuterie</small>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="#etal">L'étal</a>
+      <a href="#horaires">Horaires</a>
+      <a href="#avis">Avis</a>
+      <a href="#venir">Venir</a>
+    </nav>
+    <a class="tel-entete" href="tel:+3268646913">068 64 69 13</a>
+  </div>
+</header>
+
+<main id="haut">
+
+  <section class="ouverture" aria-labelledby="titre">
+    <div class="enveloppe">
+      <div>
+        <p class="lieu">Place de Mainvault, 13</p>
+        <h1 id="titre">La Mainvaultoise</h1>
+        <p class="sous">Viande de 1<sup>re</sup> qualité, charcuterie maison et nos spécialités&nbsp;: <em>boudins et tripes.</em></p>
+        <div class="actions">
+          <a class="bouton" href="tel:+3268646913">Appeler la boucherie</a>
+          <a class="lien" href="#etal">Voir l'étal</a>
+        </div>
+      </div>
+      <figure class="sachet">
+        <div class="cadre">
+          <img src="https://lh3.googleusercontent.com/grass-cs/AABkmLcOjIBsUwhj8Ts_km2lDgx_EEYqIDPFs-gf24p6Phw4SRSFE4i_kOqEdiVSzBRJ6HayA9kZSgEq5G0qb5wwvhZy69ytcbKIqY14wSXtxy6TzGcdiT1p1kUsk7adaNoSO9oOLwmZ=s4800-w1400" alt="Le sachet de La Mainvaultoise : gravure d'une cheminée, « Boucherie – Charcuterie », spécialités de boudins et tripes" width="1400" height="1750">
+        </div>
+        <p class="note"><strong>4,8/5</strong>sur 25 avis Google</p>
+        <figcaption>Photo : Youri Sokolow</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="defile" aria-hidden="true">
+    <div class="piste">
+      <span>Bœuf</span><span>Veau</span><span>Porc</span><span>Agneau</span><span>Volaille</span><span>Boudins</span><span>Tripes</span><span>Charcuterie</span><span>Saucisses</span>
+      <span>Bœuf</span><span>Veau</span><span>Porc</span><span>Agneau</span><span>Volaille</span><span>Boudins</span><span>Tripes</span><span>Charcuterie</span><span>Saucisses</span>
+    </div>
+  </div>
+
+  <section class="specialite boudins" aria-labelledby="t-boudins">
+    <div class="enveloppe">
+      <p class="geant" aria-hidden="true">Boudins</p>
+      <div class="texte apparait">
+        <span class="ruban">Spécialité de la maison</span>
+        <h2 id="t-boudins">Les boudins de Mainvault</h2>
+        <p>Ceux qui les connaissent font le détour. Frais, faits ici, à emporter au comptoir de la place.</p>
+        <blockquote>« Super bonne boucherie tres bonne viande et sympathique il faut aller la pour les meilleurs boudins »
+          <cite>— Veronique Lepape, avis Google</cite>
+        </blockquote>
+      </div>
+      <div class="ici apparait">Ici, vos photos — par Nicolas</div>
+    </div>
+  </section>
+
+  <section class="specialite tripes" aria-labelledby="t-tripes">
+    <div class="enveloppe">
+      <p class="geant" aria-hidden="true">Tripes</p>
+      <div class="texte apparait">
+        <span class="ruban">L'autre spécialité</span>
+        <h2 id="t-tripes">Tripes et abats cuits, comme on les aime ici</h2>
+        <p>Une vraie boucherie de village garde ces recettes-là. Chez nous, elles sont sur le comptoir.</p>
+        <blockquote>« La boucherie du coin, incontournable le mardi en particulier. Pour les boudins frais et les abats cuits. »
+          <cite>— Cyclopathe Brownien, avis Google</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="etal" id="etal" aria-labelledby="t-etal">
+    <div class="enveloppe">
+      <div class="intro apparait">
+        <h2 id="t-etal">L'étal</h2>
+        <p>Ce qui est écrit sur nos sachets depuis toujours&nbsp;: de la viande de première qualité, et la charcuterie de la maison.</p>
+      </div>
+      <div>
+        <ul class="viandes">
+          <li class="apparait"><span class="nom">Bœuf</span></li>
+          <li class="apparait"><span class="nom">Veau</span></li>
+          <li class="apparait"><span class="nom">Porc</span></li>
+          <li class="apparait"><span class="nom">Agneau</span></li>
+          <li class="apparait"><span class="nom">Volaille</span></li>
+          <li class="apparait"><span class="nom">Charcuterie</span><span class="det">et saucisses</span></li>
+        </ul>
+        <p class="suite apparait">Une pièce à préparer, une quantité pour un repas de famille&nbsp;? Un coup de fil la veille, et c'est prêt.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="horaires" id="horaires" aria-labelledby="t-horaires">
+    <div class="enveloppe">
+      <div class="intro">
+        <h2 id="t-horaires">Ouvert du mardi au samedi</h2>
+        <p>Fermé le dimanche et le lundi. Le samedi, on ferme à midi&nbsp;: passez tôt.</p>
+        <a class="bouton" href="tel:+3268646913" style="background:var(--creme);color:var(--vert)">068 64 69 13</a>
+      </div>
+      <div class="enseigne">
+        <table>
+          <caption class="sr" style="position:absolute;left:-9999px">Horaires d'ouverture</caption>
+          <tbody>
+            <tr><th scope="row">Mardi</th><td>8 h – 12 h 30<br>13 h 30 – 18 h 15</td></tr>
+            <tr><th scope="row">Mercredi</th><td>8 h – 12 h 30<br>13 h 30 – 18 h 15</td></tr>
+            <tr><th scope="row">Jeudi</th><td>8 h – 12 h 30<br>13 h 30 – 18 h 15</td></tr>
+            <tr><th scope="row">Vendredi</th><td>8 h – 12 h 30<br>13 h 30 – 18 h 15</td></tr>
+            <tr><th scope="row">Samedi</th><td>8 h – 12 h</td></tr>
+            <tr class="ferme"><th scope="row">Dimanche</th><td>Fermé</td></tr>
+            <tr class="ferme"><th scope="row">Lundi</th><td>Fermé</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="maison" aria-labelledby="t-maison">
+    <div class="enveloppe">
+      <figure>
+        <div class="cadre">
+          <img src="https://lh3.googleusercontent.com/grass-cs/AABkmLffNCDvLFRz5v1zt-nYcUt3zEGJ88GQFr3otOtUbUzSS80ZmNGItfGq-wyUEY8z1N098GplSbtthWXVbtOt_GYCCKT7nk_E_fW5oREcyZfFr9QjmLTFTmaMg6gp86-l8FgOo-5F=s4800-w1400" alt="La façade de la boucherie, place de Mainvault : briques claires, auvent de tuiles et le petit cuisinier devant la porte" loading="lazy" width="1400" height="1750">
+        </div>
+        <figcaption class="credit">Photo : Youri Sokolow</figcaption>
+      </figure>
+      <div class="apparait">
+        <h2 id="t-maison">La boucherie du coin</h2>
+        <p>Sur la place, au numéro 13&nbsp;: l'auvent de tuiles rouges, et le petit cuisinier qui vous attend devant la porte.</p>
+        <p>On vient pour la viande, on revient pour l'accueil. Ce sont nos clients qui le disent.</p>
+        <p class="villages">Mainvault, Houtaing, Ligne, Ormeignies… et Ath.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="avis" id="avis" aria-labelledby="t-avis">
+    <div class="enveloppe">
+      <div class="tete">
+        <h2 id="t-avis">Ce qu'en disent ceux qui y vont</h2>
+        <p class="note"><strong>4,8</strong><span>sur 5 · 25 avis Google</span></p>
+      </div>
+      <div class="citations">
+        <blockquote class="apparait">
+          <p>« La boucherie du coin, incontournable le mardi en particulier. Pour les boudins frais et les abats cuits. Qualité au top, viandes fraîches, produits maison. Et prix très sages. Incontournable. »</p>
+          <cite>Cyclopathe Brownien · 5/5 · avis Google</cite>
+        </blockquote>
+        <blockquote class="apparait">
+          <p>« Des charcuteries au top la viande excellente en plus le service sympa en hiver il y avais une dame super serviable et tres professionnelle merci »</p>
+          <cite>Alain Dekerpel · 5/5 · avis Google</cite>
+        </blockquote>
+        <blockquote class="apparait">
+          <p>« Super bonne boucherie tres bonne viande et sympathique il faut aller la pour les meilleurs boudins »</p>
+          <cite>Veronique Lepape · 5/5 · avis Google</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="venir" id="venir" aria-labelledby="t-venir">
+    <div class="enveloppe">
+      <h2 id="t-venir" class="apparait">Place de Mainvault, au&nbsp;13.</h2>
+      <div>
+        <address>
+          La Mainvaultoise<br>
+          Pl. de Mainvault 13<br>
+          7812 Ath (Mainvault)<br>
+          <a href="tel:+3268646913">068 64 69 13</a>
+        </address>
+        <div class="actions">
+          <a class="bouton" href="https://maps.google.com/?cid=16553788452971605134">Itinéraire</a>
+          <a class="lien" href="tel:+3268646913">Appeler</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <div class="enveloppe">
+    <span>La Mainvaultoise — Boucherie · Charcuterie · Mainvault</span>
+    <span>Maquette proposée par Nicolas Leveugle — <a href="https://nicolasleveugle.be">nicolasleveugle.be</a></span>
+  </div>
+</footer>
+
+<nav class="barre" aria-label="Actions rapides">
+  <a class="bouton" href="tel:+3268646913">Appeler</a>
+  <a class="bouton clair" href="https://maps.google.com/?cid=16553788452971605134">Itinéraire</a>
+</nav>
+
+</body>
+</html>
