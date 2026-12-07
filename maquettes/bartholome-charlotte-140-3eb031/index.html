@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Charlotte Bartholomé — Créatrice florale à Ath</title>
+<style>@font-face{font-family:"Fraunces";src:url("/maquettes/polices/fraunces.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("/maquettes/polices/fraunces-italic.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Jost";src:url("/maquettes/polices/jost.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+:root{
+  --prune:#a02586;
+  --prune-fonce:#6e1a5c;
+  --feuille:#92c448;
+  --feuille-fonce:#3d6a1c;
+  --corail:#e2937d;
+  --creme:#fbf7f2;
+  --papier:#f4ede4;
+  --encre:#2a1c22;
+  --gris:#5c4c53;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s6:48px;--s8:64px;--s12:96px;--s16:128px;
+  --rayon:999px;
+  --titre:"Fraunces",serif;
+  --texte:"Jost",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--encre);font-family:var(--texte);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--titre);font-weight:400;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.01em}
+p{margin:0 0 var(--s2);max-width:62ch}
+:focus-visible{outline:2px solid var(--prune);outline-offset:4px;border-radius:4px}
+
+.maquette{background:var(--encre);color:#f4ede4;font-size:13px;text-align:center;padding:6px var(--s2);letter-spacing:.02em}
+
+/* En-tête */
+.entete{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s2) clamp(16px,5vw,64px);max-width:1320px;margin:0 auto}
+.entete img{width:clamp(150px,18vw,210px);height:auto}
+.entete nav{display:flex;gap:var(--s4);align-items:center;font-size:16px}
+.entete nav a{text-decoration:none;color:var(--gris);padding:var(--s1) 0;background:linear-gradient(var(--prune),var(--prune)) left bottom/0 1px no-repeat;transition:background-size .4s,color .3s}
+.entete nav a:hover{color:var(--prune);background-size:100% 1px}
+
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:0 var(--s4);border-radius:var(--rayon);background:var(--prune);color:#fff;text-decoration:none;font-size:16px;letter-spacing:.02em;border:1px solid var(--prune);transition:background .3s,color .3s,transform .3s}
+.bouton:hover{background:var(--prune-fonce);border-color:var(--prune-fonce);transform:translateY(-2px)}
+.lien{color:var(--prune);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;font-size:16px;display:inline-flex;align-items:center;min-height:44px}
+.lien:hover{color:var(--prune-fonce)}
+
+/* Ouverture */
+.ouverture{max-width:1320px;margin:0 auto;padding:var(--s6) clamp(16px,5vw,64px) var(--s12);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,96px);align-items:center;position:relative}
+.ouverture h1{font-size:clamp(44px,6.4vw,92px);font-weight:300;animation:monte 1.2s .1s cubic-bezier(.2,.7,.2,1) both}
+.ouverture h1 em{font-style:italic;color:var(--prune)}
+.chapeau{font-size:19px;color:var(--gris);margin-top:var(--s4);animation:monte 1.2s .35s cubic-bezier(.2,.7,.2,1) both}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin-top:var(--s4);animation:monte 1.2s .5s cubic-bezier(.2,.7,.2,1) both}
+.note{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s6);font-size:15px;color:var(--gris);animation:monte 1.2s .65s both}
+.note strong{font-family:var(--titre);font-size:32px;font-weight:400;color:var(--encre)}
+.arche{position:relative;justify-self:end;width:min(100%,520px)}
+.arche figure{margin:0;border-radius:260px 260px 0 0;overflow:hidden;aspect-ratio:4/5.4;background:#3a2621;animation:devoile 1.6s .2s cubic-bezier(.6,0,.2,1) both}
+.arche img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:zoom 14s ease-out both}
+.etiquette{font-family:var(--titre);font-style:italic;font-size:16px;color:var(--gris);margin-top:var(--s2);display:flex;gap:var(--s2);align-items:baseline}
+.etiquette span{font-style:normal;font-family:var(--texte);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--feuille-fonce)}
+.semis{position:absolute;pointer-events:none;width:180px;height:180px;
+  background:
+   radial-gradient(circle at 20% 30%,var(--prune) 0 5px,transparent 6px),
+   radial-gradient(circle at 60% 18%,var(--feuille) 0 4px,transparent 5px),
+   radial-gradient(circle at 78% 52%,#ee008a 0 3px,transparent 4px),
+   radial-gradient(circle at 40% 70%,var(--corail) 0 6px,transparent 7px),
+   radial-gradient(circle at 15% 85%,var(--feuille) 0 3px,transparent 4px),
+   radial-gradient(circle at 88% 88%,var(--prune) 0 3px,transparent 4px)}
+.arche .semis{left:-90px;bottom:40px;animation:flotte 9s ease-in-out infinite alternate}
+
+/* Occasions */
+.occasions{background:var(--papier);padding:var(--s16) 0 var(--s12)}
+.occ-tete{max-width:1320px;margin:0 auto var(--s8);padding:0 clamp(16px,5vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:end}
+.occ-tete h2{font-size:clamp(36px,4.6vw,64px)}
+.occ-tete h2 em{color:var(--prune)}
+.mariage{max-width:1320px;margin:0 auto;padding:0 clamp(16px,5vw,64px);display:grid;grid-template-columns:repeat(12,1fr);align-items:center}
+.mariage figure{grid-column:1/9;grid-row:1;margin:0;aspect-ratio:3/2;overflow:hidden;border-radius:0 0 0 200px}
+.mariage figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.mariage:hover figure img{transform:scale(1.03)}
+.mariage .texte{grid-column:8/13;grid-row:1;background:var(--creme);padding:clamp(24px,4vw,56px);position:relative;z-index:1}
+.mariage h3,.liste h3{font-size:clamp(30px,3.2vw,44px);font-style:italic;color:var(--prune);margin-bottom:var(--s2)}
+.liste{max-width:1320px;margin:var(--s12) auto 0;padding:0 clamp(16px,5vw,64px);display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(24px,4vw,64px)}
+.liste article{border-top:1px solid #d9cbbd;padding-top:var(--s4)}
+.liste article:nth-child(2){margin-top:var(--s8)}
+.liste article:nth-child(3){margin-top:var(--s4)}
+.liste h3{font-size:clamp(28px,2.6vw,36px)}
+.liste p{color:var(--gris);font-size:17px}
+
+/* Herbier */
+.herbier{max-width:1320px;margin:0 auto;padding:var(--s16) clamp(16px,5vw,64px)}
+.herbier-tete{max-width:640px;margin-bottom:var(--s8)}
+.herbier-tete h2{font-size:clamp(36px,4.6vw,64px)}
+.herbier-tete p{color:var(--gris);margin-top:var(--s3)}
+.planches{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s4);align-items:start}
+.planche{margin:0}
+.planche .cadre{overflow:hidden;background:#3a2621}
+.planche img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.planche:hover img{transform:scale(1.04)}
+.planche figcaption{margin-top:var(--s2);font-family:var(--titre);font-style:italic;font-size:17px;color:var(--gris);border-left:2px solid var(--feuille);padding-left:var(--s2)}
+.p1{grid-column:1/8}
+.p1 .cadre{aspect-ratio:3/2;border-radius:6px}
+.p2{grid-column:9/13;margin-top:var(--s12)}
+.p2 .cadre{aspect-ratio:1;border-radius:50%}
+.p2 img{object-position:50% 52%}
+.p3{grid-column:3/7;margin-top:calc(-1 * var(--s6))}
+.p3 .cadre{aspect-ratio:3/4;border-radius:200px 200px 0 0}
+.p3 img{object-position:50% 75%}
+.citation-charlotte{grid-column:8/13;align-self:center;font-family:var(--titre);font-size:clamp(26px,2.6vw,36px);line-height:1.25;font-weight:300}
+.citation-charlotte em{color:var(--prune)}
+.citation-charlotte small{display:block;font-family:var(--texte);font-size:15px;color:var(--gris);margin-top:var(--s3);line-height:1.5}
+
+/* Boutique / commander */
+.boutique{background:var(--encre);color:#f4ede4;padding:var(--s12) clamp(16px,5vw,64px)}
+.boutique-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,96px)}
+.boutique h2{font-size:clamp(36px,4.4vw,60px);color:#fff}
+.boutique h2 em{color:#f0a6d8}
+.boutique p{color:#e3d6dc}
+.etapes{list-style:none;margin:0;padding:0}
+.etapes li{display:grid;grid-template-columns:56px 1fr;gap:var(--s2);padding:var(--s3) 0;border-bottom:1px solid #4a3840}
+.etapes li:first-child{padding-top:0}
+.etapes b{font-family:var(--titre);font-weight:400;font-style:italic;font-size:28px;color:var(--feuille);line-height:1}
+.etapes h3{font-size:24px;color:#fff;margin-bottom:var(--s1)}
+.etapes p{margin:0;font-size:17px}
+.etapes a{color:#f0a6d8;text-underline-offset:4px}
+.etapes a:hover{color:#fff}
+
+/* Avis */
+.avis{max-width:1180px;margin:0 auto;padding:var(--s16) clamp(16px,5vw,64px) var(--s12);display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,6vw,96px)}
+.avis blockquote{margin:0}
+.grand p{font-family:var(--titre);font-weight:300;font-size:clamp(30px,3.6vw,50px);line-height:1.15;max-width:none;text-wrap:balance}
+.grand p::before{content:"« ";color:var(--prune)}
+.grand p::after{content:" »";color:var(--prune)}
+.avis cite{font-style:normal;font-size:15px;color:var(--gris);display:block;margin-top:var(--s2)}
+.avis cite b{color:var(--encre);font-weight:500}
+.petits{display:flex;flex-direction:column;gap:var(--s6);padding-top:var(--s1)}
+.petits p{font-family:var(--titre);font-style:italic;font-size:19px;line-height:1.5;margin:0}
+.score{grid-column:1/-1;display:flex;align-items:baseline;gap:var(--s2);border-top:1px solid #d9cbbd;padding-top:var(--s3);color:var(--gris);font-size:16px}
+.score strong{font-family:var(--titre);font-weight:400;font-size:40px;color:var(--prune)}
+
+/* Venir */
+.venir{background:var(--papier);padding:var(--s12) clamp(16px,5vw,64px)}
+.venir-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
+.venir h2{font-size:clamp(36px,4.4vw,60px);margin-bottom:var(--s3)}
+.venir address{font-style:normal;font-size:19px;margin-bottom:var(--s3)}
+.coord a{display:flex;align-items:center;min-height:44px;text-decoration:none;border-bottom:1px solid #d9cbbd;font-size:17px;transition:color .3s,padding .3s}
+.coord a:hover{color:var(--prune);padding-left:var(--s1)}
+.horaires{width:100%;border-collapse:collapse;font-size:17px}
+.horaires th,.horaires td{padding:12px 0;border-bottom:1px solid #d9cbbd;text-align:left;font-weight:400}
+.horaires th{font-family:var(--titre);font-size:20px}
+.horaires td{text-align:right;font-variant-numeric:tabular-nums;color:var(--gris)}
+.horaires tr.ferme td{color:var(--prune);font-style:italic}
+.venir .bouton{margin-top:var(--s4)}
+
+footer{padding:var(--s6) clamp(16px,5vw,64px);max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2);font-size:14px;color:var(--gris)}
+footer a{color:var(--gris);text-underline-offset:3px}
+
+.barre{display:none}
+
+@keyframes monte{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes devoile{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes flotte{from{transform:translateY(0) rotate(0)}to{transform:translateY(-16px) rotate(8deg)}}
+@keyframes eclot{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:none}}
+
+@supports (animation-timeline: view()){
+  .eclot{animation:eclot linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+}
+
+@media (max-width:860px){
+  body{padding-bottom:88px;font-size:17px}
+  .entete nav a:not(.bouton){display:none}
+  .entete .bouton{display:none}
+  .ouverture{grid-template-columns:1fr;padding-top:var(--s3);padding-bottom:var(--s8)}
+  .arche{justify-self:center;order:-1;width:min(100%,420px)}
+  .arche .semis{left:auto;right:-40px;bottom:auto;top:-30px;width:120px;height:120px}
+  .note{margin-top:var(--s4)}
+  .occasions{padding:var(--s8) 0}
+  .occ-tete{grid-template-columns:1fr;gap:var(--s2);margin-bottom:var(--s4)}
+  .mariage{display:block}
+  .mariage figure{border-radius:0 0 0 120px}
+  .mariage .texte{margin:calc(-1 * var(--s6)) 0 0 var(--s3);padding:var(--s4) var(--s3)}
+  .liste{grid-template-columns:1fr;margin-top:var(--s8)}
+  .liste article,.liste article:nth-child(2),.liste article:nth-child(3){margin-top:0;padding-bottom:var(--s3)}
+  .herbier{padding:var(--s8) clamp(16px,5vw,64px)}
+  .planches{grid-template-columns:1fr 1fr;gap:var(--s3)}
+  .p1{grid-column:1/-1}
+  .p2{grid-column:1/2;margin-top:0}
+  .p3{grid-column:2/3;margin-top:var(--s6)}
+  .citation-charlotte{grid-column:1/-1;margin-top:var(--s3)}
+  .planche figcaption{font-size:15px}
+  .boutique-in{grid-template-columns:1fr}
+  .avis{grid-template-columns:1fr;padding:var(--s8) clamp(16px,5vw,64px)}
+  .venir-in{grid-template-columns:1fr}
+  .barre{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1);position:fixed;left:0;right:0;bottom:0;z-index:20;padding:var(--s1) var(--s2) calc(var(--s1) + env(safe-area-inset-bottom));background:rgba(251,247,242,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid #e3d6c9}
+  .barre a{min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:var(--rayon);text-decoration:none;font-size:16px;border:1px solid var(--prune);color:var(--prune)}
+  .barre a:first-child{background:var(--prune);color:#fff}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<style>html,body{max-width:100%;overflow-x:clip}img,svg,video{max-width:100%}</style></head>
+<body>
+<div class="maquette">Maquette — une proposition de nouveau site, pas le site publié</div>
+
+<header class="entete">
+  <a href="#" aria-label="Charlotte Bartholomé, créatrice florale — accueil"><img src="https://www.charlottebartholome.com/wp-content/uploads/2022/04/logo_.png" alt="Charlotte Bartholomé, créatrice florale" width="210" height="160"></a>
+  <nav aria-label="Navigation principale">
+    <a href="#occasions">Occasions</a>
+    <a href="#herbier">Créations</a>
+    <a href="#avis">Avis</a>
+    <a href="#venir">Horaires</a>
+    <a class="bouton" href="tel:+32496623303">0496 62 33 03</a>
+  </nav>
+</header>
+
+<main>
+<section class="ouverture">
+  <div>
+    <h1>Composé sur mesure, <em>au gré de vos&nbsp;envies.</em></h1>
+    <p class="chapeau">Fleurs coupées, plantes d’intérieur et d’extérieur, et une multitude d’articles de décoration. Charlotte Bartholomé, créatrice florale, vous accueille au magasin, chaussée de Bruxelles à Ath.</p>
+    <div class="actions">
+      <a class="bouton" href="tel:+32496623303">Appeler la boutique</a>
+      <a class="lien" href="#venir">Horaires et adresse</a>
+    </div>
+    <div class="note"><strong>4,9/5</strong><span>sur Google,<br>165 avis</span></div>
+  </div>
+  <div class="arche">
+    <span class="semis" aria-hidden="true"></span>
+    <figure>
+      <img src="https://www.charlottebartholome.com/wp-content/uploads/2022/09/300141AB-29FD-4254-BCD3-E2E4AB28C984-1.jpg" alt="Bouquet de gloriosa, roses et lisianthus roses sur un fond de bois sombre" width="800" height="1200">
+    </figure>
+    <p class="etiquette"><span>Bouquet</span> gloriosa, roses et lisianthus</p>
+  </div>
+</section>
+
+<section class="occasions" id="occasions">
+  <div class="occ-tete">
+    <h2 class="eclot">Un bouquet, <em>pour chaque moment</em> qui compte.</h2>
+    <p class="eclot">Les idées pour offrir ou se faire plaisir ne manqueront pas. Dites-nous pour qui, pour quand, et ce que vous aimez : on compose à partir de là.</p>
+  </div>
+
+  <div class="mariage eclot">
+    <figure>
+      <img src="https://www.charlottebartholome.com/wp-content/uploads/2022/09/838BBBE4-42B3-42F5-848D-883A8058CB26-scaled.jpeg" alt="Décor de mariage : suspension de feuillage et de roses orangées au-dessus d’une table dressée dans une serre" width="800" height="533" loading="lazy">
+    </figure>
+    <div class="texte">
+      <h3>Mariages</h3>
+      <p>Une suspension de feuillage au-dessus de la table, des bouquets bas entre les verres, des fleurs qui répondent à la lumière du lieu. Votre décor se prépare avec vous, sur mesure.</p>
+      <a class="lien" href="tel:+32496623303">Parler de votre mariage</a>
+    </div>
+  </div>
+
+  <div class="liste">
+    <article class="eclot">
+      <h3>Pour offrir</h3>
+      <p>Un anniversaire, un merci, une naissance. Un bouquet déjà fait à emporter, ou composé selon vos envies. Et si vous hésitez, le chèque cadeau laisse choisir.</p>
+    </article>
+    <article class="eclot">
+      <h3>Un dernier hommage</h3>
+      <p>Montages funéraires, gerbes et compositions de deuil. Passez ou appelez : nous prenons le temps d’en parler avec vous.</p>
+    </article>
+    <article class="eclot">
+      <h3>Pour chez vous</h3>
+      <p>Plantes vertes, plantes d’extérieur, vases, bougies, décorations de table et vaisselle. De quoi faire entrer les saisons dans la maison.</p>
+    </article>
+  </div>
+</section>
+
+<section class="herbier" id="herbier">
+  <div class="herbier-tete">
+    <h2 class="eclot">Quelques pages de l’herbier</h2>
+    <p class="eclot">Des compositions de l’atelier, pensées comme de petites sculptures. Celles du magasin changent avec les saisons.</p>
+  </div>
+  <div class="planches">
+    <figure class="planche p1 eclot">
+      <div class="cadre"><img src="https://www.charlottebartholome.com/wp-content/uploads/2022/09/A109E543-3E94-42F9-B437-318A8E0C6413-1.jpg" alt="Composition de coupes de mousse et de fleurs blanches posées sur des arches de tiges vertes" width="800" height="533" loading="lazy"></div>
+      <figcaption>Blanc et vert, des coupes posées sur des arches de tiges.</figcaption>
+    </figure>
+    <figure class="planche p2 eclot">
+      <div class="cadre"><img src="https://www.charlottebartholome.com/wp-content/uploads/2022/09/2212581C-7458-44DC-A747-4EDF76726659.jpg" alt="Sphère de papier ouverte sur des pivoines, orchidées et astilbes roses" width="800" height="1200" loading="lazy"></div>
+      <figcaption>Pivoines, orchidées et astilbe, dans une lune de papier.</figcaption>
+    </figure>
+    <figure class="planche p3 eclot">
+      <div class="cadre"><img src="https://www.charlottebartholome.com/wp-content/uploads/2022/09/C05FC0CA-54DA-4942-9867-F02F95D55B91.jpeg" alt="Éventail orange garni de roses, échinacées et baies sur une table de jardin" width="750" height="1036" loading="lazy"></div>
+      <figcaption>Un éventail d’automne : roses, échinacées et baies.</figcaption>
+    </figure>
+    <p class="citation-charlotte eclot">« Au plaisir de vous accueillir et de <em>réaliser vos projets</em>. »<small>Charlotte Bartholomé, créatrice florale</small></p>
+  </div>
+</section>
+
+<section class="boutique">
+  <div class="boutique-in">
+    <div class="eclot">
+      <h2>Commander, <em>tout simplement.</em></h2>
+      <p style="margin-top:24px">Nous vous accueillerons avec plaisir au magasin. Pour un bouquet du jour comme pour un projet plus grand, le plus simple est encore de se parler.</p>
+    </div>
+    <ol class="etapes">
+      <li class="eclot"><b>i.</b><div><h3>Passez au magasin</h3><p>Choisissez un bouquet déjà fait, ou faites-le composer. Profitez-en pour regarder les plantes et la déco.</p></div></li>
+      <li class="eclot"><b>ii.</b><div><h3>Appelez</h3><p>Pour une occasion, un deuil, une date précise : <a href="tel:+32496623303">0496 62 33 03</a>.</p></div></li>
+      <li class="eclot"><b>iii.</b><div><h3>Écrivez</h3><p>Pour un mariage ou un événement, décrivez votre idée à <a href="mailto:info@charlottebartholome.com">info@charlottebartholome.com</a>.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="avis" id="avis">
+  <blockquote class="grand eclot">
+    <p>Mais quel talent incroyable ! Service au top du top, gentillesse au rdv à 100%. Allez-y les yeux fermés, ça vaut complètement le détour</p>
+    <cite><b>Léa De Geyter</b> — avis Google</cite>
+  </blockquote>
+  <div class="petits">
+    <blockquote class="eclot">
+      <p>« Fleuriste au top avec des conseils et un choix extraordinaire dans la boutique (vases, bougies, décorations de table,vaisselles etc … »</p>
+      <cite><b>Deborah Leclercq</b> — avis Google</cite>
+    </blockquote>
+    <blockquote class="eclot">
+      <p>« Personnel chaleureux et accueillant. Bouquet sympathique (bouquet déjà fait ou bouquet à faire),il a aussi possibilité d'acheter des plantes vertes ainsi que de la décoration. Les bouquets tiennent environ 3 semaines si pas plus . »</p>
+      <cite><b>Benedicte Bellemans</b> — avis Google</cite>
+    </blockquote>
+  </div>
+  <p class="score"><strong>4,9/5</strong> 165 avis sur Google</p>
+</section>
+
+<section class="venir" id="venir">
+  <div class="venir-in">
+    <div class="eclot">
+      <h2>Au magasin</h2>
+      <address>Chaussée de Bruxelles 339<br>7822 Ath</address>
+      <div class="coord">
+        <a href="tel:+32496623303">0496 62 33 03</a>
+        <a href="mailto:info@charlottebartholome.com">info@charlottebartholome.com</a>
+        <a href="https://www.instagram.com/charlottebartholome_ath/?hl=fr">Instagram — @charlottebartholome_ath</a>
+        <a href="https://www.facebook.com/Charlotte-Bartholomé-créatrice-florale-980675748645826">Facebook</a>
+      </div>
+      <a class="bouton" href="https://maps.google.com/?cid=17284956109771374827">Itinéraire</a>
+    </div>
+    <table class="horaires eclot" aria-label="Heures d’ouverture">
+      <tr class="ferme"><th scope="row">Lundi</th><td>Fermé</td></tr>
+      <tr><th scope="row">Mardi</th><td>11:00 – 18:30</td></tr>
+      <tr><th scope="row">Mercredi</th><td>09:00 – 12:30</td></tr>
+      <tr><th scope="row">Jeudi</th><td>11:00 – 18:30</td></tr>
+      <tr><th scope="row">Vendredi</th><td>09:00 – 18:30</td></tr>
+      <tr><th scope="row">Samedi</th><td>09:00 – 18:30</td></tr>
+      <tr><th scope="row">Dimanche</th><td>09:00 – 12:30</td></tr>
+    </table>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>Charlotte Bartholomé — Créatrice florale, Ath</span>
+  <span>Maquette proposée par Nicolas Leveugle — <a href="https://nicolasleveugle.be">nicolasleveugle.be</a></span>
+</footer>
+
+<nav class="barre" aria-label="Actions rapides">
+  <a href="tel:+32496623303">Appeler</a>
+  <a href="https://maps.google.com/?cid=17284956109771374827">Itinéraire</a>
+</nav>
+</body>
+</html>
