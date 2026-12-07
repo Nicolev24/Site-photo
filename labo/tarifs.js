@@ -13,9 +13,7 @@
 
   // ---------- Options (grille de l'app de gestion, décembre 2026) ----------
   const CATALOGUE = {
-    heure: ["Heure supplémentaire sur place", "70 €", "par heure"],
     lieu: ["Lieu supplémentaire", "30 €", ""],
-    express: ["Livraison express (photos sous 48 h)", "50 €", ""],
   };
   const DEPLACEMENT = ["Déplacement", "Gratuit jusqu'à 15 km d'Ath", "puis 0,40 € par km, aller-retour"];
   const OPTIONS = (cles) => [...cles.map((c) => CATALOGUE[c]), DEPLACEMENT];
@@ -37,7 +35,7 @@
             { nom: "Demi-journée", duree: "Environ 5 h 30", prix: "590 €", phare: true, inclus: ["Préparatifs ou cérémonie", "Le vin d'honneur", "Photos de groupe et de couple"] },
             { nom: "Journée complète", duree: "Environ 10 h", prix: "990 €", inclus: ["Des préparatifs à l'ouverture du bal", "Tous les moments clés", "Photos de groupe et de couple"] },
           ],
-          options: OPTIONS(["heure", "express"]),
+          options: OPTIONS([]),
           note: "Un acompte de 30 % bloque la date, le solde se règle le jour J.",
         },
         {
@@ -45,9 +43,9 @@
           pourqui: "Portrait, couple, famille",
           formules: [
             { nom: dec.title, duree: "Environ 1 h", prix: dec.price, inclus: ["1 lieu", "Idéal pour un portrait ou une photo de profil", "Galerie privée en ligne"] },
-            { nom: comp.title, duree: "Environ 2 h", prix: comp.price, phare: true, inclus: ["Plusieurs lieux possibles", "Idéal pour un couple ou une famille", "Galerie privée en ligne"] },
+            { nom: comp.title, duree: "Environ 2 h", prix: "200 €" /* aligné sur l'événement 2 h (décision de Nicolas, 7 déc. 2026) */, phare: true, inclus: ["Plusieurs lieux possibles", "Idéal pour un couple ou une famille", "Galerie privée en ligne"] },
           ],
-          options: OPTIONS(["lieu", "express"]),
+          options: OPTIONS(["lieu"]),
         },
         {
           id: "evenement", nom: "Événement", photo: "mariages/sortie-confettis", position: "50% 45%",
@@ -57,7 +55,7 @@
             { nom: "4 heures", duree: "Jusqu'à 4 h sur place", prix: "360 €", phare: true, inclus: ["Tout l'événement ou presque", "Photos de groupe et d'ambiance", "Galerie privée en ligne"] },
             { nom: "6 heures", duree: "Jusqu'à 6 h sur place", prix: "490 €", inclus: ["Fête, soirée, journée d'entreprise", "Photos de groupe et d'ambiance", "Galerie privée en ligne"] },
           ],
-          options: OPTIONS(["heure", "express"]),
+          options: OPTIONS([]),
         },
       ],
       commerces: [
@@ -68,7 +66,7 @@
             { nom: ess.title, duree: "Environ 1 h sur place", prix: ess.price, inclus: ["Liste des photos préparée ensemble", "Photos retouchées, prêtes à publier", "Utilisation publicitaire incluse"] },
             { nom: cc.title, duree: "Environ 2 h sur place", prix: cc.price, phare: true, inclus: ["Votre lieu, vos produits et votre équipe", "Liste des photos préparée ensemble", "Utilisation publicitaire incluse"] },
           ],
-          options: OPTIONS(["express"]),
+          options: OPTIONS([]),
           note: "Prix TVA comprise.",
         },
         {
