@@ -122,6 +122,15 @@
     outils.before(barre);
     barre.querySelector(".px-outils").appendChild(outils);
     if (parties) barre.appendChild(parties);
+    // Sur téléphone, « Mes favoris » devient « ♥ 0 » : le nom de la galerie garde sa place.
+    const fav = $("#filtre-favoris");
+    const compte = $("#favoris-compte");
+    if (fav && compte && !fav.querySelector(".px-mot")) {
+      fav.textContent = "";
+      fav.insertAdjacentHTML("beforeend", '<span class="px-coeur">♥</span><span class="px-mot"> Mes favoris</span> <span class="px-par">(</span>');
+      fav.appendChild(compte);
+      fav.insertAdjacentHTML("beforeend", '<span class="px-par">)</span>');
+    }
   }
   function nomBarre() {
     const nom = $(".px-nom");

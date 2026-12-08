@@ -323,3 +323,16 @@ html.ed-d .lightbox-download, html.ed-d .lightbox-favori {
   html.ed-d .acces-aide { font-size: 0.72rem !important; }
   html.ed-d .galerie-notes .favoris-aide, html.ed-d .galerie-notes p { font-size: 0.74rem !important; }
 }
+
+/* ---------- Téléphone : nom de galerie entier, icônes nettes sur les photos ---------- */
+html.ed-d .galerie-client-tile .tile-favori,
+html.ed-d .galerie-client-tile .tile-download,
+html.ed-d .galerie-client-tile .tile-coche { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+@media (max-width: 760px) {
+  html.ed-d #filtre-favoris .px-mot,
+  html.ed-d #filtre-favoris .px-par { display: none; }
+  html.ed-d #favoris-barre #filtre-favoris { font-size: 0.72rem !important; letter-spacing: 0.06em !important; display: inline-flex; gap: 5px; align-items: center; }
+  html.ed-d .px-nom { font-size: 0.68rem !important; }
+  html.ed-d .galerie-client-tile .tile-favori,
+  html.ed-d .galerie-client-tile .tile-download { background: none !important; }
+}
