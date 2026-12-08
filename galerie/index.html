@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../css/style.css" />
 <link rel="stylesheet" href="style.css" />
 <link rel="stylesheet" href="../css/entete.css?v=3" />
-<link rel="stylesheet" href="theme.css?v=3" />
+<link rel="stylesheet" href="theme.css?v=5" />
 <script>
   // « Espace client » ouvert depuis le menu (pas de galerie dans l'adresse) : les tons du site.
   if (!new URLSearchParams(location.search).get("g")) document.documentElement.classList.add("espace-neutre");
@@ -111,6 +111,7 @@
         <button type="button" id="btn-tout-telecharger" class="btn btn-primary btn-small" aria-label="Tout télécharger" title="Tout télécharger">Tout télécharger</button>
       </div>
     </div>
+    <nav id="parties-barre" class="parties-barre" aria-label="Parties de la galerie" hidden></nav>
     <div id="galerie-notes" class="galerie-notes" hidden>
       <p class="favoris-aide" id="favoris-aide">Touchez le cœur sur vos photos préférées : Nicolas reçoit votre sélection. <span id="favoris-etat"></span></p>
       <span class="galerie-liens">
@@ -169,6 +170,6 @@
 </div>
 
 <script src="../js/main.js?v=3"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

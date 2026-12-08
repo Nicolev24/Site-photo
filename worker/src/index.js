@@ -259,6 +259,97 @@ async function readFavoris(bucket, id) {
   }
 }
 
+// ---------- Parties d'une galerie (galleries/<id>/parties.json, décembre 2026) ----------
+//
+// Comme les « sets » de Pixieset : une galerie peut être découpée en parties
+// (« Employés », « Formateurs » ; « Préparatifs », « Cérémonie »…). Chaque photo
+// appartient au plus à une partie. Sans partie, la galerie reste une seule grille.
+// { parties: [{ id, nom }], photos: { "<filename>": "<id de la partie>" } }
+
+const MAX_PARTIES = 30;
+
+function partiesKey(id) {
+  return `${galleryPrefix(id)}parties.json`;
+}
+
+function normaliserParties(data) {
+  const parties = [];
+  const ids = new Set();
+  for (const p of Array.isArray(data?.parties) ? data.parties : []) {
+    const id = typeof p?.id === "string" ? p.id.trim() : "";
+    const nom = typeof p?.nom === "string" ? p.nom.trim().slice(0, 60) : "";
+    if (!/^[a-z0-9-]{1,40}$/.test(id) || !nom || ids.has(id) || parties.length >= MAX_PARTIES) continue;
+    ids.add(id);
+    parties.push({ id, nom });
+  }
+  const photos = {};
+  const source = data?.photos && typeof data.photos === "object" ? data.photos : {};
+  for (const [f, partie] of Object.entries(source)) {
+    if (typeof partie === "string" && ids.has(partie)) photos[f] = partie;
+  }
+  return { parties, photos };
+}
+
+async function readParties(bucket, id) {
+  const obj = await bucket.get(partiesKey(id));
+  if (!obj) return { data: { parties: [], photos: {} }, etag: null };
+  try {
+    return { data: normaliserParties(await obj.json()), etag: obj.etag };
+  } catch {
+    return { data: { parties: [], photos: {} }, etag: obj.etag };
+  }
+}
+
+// Même écriture sûre que l'index : plusieurs photos envoyées en même temps
+// peuvent chacune ranger leur partie sans s'écraser.
+async function writePartiesWithRetry(bucket, id, mutateFn, attempts = 8) {
+  for (let i = 0; i < attempts; i++) {
+    const { data, etag } = await readParties(bucket, id);
+    const mutated = normaliserParties(mutateFn(JSON.parse(JSON.stringify(data))));
+    const result = await bucket.put(partiesKey(id), JSON.stringify(mutated), {
+      httpMetadata: { contentType: "application/json" },
+      onlyIf: etag ? { etagMatches: etag } : { etagDoesNotExist: true },
+    });
+    if (result !== null) return mutated;
+  }
+  throw new Error("Conflit d'écriture sur les parties de la galerie, réessaie.");
+}
+
+// Ajoute à chaque photo sa partie, et ne garde que les parties qui ont des photos
+// (pour le client) ou toutes (pour l'admin).
+function avecParties(photos, data, toutes) {
+  const existantes = new Set(photos.map((p) => p.filename));
+  const liste = photos.map((p) => (data.photos[p.filename] ? { ...p, partie: data.photos[p.filename] } : p));
+  const utilisees = new Set(Object.entries(data.photos).filter(([f]) => existantes.has(f)).map(([, id]) => id));
+  const parties = toutes ? data.parties : data.parties.filter((p) => utilisees.has(p.id));
+  return { photos: liste, parties };
+}
+
+async function handleSaveParties(request, env, id, origin) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return errorResponse("Requête invalide.", 400, origin);
+  }
+  const data = await ensureMigratedIndex(env.PHOTOS_BUCKET);
+  if (!data.galleries.some((g) => g.id === id)) return errorResponse("Galerie introuvable.", 404, origin);
+  const maj = await writePartiesWithRetry(env.PHOTOS_BUCKET, id, (d) => {
+    // La liste des parties (ordre, noms) est remplacée si elle est envoyée ;
+    // « photos » ne change que les photos citées ("" = sans partie).
+    if (Array.isArray(body?.parties)) d.parties = body.parties;
+    if (body?.photos && typeof body.photos === "object") {
+      for (const [f, partie] of Object.entries(body.photos)) {
+        if (typeof f !== "string" || f.length > 200) continue;
+        if (partie) d.photos[f] = String(partie);
+        else delete d.photos[f];
+      }
+    }
+    return d;
+  });
+  return json(maj, 200, origin);
+}
+
 function isValidToken(token) {
   return typeof token === "string" && /^[A-Za-z0-9_-]{8,64}$/.test(token);
 }
@@ -384,7 +475,9 @@ async function handleGetGalleryAdmin(env, id, origin) {
   const photos = await listPhotos(env.PHOTOS_BUCKET, id);
   const favoris = await readFavoris(env.PHOTOS_BUCKET, id);
   const existantes = new Set(photos.map((p) => p.filename));
-  return json({ ...gallery, ...infosCouverture(gallery, photos), photos, favoris: favoris.photos.filter((f) => existantes.has(f)), favorisUpdatedAt: favoris.updatedAt }, 200, origin);
+  const { data: parties } = await readParties(env.PHOTOS_BUCKET, id);
+  const rangees = avecParties(photos, parties, true);
+  return json({ ...gallery, ...infosCouverture(gallery, photos), photos: rangees.photos, parties: rangees.parties, favoris: favoris.photos.filter((f) => existantes.has(f)), favorisUpdatedAt: favoris.updatedAt }, 200, origin);
 }
 
 async function handleCreateGallery(request, env, origin) {
@@ -531,7 +624,18 @@ async function handleUploadPhoto(request, env, id, origin) {
     httpMetadata: { contentType: thumbFile.type || "image/jpeg" },
   });
 
-  return json({ filename }, 201, origin);
+  // Envoyée « dans » une partie : on la range tout de suite (une partie inconnue est ignorée).
+  const partie = (form.get("partie") || "").toString().trim();
+  let rangee;
+  if (partie) {
+    const maj = await writePartiesWithRetry(env.PHOTOS_BUCKET, id, (d) => {
+      if (d.parties.some((p) => p.id === partie)) d.photos[filename] = partie;
+      return d;
+    });
+    rangee = maj.photos[filename];
+  }
+
+  return json({ filename, partie: rangee }, 201, origin);
 }
 
 // Envoie la version haute qualité de la photo de couverture actuelle.
@@ -583,6 +687,14 @@ async function handleDeleteCoverHd(env, id, origin) {
 
 async function handleDeletePhoto(env, id, filename, origin) {
   await env.PHOTOS_BUCKET.delete([originalKey(id, filename), thumbKey(id, filename)]);
+  // Elle sort aussi de sa partie.
+  const { data: parties } = await readParties(env.PHOTOS_BUCKET, id);
+  if (parties.photos[filename]) {
+    await writePartiesWithRetry(env.PHOTOS_BUCKET, id, (d) => {
+      delete d.photos[filename];
+      return d;
+    });
+  }
   // La photo n'existe plus : elle sort aussi des favoris du client.
   const favoris = await readFavoris(env.PHOTOS_BUCKET, id);
   if (favoris.photos.includes(filename)) {
@@ -610,8 +722,9 @@ async function handleGetClientGallery(request, env, token, origin) {
   const photos = await listPhotos(env.PHOTOS_BUCKET, gallery.id);
   const favoris = peutFavoris ? await readFavoris(env.PHOTOS_BUCKET, gallery.id) : { photos: [] };
   const existantes = new Set(photos.map((p) => p.filename));
+  const rangees = avecParties(photos, (await readParties(env.PHOTOS_BUCKET, gallery.id)).data, false);
   return json(
-    { name: gallery.name, title: gallery.title, message: gallery.message || "", photos, favoris: favoris.photos.filter((f) => existantes.has(f)), protegee, client, peutFavoris, ...infosCouverture(gallery, photos) },
+    { name: gallery.name, title: gallery.title, message: gallery.message || "", photos: rangees.photos, parties: rangees.parties, favoris: favoris.photos.filter((f) => existantes.has(f)), protegee, client, peutFavoris, ...infosCouverture(gallery, photos) },
     200,
     origin
   );
@@ -871,6 +984,11 @@ export default {
       m = pathname.match(/^\/api\/admin\/galleries\/([^/]+)\/photos$/);
       if (m && request.method === "POST") {
         return requireAuth(request, env, origin, () => handleUploadPhoto(request, env, m[1], origin));
+      }
+
+      m = pathname.match(/^\/api\/admin\/galleries\/([^/]+)\/parties$/);
+      if (m && request.method === "PUT") {
+        return requireAuth(request, env, origin, () => handleSaveParties(request, env, m[1], origin));
       }
 
       m = pathname.match(/^\/api\/admin\/galleries\/([^/]+)\/photos\/([^/]+)$/);

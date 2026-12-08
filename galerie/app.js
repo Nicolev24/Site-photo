@@ -115,6 +115,9 @@ let peutFavoris = true; // faux pour un invité sur une galerie protégée
 
 let favoris = new Set();
 let filtreFavoris = false;
+// Parties de la galerie (« Employés », « Formateurs »… ; décembre 2026). Vide = une seule grille, comme avant.
+let parties = [];
+let partieActive = null;
 let minuterieFavoris = null;
 
 function estFavori(filename) {
@@ -168,10 +171,65 @@ function majBarreFavoris() {
   majBoutonToutTelecharger();
 }
 
+// ---------- Parties (onglets au-dessus des photos) ----------
+
+function preparerParties(liste) {
+  const connues = new Set((liste || []).map((p) => p.id));
+  parties = (liste || []).filter((p) => allPhotos.some((ph) => ph.partie === p.id));
+  // Photos rangées nulle part (ou dans une partie supprimée) : un dernier onglet.
+  if (parties.length && allPhotos.some((ph) => !ph.partie || !connues.has(ph.partie))) parties.push({ id: "_autres", nom: "Autres photos" });
+  partieActive = parties.length ? parties[0].id : null;
+  majParties();
+}
+
+function photosDeLaPartie(id) {
+  if (!parties.length || !id) return allPhotos;
+  if (id === "_toutes") {
+    // Toutes les photos, dans l'ordre des parties.
+    const ordre = new Map(parties.map((p, i) => [p.id, i]));
+    const rang = (ph) => (ordre.has(ph.partie) ? ordre.get(ph.partie) : parties.length);
+    return allPhotos.slice().sort((a, b) => rang(a) - rang(b));
+  }
+  if (id === "_autres") {
+    const vraies = new Set(parties.map((p) => p.id));
+    return allPhotos.filter((ph) => !ph.partie || !vraies.has(ph.partie));
+  }
+  return allPhotos.filter((ph) => ph.partie === id);
+}
+
+function majParties() {
+  const nav = document.getElementById("parties-barre");
+  if (!nav) return;
+  // Avec des parties, « Toutes les photos » (par opposition aux favoris) deviendrait ambigu avec l'onglet « Toutes ».
+  const filtreTout = document.getElementById("filtre-tout");
+  if (filtreTout) filtreTout.textContent = parties.length ? "Les photos" : "Toutes les photos";
+  nav.hidden = !parties.length || filtreFavoris;
+  if (nav.hidden) return;
+  const onglets = [...parties, { id: "_toutes", nom: "Toutes" }];
+  nav.innerHTML = onglets
+    .map((p) => {
+      const n = photosDeLaPartie(p.id).length;
+      return `<button type="button" data-partie="${escapeHtml(p.id)}" aria-pressed="${p.id === partieActive}">${escapeHtml(p.nom)}<small>${n}</small></button>`;
+    })
+    .join("");
+  nav.querySelectorAll("[data-partie]").forEach((b) =>
+    b.addEventListener("click", () => {
+      if (b.dataset.partie === partieActive) return;
+      partieActive = b.dataset.partie;
+      selection.clear();
+      majParties();
+      majBoutonToutTelecharger();
+      renderGrid();
+      b.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    })
+  );
+}
+
 function changerFiltre(seulementFavoris) {
   filtreFavoris = seulementFavoris;
   selection.clear();
   majBarreFavoris();
+  majParties();
   renderGrid();
 }
 
@@ -201,6 +259,7 @@ function afficherGalerie(token, gallery, cle) {
   }
   allPhotos = gallery.photos || [];
   currentPhotos = allPhotos;
+  preparerParties(gallery.parties);
   favoris = new Set(peutFavoris ? gallery.favoris || [] : []);
   majBarreFavoris();
   if (!gallery.protegee) {
@@ -493,7 +552,7 @@ function renderGrid() {
   const grid = document.getElementById("gallery-grid");
   grid.innerHTML = "";
 
-  currentPhotos = filtreFavoris ? allPhotos.filter((p) => favoris.has(p.filename)) : allPhotos;
+  currentPhotos = filtreFavoris ? allPhotos.filter((p) => favoris.has(p.filename)) : photosDeLaPartie(partieActive);
 
   if (!allPhotos.length) {
     grid.innerHTML = `<p class="lead">Vos photos arrivent bientôt — repassez un peu plus tard.</p>`;
@@ -725,8 +784,9 @@ function majSelection() {
 
 function majBoutonToutTelecharger() {
   const bouton = document.getElementById("btn-tout-telecharger");
-  const n = filtreFavoris ? allPhotos.filter((p) => favoris.has(p.filename)).length : allPhotos.length;
-  bouton.textContent = filtreFavoris ? `Télécharger mes favoris (${n})` : `Tout télécharger (${n})`;
+  const parPartie = !filtreFavoris && parties.length && partieActive !== "_toutes";
+  const n = filtreFavoris ? allPhotos.filter((p) => favoris.has(p.filename)).length : photosDeLaPartie(partieActive).length;
+  bouton.textContent = filtreFavoris ? `Télécharger mes favoris (${n})` : parPartie ? `Télécharger (${n})` : `Tout télécharger (${n})`;
   bouton.disabled = n === 0;
   bouton.setAttribute("aria-label", bouton.textContent);
   bouton.title = bouton.textContent;

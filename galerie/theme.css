@@ -265,3 +265,43 @@ html.galerie-claire .site-header.sur-photo:has(.nav-links.open) #header-cta {
   color: var(--couleur-texte);
   border-color: var(--couleur-texte);
 }
+
+
+/* ---------- Parties d'une galerie (décembre 2026) : onglets au-dessus des photos ---------- */
+.parties-barre {
+  display: flex;
+  gap: 6px 28px;
+  margin: 6px 0 18px;
+  padding: 2px 0 0;
+  border-bottom: 1px solid var(--couleur-bordure);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.parties-barre[hidden] { display: none; }
+.parties-barre::-webkit-scrollbar { display: none; }
+.parties-barre button {
+  flex: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 0 13px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  color: var(--couleur-texte-attenue);
+  font: inherit;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.parties-barre button small { font-size: 0.72rem; letter-spacing: 0.04em; opacity: 0.7; }
+.parties-barre button:hover { color: var(--couleur-texte); }
+.parties-barre button[aria-pressed="true"] { color: var(--couleur-texte); border-bottom-color: var(--couleur-texte); }
+@media (max-width: 700px) {
+  .parties-barre { gap: 22px; margin: 4px -16px 14px; padding: 0 16px; }
+}

@@ -7,7 +7,7 @@
 <title>Espace galeries — Nicolas Leveugle Photographie</title>
 <link rel="stylesheet" href="../css/style.css" />
 <link rel="stylesheet" href="../admin/admin.css?v=2" />
-<link rel="stylesheet" href="style.css?v=2" />
+<link rel="stylesheet" href="style.css?v=6" />
 <link rel="stylesheet" href="../admin/theme-pro.css?v=4" />
 <link rel="icon" href="../favicon.ico" sizes="48x48" />
 <link rel="icon" href="../icones/favicon.svg" type="image/svg+xml" />
@@ -117,6 +117,17 @@
       </div>
     </div>
 
+    <div class="admin-card" id="parties-card">
+      <h3 style="margin-top:0">Parties de la galerie</h3>
+      <p class="admin-hint" style="margin:0 0 12px">Découpe la galerie en parties, comme les « sets » de Pixieset : par exemple <em>Employés</em> / <em>Formateurs</em>, ou <em>Préparatifs</em> / <em>Cérémonie</em> / <em>Séance couple</em> / <em>Soirée</em>. Ton client les voit en onglets au-dessus des photos. Sans partie, la galerie reste une seule grille.</p>
+      <div id="parties-liste" class="parties-liste"></div>
+      <div class="mdp-ligne parties-ajout">
+        <input type="text" id="partie-nouvelle" maxlength="60" placeholder="Nom d'une partie (ex. Cérémonie)" />
+        <button id="partie-ajouter" class="btn-outline btn-small" type="button">+ Ajouter</button>
+      </div>
+      <button id="parties-enregistrer" class="btn btn-primary btn-small" type="button" hidden>Enregistrer les parties</button>
+    </div>
+
     <div class="admin-card carte-moitie">
       <h3 style="margin-top:0">Envoyer le lien par email</h3>
       <div class="admin-field-row">
@@ -155,6 +166,10 @@
       <p class="admin-hint" style="margin:8px 0 0"><strong>Allégée</strong> = rapide et légère (parfait pour que la cliente choisisse). <strong>Discret</strong> = laisse de la place à ta connexion. <strong>Pas de fichiers RAW :</strong> un navigateur ne peut pas les lire. Exporte d'abord tes photos en JPEG (Lightroom : Exporter → JPEG, qualité 80, côté long 2400 px, sRGB), en gardant les noms de fichiers : c'est ce qui permet de retrouver ses favoris dans Lightroom. 500 photos ainsi font environ 1 Go.</p>
     </div>
 
+    <div id="envoi-partie-ligne" class="envoi-partie-ligne" hidden>
+      <label for="envoi-partie">Envoyer les photos dans la partie</label>
+      <select id="envoi-partie"></select>
+    </div>
     <div id="drop-zone" class="galerie-dropzone" tabindex="0" role="button">
       <p><strong>Glisse des photos ici</strong><br />ou clique pour les choisir</p>
       <input type="file" id="file-input" accept="image/*" multiple hidden />
@@ -173,11 +188,20 @@
     <div id="upload-progress-list" class="galerie-upload-list"></div>
 
     <div id="favoris-resume" class="favoris-resume"></div>
+    <div id="photos-filtres" class="photos-filtres" hidden></div>
+    <div id="photos-deplacer" class="photos-deplacer" hidden>
+      <span id="photos-deplacer-compte"></span>
+      <label for="photos-deplacer-vers">Mettre dans</label>
+      <select id="photos-deplacer-vers"></select>
+      <button id="photos-deplacer-btn" class="btn btn-primary btn-small" type="button">Déplacer</button>
+      <button id="photos-deplacer-tout" class="btn-outline btn-small" type="button">Tout sélectionner</button>
+      <button id="photos-deplacer-annuler" class="btn-outline btn-small" type="button">Annuler</button>
+    </div>
     <div id="photos-grid" class="galerie-photos-grid"></div>
   </div>
 </section>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 <script src="../admin/theme-toggle.js"></script>
 </body>
 </html>

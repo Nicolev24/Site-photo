@@ -1,16 +1,15 @@
 <!DOCTYPE html>
 <html lang="fr" class="galerie-claire">
 <head>
-<meta charset="UTF-8" />
 <base href="../../galerie/" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="robots" content="noindex" />
 <meta name="robots" content="noindex, nofollow, noarchive" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Essai — Espace client</title>
 <link rel="stylesheet" href="../css/style.css" />
 <link rel="stylesheet" href="style.css" />
 <link rel="stylesheet" href="../css/entete.css?v=3" />
-<link rel="stylesheet" href="theme.css?v=2" />
+<link rel="stylesheet" href="theme.css?v=5" />
 <script>
   // ESSAI (labo) : une galerie d'exemple faite avec les photos du site. Aucune donnée réelle,
   // aucun appel au serveur des galeries.
@@ -27,7 +26,8 @@
       protegee: false, client: false, peutFavoris: true,
       couverture: "mariages/baiser-pont-chateau",
       favoris: ["mariages/maries-colonnes", "mariages/premiere-danse-etincelles"],
-      photos: [{"filename":"mariages/baiser-pont-chateau"},{"filename":"mariages/maries-colonnes"},{"filename":"mariages/premiere-danse-etincelles"},{"filename":"mariages/bouquet-chateau"},{"filename":"mariages/sortie-confettis"},{"filename":"mariages/maries-course-jardin"},{"filename":"mariages/preparatifs-boutons-manchette"},{"filename":"mariages/baiser-renverse"},{"filename":"mariages/premiere-danse-enlaces"},{"filename":"mariages/bouquets-leves"},{"filename":"mariages/maries-chien"},{"filename":"mariages/gateau-lumiere"},{"filename":"mariages/baiser-cortege"},{"filename":"mariages/selfie-temoins"},{"filename":"mariages/premiere-danse-tournoiement"},{"filename":"mariages/maries-ponton-noir-et-blanc"}]
+      parties: [{"id":"preparatifs","nom":"Préparatifs"},{"id":"ceremonie","nom":"Cérémonie"},{"id":"couple","nom":"Séance couple"},{"id":"soiree","nom":"Soirée"}],
+      photos: [{"filename": "mariages/baiser-pont-chateau", "partie": "couple"}, {"filename": "mariages/maries-colonnes", "partie": "couple"}, {"filename": "mariages/premiere-danse-etincelles", "partie": "soiree"}, {"filename": "mariages/bouquet-chateau", "partie": "preparatifs"}, {"filename": "mariages/sortie-confettis", "partie": "ceremonie"}, {"filename": "mariages/maries-course-jardin", "partie": "couple"}, {"filename": "mariages/preparatifs-boutons-manchette", "partie": "preparatifs"}, {"filename": "mariages/baiser-renverse", "partie": "ceremonie"}, {"filename": "mariages/premiere-danse-enlaces", "partie": "soiree"}, {"filename": "mariages/bouquets-leves", "partie": "ceremonie"}, {"filename": "mariages/maries-chien", "partie": "couple"}, {"filename": "mariages/gateau-lumiere", "partie": "soiree"}, {"filename": "mariages/baiser-cortege", "partie": "ceremonie"}, {"filename": "mariages/selfie-temoins", "partie": "preparatifs"}, {"filename": "mariages/premiere-danse-tournoiement", "partie": "soiree"}, {"filename": "mariages/maries-ponton-noir-et-blanc", "partie": "couple"}]
     };
     var f = window.fetch.bind(window);
     window.fetch = function (url, opt) {
@@ -40,7 +40,6 @@
     };
   })();
 </script>
-
 <script>
   // « Espace client » ouvert depuis le menu (pas de galerie dans l'adresse) : les tons du site.
   if (!new URLSearchParams(location.search).get("g")) document.documentElement.classList.add("espace-neutre");
@@ -143,6 +142,7 @@
         <button type="button" id="btn-tout-telecharger" class="btn btn-primary btn-small" aria-label="Tout télécharger" title="Tout télécharger">Tout télécharger</button>
       </div>
     </div>
+    <nav id="parties-barre" class="parties-barre" aria-label="Parties de la galerie" hidden></nav>
     <div id="galerie-notes" class="galerie-notes" hidden>
       <p class="favoris-aide" id="favoris-aide">Touchez le cœur sur vos photos préférées : Nicolas reçoit votre sélection. <span id="favoris-etat"></span></p>
       <span class="galerie-liens">
@@ -201,13 +201,12 @@
 </div>
 
 <script src="../js/main.js?v=3"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 <script>
   // les photos de l'exemple viennent du site (tailles WebP)
   photoUrl = function (token, filename, variant) {
     return "../images/tailles/" + filename + (variant === "thumb" ? "-800" : "-1200") + ".webp";
   };
 </script>
-
 </body>
 </html>

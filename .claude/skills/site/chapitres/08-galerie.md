@@ -1,6 +1,6 @@
 # Espace client et galeries
 
-*Mis à jour : 17 novembre 2026*
+*Mis à jour : 8 décembre 2026*
 
 ## Pour le client
 - Nicolas envoie un **lien** `galerie/index.html?g=<jeton>` + un **mot de passe** (ex. « Pivoine-Sable-48 »).
@@ -8,12 +8,20 @@
 - Grille en maçonnerie, visionneuse, favoris (enregistrés sur le serveur), sélection, téléchargement d'une photo / de la sélection / de tout (dossier ou une par une), mot d'accueil de Nicolas, lien « avis Google ».
 - **« Espace client »** du menu (sans `?g=`) : liste « Vos shootings » de ce navigateur.
 
+## Parties d'une galerie (8 décembre 2026, comme les « sets » de Pixieset)
+- Une galerie peut être découpée en parties (« Employés » / « Formateurs », « Préparatifs » / « Cérémonie » / « Soirée »…). Sans partie : une seule grille, comme avant.
+- **Serveur** : `galleries/<id>/parties.json` = `{ parties: [{id, nom}], photos: { "<fichier>": "<id>" } }` (écriture sûre avec etag, comme l'index). Route admin `PUT /api/admin/galleries/<id>/parties` (`parties` remplace la liste ; `photos` ne change que les photos citées, `""` = sans partie). L'envoi d'une photo accepte un champ `partie`. Les réponses admin et client ajoutent `parties` et `photo.partie` ; le client ne reçoit que les parties qui ont des photos.
+- **Client** (`galerie/app.js`, `preparerParties`, `majParties`) : onglets au-dessus des photos (`#parties-barre`), une partie à la fois + « Toutes » (+ « Autres photos » s'il y en a sans partie) ; « Télécharger (n) » = la partie affichée ; « Mes favoris » cache les onglets. Style à la fin de `galerie/theme.css`.
+- **Admin** (`galerie-admin/`) : carte « Parties de la galerie » (ajouter, renommer, ordre, retirer, « Enregistrer les parties »), choix « Envoyer les photos dans la partie » au-dessus de la zone d'envoi, onglets de filtre sur les photos, rond ✓ sur chaque photo → barre « Mettre dans … / Déplacer ».
+- Ancien serveur (pas encore mis à jour) : pas de `parties` dans les réponses → rien ne change pour le client ; l'admin dit de mettre le serveur à jour.
+- Tester sans Cloudflare : le Worker s'importe dans Node avec un faux R2 (Map + etag) et Playwright intercepte `galerie-api…` (fait le 8 déc. 2026).
+
 ## Le serveur (Cloudflare Worker `galerie-api`)
 - Code : `worker/src/index.js` ; config `worker/wrangler.toml` ; adresse `https://galerie-api.nicoleveugle.workers.dev`.
 - Photos dans **R2** (`PHOTOS_BUCKET` = `galerie-photos`), limites de tentatives dans **KV** (`RATE_LIMIT_KV`).
 - Secrets (dans Cloudflare, jamais dans le dépôt) : `ADMIN_PASSWORD`, `SESSION_SECRET`, `CF_ACCOUNT_ID`, `CF_API_TOKEN` (statistiques).
 - Routes publiques : `/api/gallery/<jeton>` (+ `/accueil`, `/client`, `/favoris`, `/cover`, `/photo/<fichier>?variant=thumb|original`), `/api/espace`. Routes admin : `/api/admin/login`, `/stats`, `/galleries` (créer, modifier, photos, couverture HD, nouveau lien), `/mot-de-passe`.
-- Déploiement : `cd worker && npx wrangler deploy` (compte Cloudflare de Nicolas).
+- Déploiement : `cd worker && npx wrangler deploy` (compte Cloudflare de Nicolas), **ou** dans le tableau de bord Cloudflare : Workers → `galerie-api` → Modifier le code → coller tout `worker/src/index.js` → Déployer (c'est ce que fait Nicolas). Pas de clé Cloudflare dans les sessions Claude : le formulaire de secret ne marche pas depuis son téléphone (déc. 2026).
 
 ## Admin des galeries
 `/galerie-admin/` : mot de passe = `ADMIN_PASSWORD` du Worker. Créer une galerie (mot de passe client généré), envoyer les photos, choisir la couverture (+ version HD), régénérer le lien, voir les favoris du client, e-mail prêt à envoyer. Même thème que l'admin du site.

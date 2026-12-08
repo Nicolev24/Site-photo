@@ -494,6 +494,14 @@ async function loadGalleryPhotos() {
   try {
     const gallery = await apiFetch(`/api/admin/galleries/${currentGalleryId}`);
     currentFavoris = new Set(gallery.favoris || []);
+    // Parties (décembre 2026). Un serveur pas encore mis à jour ne renvoie pas « parties ».
+    partiesSupportees = Array.isArray(gallery.parties);
+    currentParties = gallery.parties || [];
+    currentPhotos = gallery.photos || [];
+    partiesModifiees = false;
+    photosSelection.clear();
+    if (filtrePartie !== "_toutes" && filtrePartie !== "_sans" && !currentParties.some((p) => p.id === filtrePartie)) filtrePartie = "_toutes";
+    renderParties();
     currentPhotoNames = (gallery.photos || []).map((p) => p.filename);
     document.getElementById("gallery-message").value = gallery.message || "";
     currentCouverture = gallery.couverture || null;
@@ -507,7 +515,7 @@ async function loadGalleryPhotos() {
     }
     majAideMotDePasse();
     renderFavorisResume(gallery.favorisUpdatedAt);
-    renderPhotosGrid(gallery.photos);
+    renderPhotosGrid();
     renderCouverture();
   } catch (e) {
     grid.innerHTML = "";
@@ -685,12 +693,15 @@ document.getElementById("couv-hd-retirer").addEventListener("click", async () =>
   }
 });
 
-function renderPhotosGrid(photos) {
+function renderPhotosGrid() {
   const grid = document.getElementById("photos-grid");
   grid.innerHTML = "";
-  photos.forEach((photo) => {
+  renderFiltresPhotos();
+  const nomPartie = new Map(currentParties.map((p) => [p.id, p.nom]));
+  photosFiltrees().forEach((photo) => {
     const tile = document.createElement("div");
     tile.className = "galerie-photo-tile";
+    if (photosSelection.has(photo.filename)) tile.classList.add("est-selectionnee");
     const favori = currentFavoris.has(photo.filename);
     if (favori) tile.classList.add("favori");
     tile.innerHTML = `
@@ -699,7 +710,18 @@ function renderPhotosGrid(photos) {
       <button type="button" class="cover-btn${photo.filename === currentCouverture ? " est-couverture" : ""}" title="${photo.filename === currentCouverture ? "Photo de couverture actuelle" : "Choisir comme photo de couverture"}" aria-label="Choisir comme photo de couverture">★</button>
       ${photo.filename === currentCouverture ? `<span class="cover-badge">Couverture</span>` : ""}
       <button type="button" class="delete-btn" title="Supprimer cette photo">×</button>
+      ${currentParties.length ? `<button type="button" class="select-btn" aria-pressed="${photosSelection.has(photo.filename)}" title="Sélectionner pour la mettre dans une partie">✓</button>` : ""}
+      ${currentParties.length && filtrePartie === "_toutes" && nomPartie.has(photo.partie) ? `<span class="partie-badge">${escapeHtml(nomPartie.get(photo.partie))}</span>` : ""}
     `;
+    const sel = tile.querySelector(".select-btn");
+    if (sel)
+      sel.addEventListener("click", () => {
+        if (photosSelection.has(photo.filename)) photosSelection.delete(photo.filename);
+        else photosSelection.add(photo.filename);
+        tile.classList.toggle("est-selectionnee", photosSelection.has(photo.filename));
+        sel.setAttribute("aria-pressed", String(photosSelection.has(photo.filename)));
+        majBarreDeplacer();
+      });
     tile.querySelector(".cover-btn").addEventListener("click", () => definirCouverture(photo.filename));
     tile.querySelector(".delete-btn").addEventListener("click", () => deletePhoto(photo.filename));
     grid.appendChild(tile);
@@ -838,6 +860,9 @@ function uploadPhotoRequest(id, prepare, onProgress) {
     form.append("filename", prepare.nom);
     form.append("original", prepare.original, prepare.nom);
     form.append("thumb", prepare.thumb, prepare.nom);
+    // Partie choisie au moment de l'envoi (lue à chaque photo : on peut en changer entre deux lots).
+    const partie = document.getElementById("envoi-partie")?.value || "";
+    if (partie && partiesSupportees) form.append("partie", partie);
 
     const xhr = new XMLHttpRequest();
     xhr.open("POST", `${API_BASE}/api/admin/galleries/${id}/photos`);
@@ -1075,6 +1100,198 @@ fileInput.addEventListener("change", (e) => {
 dropZone.addEventListener("drop", (e) => {
   const files = Array.from(e.dataTransfer.files || []).filter((f) => f.type.startsWith("image/"));
   if (files.length) uploadFiles(files);
+});
+
+// ---------- Parties de la galerie (décembre 2026) ----------
+//
+// Comme les « sets » de Pixieset. Rangé par le serveur dans galleries/<id>/parties.json :
+// la liste des parties (id, nom) et la partie de chaque photo.
+
+let partiesSupportees = false;
+let currentParties = [];
+let currentPhotos = [];
+let partiesModifiees = false;
+let filtrePartie = "_toutes";
+const photosSelection = new Set();
+
+function idPartie(nom) {
+  const base = String(nom).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 28) || "partie";
+  let id = base;
+  for (let i = 2; currentParties.some((p) => p.id === id); i++) id = `${base}-${i}`;
+  return id;
+}
+
+function messageServeurAncien() {
+  showStatus("Pour utiliser les parties, il faut d'abord mettre à jour le serveur des galeries (Cloudflare). Demande à Claude de te guider.", "error");
+}
+
+function renderParties() {
+  const liste = document.getElementById("parties-liste");
+  if (!liste) return;
+  document.getElementById("parties-enregistrer").hidden = !partiesModifiees;
+  liste.innerHTML = currentParties.length
+    ? currentParties
+        .map((p, i) => {
+          const n = currentPhotos.filter((ph) => ph.partie === p.id).length;
+          return `<div class="partie-ligne" data-i="${i}">
+            <input type="text" maxlength="60" value="${escapeHtml(p.nom)}" aria-label="Nom de la partie" />
+            <span class="partie-compte">${n} photo${n > 1 ? "s" : ""}</span>
+            <button type="button" class="btn-outline btn-small" data-action="monter" title="Monter" ${i === 0 ? "disabled" : ""}>↑</button>
+            <button type="button" class="btn-outline btn-small" data-action="descendre" title="Descendre" ${i === currentParties.length - 1 ? "disabled" : ""}>↓</button>
+            <button type="button" class="btn-outline btn-small" data-action="retirer" title="Retirer cette partie">Retirer</button>
+          </div>`;
+        })
+        .join("")
+    : `<p class="admin-hint" style="margin:0 0 10px">Aucune partie pour l'instant.</p>`;
+  liste.querySelectorAll(".partie-ligne").forEach((ligne) => {
+    const i = Number(ligne.dataset.i);
+    ligne.querySelector("input").addEventListener("input", (e) => {
+      currentParties[i].nom = e.target.value;
+      marquerPartiesModifiees();
+    });
+    ligne.querySelectorAll("[data-action]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const action = b.dataset.action;
+        if (action === "retirer") {
+          const n = currentPhotos.filter((ph) => ph.partie === currentParties[i].id).length;
+          if (!confirm(n ? `Retirer cette partie ? Ses ${n} photo${n > 1 ? "s" : ""} restent dans la galerie, sans partie.` : "Retirer cette partie ?")) return;
+          currentParties.splice(i, 1);
+        } else {
+          const j = action === "monter" ? i - 1 : i + 1;
+          [currentParties[i], currentParties[j]] = [currentParties[j], currentParties[i]];
+        }
+        marquerPartiesModifiees();
+        renderParties();
+      })
+    );
+  });
+  // Choix de la partie à l'envoi
+  const ligneEnvoi = document.getElementById("envoi-partie-ligne");
+  const select = document.getElementById("envoi-partie");
+  const avant = select.value;
+  const enregistrees = currentParties.filter((p) => p.enregistree !== false);
+  select.innerHTML = `<option value="">Aucune partie</option>` + enregistrees.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.nom)}</option>`).join("");
+  select.value = enregistrees.some((p) => p.id === avant) ? avant : filtrePartie !== "_toutes" && enregistrees.some((p) => p.id === filtrePartie) ? filtrePartie : "";
+  ligneEnvoi.hidden = !enregistrees.length;
+  renderFiltresPhotos();
+  majBarreDeplacer();
+}
+
+function marquerPartiesModifiees() {
+  partiesModifiees = true;
+  document.getElementById("parties-enregistrer").hidden = false;
+}
+
+document.getElementById("partie-ajouter").addEventListener("click", () => {
+  const champ = document.getElementById("partie-nouvelle");
+  const nom = champ.value.trim();
+  if (!nom) return champ.focus();
+  if (!partiesSupportees) return messageServeurAncien();
+  currentParties.push({ id: idPartie(nom), nom, enregistree: false });
+  champ.value = "";
+  marquerPartiesModifiees();
+  renderParties();
+});
+document.getElementById("partie-nouvelle").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") document.getElementById("partie-ajouter").click();
+});
+
+async function enregistrerParties(photos) {
+  const corps = { parties: currentParties.map((p) => ({ id: p.id, nom: p.nom.trim() || "Sans nom" })) };
+  if (photos) corps.photos = photos;
+  return apiFetch(`/api/admin/galleries/${currentGalleryId}/parties`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(corps),
+  });
+}
+
+document.getElementById("parties-enregistrer").addEventListener("click", async () => {
+  if (!partiesSupportees) return messageServeurAncien();
+  try {
+    showStatus("Enregistrement des parties…", "loading");
+    await enregistrerParties();
+    document.getElementById("parties-enregistrer").hidden = true;
+    showStatus("Parties enregistrées ✓", "success");
+    await loadGalleryPhotos();
+  } catch (e) {
+    if (/Introuvable|404/.test(e.message)) messageServeurAncien();
+    else showStatus(`Erreur : ${e.message}`, "error");
+  }
+});
+
+function photosFiltrees() {
+  if (!currentParties.length || filtrePartie === "_toutes") return currentPhotos;
+  const ids = new Set(currentParties.map((p) => p.id));
+  if (filtrePartie === "_sans") return currentPhotos.filter((ph) => !ph.partie || !ids.has(ph.partie));
+  return currentPhotos.filter((ph) => ph.partie === filtrePartie);
+}
+
+function renderFiltresPhotos() {
+  const zone = document.getElementById("photos-filtres");
+  if (!zone) return;
+  const enregistrees = currentParties.filter((p) => p.enregistree !== false);
+  zone.hidden = !enregistrees.length;
+  if (zone.hidden) return;
+  const ids = new Set(enregistrees.map((p) => p.id));
+  const sans = currentPhotos.filter((ph) => !ph.partie || !ids.has(ph.partie)).length;
+  // L'onglet affiché n'existe plus (partie retirée, plus de photo sans partie) : retour à « Toutes ».
+  if ((filtrePartie === "_sans" && !sans) || (!filtrePartie.startsWith("_") && !ids.has(filtrePartie))) filtrePartie = "_toutes";
+  const onglets = [{ id: "_toutes", nom: "Toutes", n: currentPhotos.length }, ...enregistrees.map((p) => ({ id: p.id, nom: p.nom, n: currentPhotos.filter((ph) => ph.partie === p.id).length }))];
+  if (sans) onglets.push({ id: "_sans", nom: "Sans partie", n: sans });
+  zone.innerHTML = onglets.map((o) => `<button type="button" data-filtre="${escapeHtml(o.id)}" aria-pressed="${o.id === filtrePartie}">${escapeHtml(o.nom)} <small>${o.n}</small></button>`).join("");
+  zone.querySelectorAll("[data-filtre]").forEach((b) =>
+    b.addEventListener("click", () => {
+      filtrePartie = b.dataset.filtre;
+      photosSelection.clear();
+      renderPhotosGrid();
+      majBarreDeplacer();
+      const select = document.getElementById("envoi-partie");
+      if (select && enregistrees.some((p) => p.id === filtrePartie)) select.value = filtrePartie;
+    })
+  );
+}
+
+function majBarreDeplacer() {
+  const barre = document.getElementById("photos-deplacer");
+  const n = photosSelection.size;
+  barre.hidden = n === 0;
+  if (!n) return;
+  document.getElementById("photos-deplacer-compte").textContent = `${n} photo${n > 1 ? "s" : ""} sélectionnée${n > 1 ? "s" : ""}`;
+  const select = document.getElementById("photos-deplacer-vers");
+  const avant = select.value;
+  select.innerHTML = currentParties.filter((p) => p.enregistree !== false).map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.nom)}</option>`).join("") + `<option value="">Aucune partie</option>`;
+  if (Array.from(select.options).some((o) => o.value === avant)) select.value = avant;
+}
+
+document.getElementById("photos-deplacer-btn").addEventListener("click", async () => {
+  if (!partiesSupportees) return messageServeurAncien();
+  const vers = document.getElementById("photos-deplacer-vers").value;
+  const photos = Object.fromEntries([...photosSelection].map((f) => [f, vers]));
+  try {
+    showStatus("Déplacement…", "loading");
+    await apiFetch(`/api/admin/galleries/${currentGalleryId}/parties`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ photos }),
+    });
+    const nom = vers ? (currentParties.find((p) => p.id === vers) || {}).nom : "aucune partie";
+    showStatus(`${photosSelection.size} photo${photosSelection.size > 1 ? "s" : ""} mise${photosSelection.size > 1 ? "s" : ""} dans « ${nom} » ✓`, "success");
+    photosSelection.clear();
+    await loadGalleryPhotos();
+  } catch (e) {
+    showStatus(`Erreur : ${e.message}`, "error");
+  }
+});
+document.getElementById("photos-deplacer-tout").addEventListener("click", () => {
+  photosFiltrees().forEach((p) => photosSelection.add(p.filename));
+  renderPhotosGrid();
+  majBarreDeplacer();
+});
+document.getElementById("photos-deplacer-annuler").addEventListener("click", () => {
+  photosSelection.clear();
+  renderPhotosGrid();
+  majBarreDeplacer();
 });
 
 // ---------- Démarrage ----------
