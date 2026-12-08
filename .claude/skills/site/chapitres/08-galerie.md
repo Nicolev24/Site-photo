@@ -32,7 +32,11 @@
   - **galeries** : même maison (barre, menu, titres en capitales, boutons pilule, jour/nuit) mais **lumière chaude** : ivoire « papier photo » `#efebe5`, nuit anthracite brun `#211e1b`, **doré en touches** (cœurs, « Tout télécharger », signature).
 - Galerie d'exemple sans serveur (photos du site, fausses données) : `labo/galerie/` (reconstruite depuis `galerie/index.html`).
 
-## Refonte du design (maquette en cours, 8 décembre 2026)
+## Design des galeries : esprit Pixieset (EN LIGNE depuis le 8 décembre 2026)
+- **Validé et publié** : direction **D**. `galerie/index.html` charge `pixieset.css` (après `theme.css`) et `editorial.js` (après `app.js`). `editorial.js` ajoute la classe `ed-d` **seulement quand l'adresse a `?g=`** : la liste « Vos shootings » garde son ancienne apparence (à refaire au même style, ainsi que l'admin des galeries, si Nicolas le demande).
+- Couverture plein écran, nom en capitales fines, boutons carrés au trait fin (« Voir les photos », « Je suis le client / invité ») ; mot de Nicolas en petit texte gris ; barre blanche collée en haut `.px-barre` (nom, outils, parties) ; photos en colonnes ; visionneuse sobre.
+
+### Historique de la refonte (maquettes, 8 décembre 2026)
 - 3 directions à comparer dans `labo/galerie/index.html?style=a|b|c` : **A Magazine** (couverture plein écran, titre en haut, photos en rythme 1·2·3), **B Galerie d'art** (couverture encadrée sur papier, photos entières dans des cadres identiques numérotés), **C Cinéma** (fond nuit, bandes noires, nom en générique, photos 3:2).
 - Fichiers (chargés **seulement** par la page du labo pour l'instant) : `galerie/editorial.css` (base commune : grain, « & » en italique, mot de Nicolas en citation, chapitres), `galerie/directions.css` (les 3 directions, grille CSS centrée), `galerie/editorial.js` (classe `ed-a|b|c`, numéros et titre de chapitre, ordre de lecture des photos dans la grille, apparition au défilement ; ne modifie un texte que s'il change, sinon l'observateur boucle).
 - 8 déc. : Nicolas n'aime pas A, B, C (« les couleurs et les boutons ») ; il aimait **l'affichage de Pixieset** → direction **D** (`?style=d`, `galerie/pixieset.css` ; `editorial.js` déplace la barre d'outils et les parties dans une barre blanche collée en haut `.px-barre`) : fond blanc, gris neutres, capitales fines espacées, boutons fins et carrés, colonnes de photos. `editorial.css` et `directions.css` ne s'appliquent pas à D (`:not(.ed-d)`).

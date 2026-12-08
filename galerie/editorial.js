@@ -6,8 +6,11 @@
 (function () {
   const $ = (s) => document.querySelector(s);
   // Maquette : 3 directions à comparer (?style=a|b|c), « a » par défaut.
-  const style = (new URLSearchParams(location.search).get("style") || "a").toLowerCase();
-  document.documentElement.classList.add("ed-" + (["a", "b", "c", "d"].includes(style) ? style : "a"));
+  // Style retenu par Nicolas le 8 décembre 2026 : « d » (esprit Pixieset). Les autres restent visibles dans le labo (?style=a|b|c).
+  const params = new URLSearchParams(location.search);
+  const style = (params.get("style") || "d").toLowerCase();
+  // Seulement dans une galerie (lien avec ?g=) : la liste « Vos shootings » garde son apparence.
+  if (params.get("g")) document.documentElement.classList.add("ed-" + (["a", "b", "c", "d"].includes(style) ? style : "d"));
 
   // « Léa & Thomas » → « Léa <em>&</em> Thomas »
   function nomEditorial() {
@@ -109,7 +112,7 @@
   // Direction D (esprit Pixieset) : une barre blanche collée en haut, avec le nom de la
   // galerie, les parties et les outils (favoris, sélection, téléchargement).
   function barrePixieset() {
-    if (style !== "d") return;
+    if (style !== "d" || !params.get("g")) return;
     const outils = $("#favoris-barre");
     const parties = $("#parties-barre");
     if (!outils || $(".px-barre")) return;

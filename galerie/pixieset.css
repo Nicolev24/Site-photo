@@ -246,3 +246,80 @@ html.ed-d .site-footer { border-top: 1px solid var(--px-trait) !important; margi
   html.ed-d #couverture-nom { font-size: 1.8rem !important; letter-spacing: 0.18em; padding-left: 0.18em; }
   html.ed-d .couverture-sous { font-size: 0.62rem !important; letter-spacing: 0.24em; }
 }
+
+/* ---------- Textes : réglages fins ordinateur / téléphone (mise en ligne du 8 déc.) ---------- */
+html.ed-d .galerie-notes { font-size: 0.8rem !important; line-height: 1.6; gap: 4px 22px !important; }
+html.ed-d .galerie-notes .favoris-aide { margin: 0; }
+html.ed-d .lien-aide { font-size: 0.72rem !important; letter-spacing: 0.14em; text-transform: uppercase; color: var(--px-doux) !important; text-decoration: none !important; border-bottom: 1px solid var(--px-trait) !important; }
+html.ed-d .lien-aide:hover { color: var(--px-encre) !important; }
+html.ed-d .couverture-acces .btn,
+html.ed-d .couverture-acces button.btn-verre {
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: none !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  padding: 14px 26px !important;
+}
+html.ed-d .couverture-acces .btn:hover { background: #fff !important; color: #262626 !important; }
+html.ed-d .acces-aide { font-size: 0.82rem !important; line-height: 1.6; max-width: 34em; margin: 16px auto 0 !important; opacity: 0.85; }
+html.ed-d .acces-ligne input { border-radius: 0 !important; }
+html.ed-d .couverture-retour { font-size: 0.68rem !important; letter-spacing: 0.24em; text-transform: uppercase; }
+html.ed-d .lightbox-download, html.ed-d .lightbox-favori, html.ed-d .barre-selection .btn, html.ed-d .barre-selection .galerie-action, html.ed-d .panneau-boite .galerie-action { border-radius: 0 !important; }
+html.ed-d .barre-selection { border-radius: 0 !important; }
+html.ed-d .panneau-boite { border-radius: 0 !important; }
+
+@media (max-width: 760px) {
+  html.ed-d .couverture-texte { padding: 0 22px !important; }
+  html.ed-d #couverture-nom { font-size: clamp(1.45rem, 7.4vw, 1.9rem) !important; letter-spacing: 0.16em !important; padding-left: 0.16em; }
+  html.ed-d .couverture-sous { font-size: 0.6rem !important; letter-spacing: 0.22em !important; line-height: 1.7; }
+  html.ed-d .galerie-couverture #couverture-voir { font-size: 0.64rem !important; letter-spacing: 0.24em !important; padding: 12px 24px !important; margin-top: 24px; }
+  html.ed-d .galerie-mot { padding: 48px 0 0 !important; }
+  html.ed-d .mot-texte { font-size: 0.92rem !important; line-height: 1.75 !important; padding: 0 6px; }
+  html.ed-d .px-barre { margin: 40px 0 18px; }
+  html.ed-d .px-nom { font-size: 0.66rem !important; letter-spacing: 0.14em !important; flex: 1; min-width: 0; }
+  html.ed-d .px-outils { flex: none; }
+  html.ed-d #favoris-barre #filtre-favoris { font-size: 0.62rem !important; letter-spacing: 0.1em !important; padding: 10px 6px !important; }
+  html.ed-d #favoris-barre .galerie-actions { margin-left: 4px; padding-left: 4px; }
+  html.ed-d .parties-barre button { font-size: 0.64rem !important; letter-spacing: 0.16em !important; }
+  html.ed-d .galerie-notes { font-size: 0.76rem !important; padding: 0 8px; }
+  html.ed-d .acces-choix { flex-direction: column; gap: 10px; }
+  html.ed-d .couverture-acces .btn { width: 100%; }
+}
+
+/* ---------- Réglages après essai sur la vraie page ---------- */
+html.ed-d .couverture-acces { margin-top: 26px; }
+html.ed-d .acces-choix { gap: 12px; justify-content: center; }
+html.ed-d .acces-aide { font-size: 0.78rem !important; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5); }
+html.ed-d .galerie-notes .favoris-aide,
+html.ed-d .galerie-notes p { font-size: 0.8rem !important; line-height: 1.65 !important; color: var(--px-doux) !important; max-width: 46em; }
+html.ed-d .galerie-notes .galerie-liens { display: flex; justify-content: center; width: 100%; }
+/* visionneuse : nette et sobre */
+html.ed-d .galerie-lightbox { background: rgba(12, 12, 12, 0.97) !important; }
+html.ed-d .galerie-lightbox img { border-radius: 0 !important; box-shadow: none !important; }
+html.ed-d .lightbox-close, html.ed-d .lightbox-prev, html.ed-d .lightbox-next, html.ed-d .lightbox-compteur {
+  background: none !important;
+  border: 0 !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+html.ed-d .lightbox-compteur { font-size: 0.7rem !important; letter-spacing: 0.24em; }
+html.ed-d .lightbox-actions { background: none !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important; padding: 0 !important; }
+html.ed-d .lightbox-download, html.ed-d .lightbox-favori {
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  box-shadow: none !important;
+  font-size: 0.68rem !important;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #fff !important;
+}
+@media (max-width: 760px) {
+  html.ed-d .couverture-acces .btn, html.ed-d .couverture-acces button.btn-verre { padding: 12px 18px !important; font-size: 0.64rem !important; }
+  html.ed-d .acces-choix { width: min(100%, 300px); margin: 0 auto; }
+  html.ed-d .acces-aide { font-size: 0.72rem !important; }
+  html.ed-d .galerie-notes .favoris-aide, html.ed-d .galerie-notes p { font-size: 0.74rem !important; }
+}
