@@ -1,6 +1,6 @@
 # Espace client et galeries
 
-*Mis à jour : 8 décembre 2026*
+*Mis à jour : 8 décembre 2026 (soir)*
 
 ## Pour le client
 - Nicolas envoie un **lien** `galerie/index.html?g=<jeton>` + un **mot de passe** (ex. « Pivoine-Sable-48 »).
@@ -31,6 +31,11 @@
   - **liste « Vos shootings »** (classe `espace-neutre` posée dans le `<head>` quand il n'y a pas de `?g=`) : **exactement les couleurs du site** ;
   - **galeries** : même maison (barre, menu, titres en capitales, boutons pilule, jour/nuit) mais **lumière chaude** : ivoire « papier photo » `#efebe5`, nuit anthracite brun `#211e1b`, **doré en touches** (cœurs, « Tout télécharger », signature).
 - Galerie d'exemple sans serveur (photos du site, fausses données) : `labo/galerie/` (reconstruite depuis `galerie/index.html`).
+
+## Refonte du design (maquette en cours, 8 décembre 2026)
+- 3 directions à comparer dans `labo/galerie/index.html?style=a|b|c` : **A Magazine** (couverture plein écran, titre en haut, photos en rythme 1·2·3), **B Galerie d'art** (couverture encadrée sur papier, photos entières dans des cadres identiques numérotés), **C Cinéma** (fond nuit, bandes noires, nom en générique, photos 3:2).
+- Fichiers (chargés **seulement** par la page du labo pour l'instant) : `galerie/editorial.css` (base commune : grain, « & » en italique, mot de Nicolas en citation, chapitres), `galerie/directions.css` (les 3 directions, grille CSS centrée), `galerie/editorial.js` (classe `ed-a|b|c`, numéros et titre de chapitre, ordre de lecture des photos dans la grille, apparition au défilement ; ne modifie un texte que s'il change, sinon l'observateur boucle).
+- Demande de Nicolas : « cohérence, symétrie, beauté », digne de 2026. Après son choix : appliquer à « Vos shootings » et à l'admin des galeries, puis publier.
 
 ---
 [← Table des matières](../SKILL.md)
