@@ -1,0 +1,243 @@
+/* =====================================================================
+   Direction D — esprit Pixieset (maquette décembre 2026, ?style=d)
+   Fond blanc, gris neutres, capitales fines et espacées, boutons fins et
+   carrés, barre blanche collée en haut, photos en colonnes.
+   ===================================================================== */
+
+html.ed-d {
+  --px-fond: #ffffff;
+  --px-encre: #262626;
+  --px-doux: #8c8c8c;
+  --px-trait: #ececec;
+  --px-survol: #f6f6f6;
+}
+html.ed-d[data-theme="nuit"] {
+  --px-fond: #141414;
+  --px-encre: #ececec;
+  --px-doux: #8f8f8f;
+  --px-trait: #2a2a2a;
+  --px-survol: #1d1d1d;
+}
+html.ed-d body,
+html.ed-d main,
+html.ed-d .site-footer { background: var(--px-fond) !important; color: var(--px-encre) !important; }
+
+/* La barre du site reste sur la couverture ; ensuite, c'est la barre de la galerie qui reste en haut. */
+html.ed-d .site-header { position: absolute !important; left: 0; right: 0; width: 100%; background: transparent !important; border-bottom-color: transparent !important; box-shadow: none !important; }
+
+/* ---------- Couverture : photo plein écran, texte au centre ---------- */
+html.ed-d .galerie-couverture { height: 100svh !important; min-height: 520px; border-radius: 0 !important; }
+html.ed-d .galerie-couverture::after { background: rgba(0, 0, 0, 0.28) !important; }
+html.ed-d .couverture-texte {
+  top: 0 !important;
+  bottom: 0 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+html.ed-d .couverture-texte .eyebrow { display: none; }
+html.ed-d #couverture-nom {
+  font-family: "Jost", sans-serif !important;
+  font-weight: 300 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  padding-left: 0.24em;
+  font-size: clamp(1.9rem, 4.4vw, 3.4rem) !important;
+  line-height: 1.15 !important;
+  margin: 0 0 14px !important;
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.25) !important;
+}
+html.ed-d .couverture-sous {
+  font-size: 0.74rem !important;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  margin: 0 0 4px !important;
+  opacity: 0.9;
+}
+html.ed-d .couverture-meta { display: none !important; }
+html.ed-d .galerie-couverture #couverture-voir {
+  margin-top: 30px;
+  padding: 14px 34px !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+html.ed-d .galerie-couverture #couverture-voir::after { display: none !important; }
+html.ed-d .galerie-couverture #couverture-voir:hover { background: #fff !important; color: #262626 !important; }
+html.ed-d .galerie-couverture .btn-verre { border-radius: 0 !important; }
+
+/* ---------- Le mot de Nicolas : simple et centré ---------- */
+html.ed-d .galerie-mot { padding: 72px 0 8px !important; }
+html.ed-d .mot-carte { background: none !important; border: 0 !important; box-shadow: none !important; max-width: 620px; margin: 0 auto; padding: 0 !important; text-align: center; }
+html.ed-d .mot-carte .eyebrow { display: none; }
+html.ed-d .mot-texte {
+  font-family: "Jost", sans-serif !important;
+  font-style: normal !important;
+  font-weight: 300 !important;
+  font-size: 1.02rem !important;
+  line-height: 1.85 !important;
+  color: var(--px-doux) !important;
+  margin: 0 0 14px !important;
+}
+html.ed-d .mot-signature {
+  font-family: "Jost", sans-serif !important;
+  font-size: 0.68rem !important;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--px-encre) !important;
+}
+html.ed-d .mot-signature::before { content: "— "; }
+
+/* ---------- La barre de la galerie (collée en haut) ---------- */
+html.ed-d .px-barre {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  margin: 56px 0 26px;
+  background: var(--px-fond);
+}
+html.ed-d .px-barre[hidden] { display: none; }
+html.ed-d .px-barre::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: var(--px-fond);
+  border-top: 1px solid var(--px-trait);
+  border-bottom: 1px solid var(--px-trait);
+}
+html.ed-d .px-ligne { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+html.ed-d .px-nom {
+  font-size: 0.84rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--px-encre);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html.ed-d .px-outils { display: flex; align-items: center; }
+/* l'ancienne barre flottante devient une rangée d'outils dans la barre */
+html.ed-d #favoris-barre {
+  position: static !important;
+  transform: none !important;
+  display: flex !important;
+  gap: 4px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 1 !important;
+}
+html.ed-d #favoris-barre::before { display: none !important; }
+html.ed-d #favoris-barre .favoris-filtres { border: 0 !important; background: none !important; padding: 0 !important; gap: 2px; }
+html.ed-d #favoris-barre button {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--px-doux) !important;
+  font-family: "Jost", sans-serif !important;
+  font-size: 0.7rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase;
+  padding: 10px 12px !important;
+  min-height: 0 !important;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+html.ed-d #favoris-barre button:hover,
+html.ed-d #favoris-barre button.actif { color: var(--px-encre) !important; }
+html.ed-d #favoris-barre button.actif { text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 1px; }
+html.ed-d #favoris-barre button svg { width: 15px; height: 15px; vertical-align: -2px; }
+html.ed-d #favoris-barre .galerie-actions { gap: 2px; border-left: 1px solid var(--px-trait); margin-left: 8px; padding-left: 8px; }
+html.ed-d #favoris-barre #btn-tout-telecharger {
+  color: var(--px-encre) !important;
+  border: 1px solid var(--px-encre) !important;
+  padding: 9px 18px !important;
+  margin-left: 6px;
+}
+html.ed-d #favoris-barre #btn-tout-telecharger:hover { background: var(--px-encre) !important; color: var(--px-fond) !important; }
+
+/* les parties : une rangée de mots en capitales, sous le nom */
+html.ed-d .parties-barre {
+  margin: 0 !important;
+  padding: 0 0 2px !important;
+  border: 0 !important;
+  gap: 30px !important;
+  justify-content: flex-start;
+}
+html.ed-d .parties-barre button {
+  font-family: "Jost", sans-serif !important;
+  font-size: 0.7rem !important;
+  font-style: normal !important;
+  letter-spacing: 0.2em !important;
+  text-transform: uppercase !important;
+  color: var(--px-doux) !important;
+  padding: 4px 0 14px !important;
+  border-bottom: 1px solid transparent !important;
+}
+html.ed-d .parties-barre button[aria-pressed="true"] { color: var(--px-encre) !important; border-bottom-color: var(--px-encre) !important; }
+html.ed-d .parties-barre .ed-num { display: none; }
+html.ed-d .parties-barre button small { display: none; }
+html.ed-d .ed-chapitre { display: none !important; }
+
+/* ligne d'aide : discrète */
+html.ed-d .galerie-notes { justify-content: center; text-align: center; margin: 0 0 22px !important; font-size: 0.78rem; color: var(--px-doux); }
+html.ed-d .galerie-notes a { color: var(--px-doux) !important; }
+
+/* ---------- Les photos : colonnes, petits espaces, bords nets ---------- */
+html.ed-d main .container:has(#gallery-grid) { max-width: 1480px; }
+html.ed-d .galerie-client-grid { gap: 12px !important; }
+html.ed-d .g-col { gap: 12px !important; }
+html.ed-d .galerie-client-tile { border-radius: 0 !important; }
+html.ed-d .galerie-client-tile img { border-radius: 0 !important; }
+html.ed-d .galerie-client-tile .tile-favori,
+html.ed-d .galerie-client-tile .tile-download,
+html.ed-d .galerie-client-tile .tile-coche {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #262626 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* pied de page */
+html.ed-d .site-footer { border-top: 1px solid var(--px-trait) !important; margin-top: 72px; }
+
+@media (max-width: 760px) {
+  html.ed-d .px-ligne { min-height: 54px; }
+  html.ed-d .px-nom { font-size: 0.74rem; letter-spacing: 0.18em; }
+  html.ed-d #favoris-barre .favoris-filtres #filtre-tout { display: none; }
+  html.ed-d #favoris-barre button { padding: 10px 8px !important; font-size: 0 !important; letter-spacing: 0 !important; }
+  html.ed-d #favoris-barre button svg { width: 18px; height: 18px; }
+  html.ed-d #favoris-barre #filtre-favoris { font-size: 0.66rem !important; letter-spacing: 0.14em !important; }
+  html.ed-d #favoris-barre #btn-tout-telecharger { font-size: 0 !important; border: 0 !important; padding: 10px 8px !important; margin: 0; }
+  html.ed-d .galerie-client-grid, html.ed-d .g-col { gap: 6px !important; }
+  html.ed-d .parties-barre { gap: 22px !important; }
+  /* sur téléphone : petites icônes blanches posées sur la photo, sans carré */
+  html.ed-d .galerie-client-tile .tile-favori,
+  html.ed-d .galerie-client-tile .tile-download {
+    background: transparent !important;
+    color: #fff !important;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55));
+    width: 34px !important;
+    height: 34px !important;
+  }
+}

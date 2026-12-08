@@ -7,7 +7,7 @@
   const $ = (s) => document.querySelector(s);
   // Maquette : 3 directions à comparer (?style=a|b|c), « a » par défaut.
   const style = (new URLSearchParams(location.search).get("style") || "a").toLowerCase();
-  document.documentElement.classList.add("ed-" + (["a", "b", "c"].includes(style) ? style : "a"));
+  document.documentElement.classList.add("ed-" + (["a", "b", "c", "d"].includes(style) ? style : "a"));
 
   // « Léa & Thomas » → « Léa <em>&</em> Thomas »
   function nomEditorial() {
@@ -106,7 +106,32 @@
     });
   }
 
+  // Direction D (esprit Pixieset) : une barre blanche collée en haut, avec le nom de la
+  // galerie, les parties et les outils (favoris, sélection, téléchargement).
+  function barrePixieset() {
+    if (style !== "d") return;
+    const outils = $("#favoris-barre");
+    const parties = $("#parties-barre");
+    if (!outils || $(".px-barre")) return;
+    const barre = document.createElement("div");
+    barre.className = "px-barre";
+    barre.innerHTML = '<div class="px-ligne"><span class="px-nom"></span><div class="px-outils"></div></div>';
+    outils.before(barre);
+    barre.querySelector(".px-outils").appendChild(outils);
+    if (parties) barre.appendChild(parties);
+  }
+  function nomBarre() {
+    const nom = $(".px-nom");
+    const h = $("#couverture-nom");
+    if (nom && h && nom.textContent !== h.textContent) nom.textContent = h.textContent;
+    const barre = $(".px-barre");
+    const outils = $("#favoris-barre");
+    if (barre && outils && barre.hidden !== outils.hidden) barre.hidden = outils.hidden;
+  }
+
   const maj = () => {
+    barrePixieset();
+    nomBarre();
     nomEditorial();
     chapitres();
     photos();

@@ -5,15 +5,15 @@
    ===================================================================== */
 
 /* ---------- Grille commune : une vraie grille centrée ---------- */
-html.galerie-claire .galerie-client-grid {
+html.galerie-claire:not(.ed-d) .galerie-client-grid {
   display: grid !important;
   grid-template-columns: repeat(6, 1fr);
   max-width: 1120px;
   margin: 0 auto;
 }
-html.galerie-claire .g-col { display: contents !important; }
-html.galerie-claire .galerie-client-tile { margin: 0 !important; }
-html.galerie-claire .galerie-client-tile img {
+html.galerie-claire:not(.ed-d) .g-col { display: contents !important; }
+html.galerie-claire:not(.ed-d) .galerie-client-tile { margin: 0 !important; }
+html.galerie-claire:not(.ed-d) .galerie-client-tile img {
   width: 100%;
   height: 100% !important;
   object-fit: cover;
