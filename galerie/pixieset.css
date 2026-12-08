@@ -241,3 +241,8 @@ html.ed-d .site-footer { border-top: 1px solid var(--px-trait) !important; margi
     height: 34px !important;
   }
 }
+@media (max-width: 760px) {
+  html.ed-d .galerie-couverture #couverture-voir { width: auto !important; align-self: center; padding: 13px 28px !important; }
+  html.ed-d #couverture-nom { font-size: 1.8rem !important; letter-spacing: 0.18em; padding-left: 0.18em; }
+  html.ed-d .couverture-sous { font-size: 0.62rem !important; letter-spacing: 0.24em; }
+}
