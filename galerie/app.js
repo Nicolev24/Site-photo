@@ -221,6 +221,11 @@ function majParties() {
       majBoutonToutTelecharger();
       renderGrid();
       b.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+      // Si on était déjà descendu dans les photos, on revient au début de la nouvelle partie.
+      const grille = document.getElementById("gallery-grid");
+      const barre = nav.closest(".px-barre") || nav;
+      const haut = grille.getBoundingClientRect().top - barre.getBoundingClientRect().height - 16;
+      if (haut < 0) window.scrollTo({ top: window.scrollY + haut, behavior: "auto" });
     })
   );
 }
@@ -563,40 +568,142 @@ function renderGrid() {
     return;
   }
 
-  // Mise en page « maçonnerie » : les photos gardent leurs proportions et se répartissent
-  // en colonnes, de gauche à droite (la 1re en haut à gauche, la 2e à côté, etc.).
-  const n = nbColonnes();
-  colonnesAffichees = n;
-  const colonnes = Array.from({ length: n }, () => {
-    const c = document.createElement("div");
-    c.className = "g-col";
-    grid.appendChild(c);
-    return c;
-  });
-  currentPhotos.forEach((photo, index) => {
-    const tile = document.createElement("div");
-    tile.className = `galerie-client-tile${selection.has(photo.filename) ? " est-selectionnee" : ""}`;
-    tile.dataset.photo = photo.filename;
-    const actif = estFavori(photo.filename);
-    tile.innerHTML = `
-      <img src="${photoUrl(currentToken, photo.filename, "thumb")}" alt="" loading="lazy" decoding="async" />
+  // Mise en page « en rangées alignées » (8 décembre 2026) : chaque rangée occupe toute la
+  // largeur, les photos gardent leurs proportions et ont la même hauteur dans une rangée ;
+  // les bords sont donc droits partout, y compris en bas. Les proportions sont lues sur les
+  // miniatures, dans l'ordre, au fur et à mesure qu'on approche du bas de la page.
+  const generation = ++generationGrille;
+  colonnesAffichees = grid.clientWidth;
+  const tuiles = currentPhotos.map((photo, index) => creerTuile(photo, index));
+  disposerEnRangees(grid, tuiles, generation);
+}
+
+// Proportion (largeur / hauteur) de chaque miniature, gardée pour ne la lire qu'une fois.
+const proportions = new Map();
+let generationGrille = 0;
+
+function creerTuile(photo, index) {
+  const tile = document.createElement("div");
+  tile.className = `galerie-client-tile${selection.has(photo.filename) ? " est-selectionnee" : ""}`;
+  tile.dataset.photo = photo.filename;
+  const actif = estFavori(photo.filename);
+  tile.innerHTML = `
+      <img alt="" decoding="async" />
       <button type="button" class="tile-coche" aria-pressed="${selection.has(photo.filename)}" title="Sélectionner cette photo">${coche}</button>
       <button type="button" class="tile-favori${actif ? " actif" : ""}" data-favori="${escapeHtml(photo.filename)}" aria-pressed="${actif}" title="Ajouter à mes favoris">${coeur}</button>
       <button type="button" class="tile-download" title="Télécharger cette photo" aria-label="Télécharger cette photo">${fleche}</button>
     `;
-    const img = tile.querySelector("img");
-    const charge = () => tile.classList.add("charge");
-    if (img.complete && img.naturalWidth) charge();
-    else img.addEventListener("load", charge, { once: true });
-    img.addEventListener("click", () => {
-      if (modeSelection) basculerSelection(photo.filename);
-      else openLightbox(index);
-    });
-    tile.querySelector(".tile-coche").addEventListener("click", () => basculerSelection(photo.filename));
-    tile.querySelector(".tile-favori").addEventListener("click", () => basculerFavori(photo.filename));
-    tile.querySelector(".tile-download").addEventListener("click", () => telechargerPhotos([photo]));
-    colonnes[index % n].appendChild(tile);
+  const img = tile.querySelector("img");
+  img.addEventListener("click", () => {
+    if (modeSelection) basculerSelection(photo.filename);
+    else openLightbox(index);
   });
+  tile.querySelector(".tile-coche").addEventListener("click", () => basculerSelection(photo.filename));
+  tile.querySelector(".tile-favori").addEventListener("click", () => basculerFavori(photo.filename));
+  tile.querySelector(".tile-download").addEventListener("click", () => telechargerPhotos([photo]));
+  return { tile, img, url: photoUrl(currentToken, photo.filename, "thumb"), nom: photo.filename };
+}
+
+function lireProportion(t) {
+  if (proportions.has(t.nom)) return Promise.resolve(proportions.get(t.nom));
+  return new Promise((ok) => {
+    const im = new Image();
+    im.decoding = "async";
+    im.onload = () => {
+      const r = im.naturalWidth && im.naturalHeight ? im.naturalWidth / im.naturalHeight : 1.5;
+      proportions.set(t.nom, r);
+      ok(r);
+    };
+    im.onerror = () => ok(1.5);
+    im.src = t.url;
+  });
+}
+
+function disposerEnRangees(grid, tuiles, generation) {
+  const largeur = () => grid.clientWidth;
+  const ecart = window.innerWidth >= 760 ? 12 : 6;
+  const hauteurVisee = () => Math.max(150, Math.min(380, largeur() / (window.innerWidth >= 1100 ? 4 : window.innerWidth >= 760 ? 3 : 2.1)));
+  const lot = [];
+  let suivante = 0;
+  let enCours = false;
+  let fini = false;
+
+  const poserRangee = (elements, justifier) => {
+    const L = largeur();
+    const somme = elements.reduce((a, e) => a + e.r, 0);
+    const libre = L - ecart * (elements.length - 1);
+    let h = libre / somme;
+    if (!justifier) h = Math.min(h, hauteurVisee());
+    const rangee = document.createElement("div");
+    rangee.className = "g-rangee";
+    if (!justifier) rangee.classList.add("g-rangee-fin");
+    elements.forEach((e) => {
+      e.tile.style.width = `${(e.r * h).toFixed(2)}px`;
+      e.tile.style.height = `${h.toFixed(2)}px`;
+      e.tile.style.flex = justifier ? `${e.r} 1 0` : "none";
+      if (!e.img.getAttribute("src")) {
+        e.img.addEventListener("load", () => e.tile.classList.add("charge"), { once: true });
+        e.img.src = e.url;
+        if (e.img.complete && e.img.naturalWidth) e.tile.classList.add("charge");
+      }
+      rangee.appendChild(e.tile);
+    });
+    grid.insertBefore(rangee, sentinelle);
+  };
+
+  const vider = (tout) => {
+    // Forme les rangées complètes avec les photos déjà mesurées.
+    for (;;) {
+      const L = largeur();
+      let somme = 0;
+      let k = 0;
+      while (k < lot.length) {
+        somme += lot[k].r;
+        k++;
+        if (somme * hauteurVisee() + ecart * (k - 1) >= L) break;
+      }
+      const pleine = somme * hauteurVisee() + ecart * (k - 1) >= L;
+      if (!pleine) break;
+      poserRangee(lot.splice(0, k), true);
+    }
+    if (tout && lot.length) {
+      // Dernière rangée : justifiée si elle est presque pleine, sinon centrée.
+      const somme = lot.reduce((a, e) => a + e.r, 0);
+      const presque = somme * hauteurVisee() + ecart * (lot.length - 1) >= largeur() * 0.72;
+      poserRangee(lot.splice(0), presque);
+    }
+  };
+
+  const avancer = async () => {
+    if (enCours || fini) return;
+    enCours = true;
+    // On mesure par paquets de 12, en parallèle, puis on place dans l'ordre.
+    while (generation === generationGrille && suivante < tuiles.length && presDuBas()) {
+      const paquet = tuiles.slice(suivante, suivante + 12);
+      suivante += paquet.length;
+      const rs = await Promise.all(paquet.map(lireProportion));
+      if (generation !== generationGrille) return;
+      paquet.forEach((t, i) => lot.push({ ...t, r: rs[i] }));
+      vider(false);
+    }
+    if (generation === generationGrille && suivante >= tuiles.length) {
+      vider(true);
+      fini = true;
+      sentinelle.remove();
+    }
+    enCours = false;
+  };
+
+  const sentinelle = document.createElement("div");
+  sentinelle.className = "g-sentinelle";
+  grid.appendChild(sentinelle);
+  const presDuBas = () => sentinelle.getBoundingClientRect().top < window.innerHeight * 3;
+  if ("IntersectionObserver" in window) {
+    const obs = new IntersectionObserver((e) => e[0].isIntersecting && avancer(), { rootMargin: "0px 0px 300% 0px" });
+    obs.observe(sentinelle);
+  }
+  window.addEventListener("scroll", () => !fini && presDuBas() && avancer(), { passive: true });
+  avancer();
 }
 
 let colonnesAffichees = 0;
@@ -608,7 +715,8 @@ let minuterieRedim = null;
 window.addEventListener("resize", () => {
   clearTimeout(minuterieRedim);
   minuterieRedim = setTimeout(() => {
-    if (allPhotos.length && nbColonnes() !== colonnesAffichees) renderGrid();
+    const grille = document.getElementById("gallery-grid");
+    if (allPhotos.length && grille && Math.abs(grille.clientWidth - colonnesAffichees) > 2) renderGrid();
   }, 200);
 });
 

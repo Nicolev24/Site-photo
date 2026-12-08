@@ -1427,3 +1427,12 @@ html.espace-actif #gallery-empty-state {
   width: calc(100% + 72px);
   height: calc(100% + 72px);
 }
+
+/* ---------- Rangées alignées (8 décembre 2026) : remplace les colonnes ---------- */
+.galerie-client-grid { display: flex !important; flex-direction: column; align-items: stretch !important; }
+.g-rangee { display: flex; gap: 12px; justify-content: center; }
+.g-rangee-fin { justify-content: center; }
+.g-rangee .galerie-client-tile { aspect-ratio: auto !important; min-width: 0; }
+.g-rangee .galerie-client-tile img { width: 100% !important; height: 100% !important; object-fit: cover; }
+.g-sentinelle { height: 1px; }
+@media (max-width: 759px) { .g-rangee { gap: 6px; } }
