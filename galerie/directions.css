@@ -1,0 +1,200 @@
+/* =====================================================================
+   Maquette : 3 directions pour la galerie client (?style=a|b|c).
+   Chargée après galerie/editorial.css (qui donne la base « magazine »).
+   Point commun : des rangées égales et centrées (symétrie), même ordre de lecture.
+   ===================================================================== */
+
+/* ---------- Grille commune : une vraie grille centrée ---------- */
+html.galerie-claire .galerie-client-grid {
+  display: grid !important;
+  grid-template-columns: repeat(6, 1fr);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+html.galerie-claire .g-col { display: contents !important; }
+html.galerie-claire .galerie-client-tile { margin: 0 !important; }
+html.galerie-claire .galerie-client-tile img {
+  width: 100%;
+  height: 100% !important;
+  object-fit: cover;
+  display: block;
+}
+
+/* =====================================================================
+   A — MAGAZINE : ivoire, grande typographie fine, rythme 1 · 2 · 3
+   (une grande photo, puis deux, puis trois : chaque rangée est symétrique)
+   ===================================================================== */
+html.ed-a .galerie-client-tile { grid-column: span 2; aspect-ratio: 1; }
+html.ed-a .galerie-client-grid > .g-col > .galerie-client-tile.ed-r1 { grid-column: span 6; aspect-ratio: 16 / 9; }
+html.ed-a .galerie-client-grid > .g-col > .galerie-client-tile.ed-r2 { grid-column: span 3; aspect-ratio: 4 / 5; }
+html.ed-a .galerie-client-grid > .g-col > .galerie-client-tile.ed-r3 { grid-column: span 2; aspect-ratio: 1; }
+@media (max-width: 700px) {
+  html.ed-a .galerie-client-grid { grid-template-columns: repeat(2, 1fr); }
+  html.ed-a .galerie-client-grid > .g-col > .galerie-client-tile.ed-r1 { grid-column: span 2; aspect-ratio: 4 / 3; }
+  html.ed-a .galerie-client-grid > .g-col > .galerie-client-tile.ed-r2,
+  html.ed-a .galerie-client-grid > .g-col > .galerie-client-tile.ed-r3 { grid-column: span 1; aspect-ratio: 4 / 5; }
+}
+
+/* =====================================================================
+   B — GALERIE D'ART : papier blanc cassé, photo de couverture encadrée
+   (passe-partout), chaque photo posée au centre d'un cadre identique, numérotée.
+   ===================================================================== */
+html.ed-b.galerie-claire { --ed-fond: #f5f2ec; --ed-papier: #ebe6de; }
+html.ed-b.galerie-claire[data-theme="nuit"] { --ed-fond: #1d1a17; --ed-papier: #26221e; }
+html.ed-b body { background: var(--ed-fond) !important; }
+/* couverture : la photo dans un cadre, le titre en dessous, sur le papier */
+html.ed-b .galerie-couverture { background: var(--ed-fond) !important; color: var(--ed-encre) !important; }
+html.ed-b .galerie-couverture::before,
+html.ed-b .galerie-couverture::after { display: none !important; }
+html.ed-b .couverture-img {
+  top: calc(var(--h-entete, 77px) + 2vh) !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: min(88vw, 1120px) !important;
+  height: calc(100% - var(--h-entete, 77px) - 2vh - 30vh) !important;
+  transform: translateX(-50%);
+  animation: none !important;
+}
+html.ed-b .couverture-nette.est-chargee { animation: ed-b-fondu 1.6s ease both !important; }
+@keyframes ed-b-fondu { from { opacity: 0; } to { opacity: 1; } }
+html.ed-b .couverture-texte { padding-bottom: 5vh !important; color: var(--ed-encre); }
+html.ed-b .couverture-texte .eyebrow,
+html.ed-b .couverture-texte #couverture-nom,
+html.ed-b .couverture-texte .couverture-sous,
+html.ed-b .couverture-texte .couverture-meta,
+html.ed-b .galerie-couverture #couverture-voir { color: var(--ed-encre) !important; text-shadow: none !important; }
+html.ed-b #couverture-nom { font-size: clamp(2.6rem, 6vw, 5rem) !important; }
+html.ed-b .galerie-couverture #couverture-voir { display: none !important; }
+html.ed-b .site-header:not(.scrolled) a,
+html.ed-b .site-header:not(.scrolled) button { color: var(--ed-encre) !important; }
+/* photos : cadres identiques, photo entière au centre */
+html.ed-b .galerie-client-grid { grid-template-columns: repeat(3, 1fr); gap: 28px !important; max-width: 1080px; }
+html.ed-b .galerie-client-tile {
+  grid-column: span 1 !important;
+  aspect-ratio: 4 / 5 !important;
+  background: var(--ed-papier);
+  padding: 11%;
+  border-radius: 0 !important;
+  counter-increment: oeuvre;
+}
+html.ed-b .galerie-client-tile { display: flex !important; align-items: center; justify-content: center; }
+html.ed-b .galerie-client-tile img {
+  width: auto !important;
+  height: auto !important;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain !important;
+  box-shadow: 0 10px 26px rgba(20, 16, 12, 0.18);
+}
+html.ed-b .galerie-client-tile::after { background: none !important; }
+html.ed-b .galerie-client-grid { counter-reset: oeuvre; }
+html.ed-b .galerie-client-tile::before {
+  content: "N° " counter(oeuvre, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3.4%;
+  text-align: center;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--ed-doux);
+  z-index: 1;
+}
+html.ed-b .galerie-client-tile:hover img { transform: none !important; }
+html.ed-b .ed-chapitre-titre { font-style: normal !important; text-transform: uppercase; letter-spacing: 0.06em; font-size: clamp(2rem, 4.4vw, 3.2rem) !important; }
+html.ed-b .mot-carte::before { content: "—"; font-size: 3rem; line-height: 1; height: auto; opacity: 0.35; }
+@media (max-width: 700px) {
+  html.ed-b .galerie-client-grid { grid-template-columns: repeat(2, 1fr); gap: 14px !important; }
+  html.ed-b .couverture-img { height: calc(100% - var(--h-entete, 77px) - 2vh - 36vh) !important; width: 90vw !important; }
+}
+
+/* =====================================================================
+   C — CINÉMA : nuit profonde, bandes noires comme au cinéma, titre en capitales
+   très espacées, photos au format 3:2 en rangées parfaites.
+   ===================================================================== */
+html.ed-c.galerie-claire {
+  --ed-encre: #efe9e0;
+  --ed-doux: rgba(239, 233, 224, 0.55);
+  --ed-trait: rgba(239, 233, 224, 0.14);
+  --ed-fond: #12100e;
+  --ed-papier: #1b1815;
+  color-scheme: dark;
+}
+html.ed-c body,
+html.ed-c main,
+html.ed-c .site-footer { background: var(--ed-fond) !important; color: var(--ed-encre) !important; }
+html.ed-c .site-header.scrolled { background: rgba(18, 16, 14, 0.82) !important; }
+html.ed-c .site-header a, html.ed-c .site-header button { color: var(--ed-encre) !important; }
+html.ed-c .site-footer a, html.ed-c .site-footer span, html.ed-c .site-footer p { color: var(--ed-doux) !important; }
+/* bandes de cinéma */
+html.ed-c .galerie-couverture { background: #000 !important; }
+html.ed-c .galerie-couverture::after { z-index: 1; top: 9vh; bottom: 9vh; }
+html.ed-c .couverture-img { top: 9vh !important; bottom: auto !important; height: calc(100% - 18vh) !important; }
+html.ed-c .site-header { background: rgba(10, 9, 8, 0.88) !important; border-bottom-color: transparent !important; backdrop-filter: blur(14px); }
+html.ed-c .couverture-texte { padding-bottom: calc(9vh + 26px) !important; }
+html.ed-c #couverture-nom {
+  font-family: "Jost", sans-serif !important;
+  font-weight: 300 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.32em !important;
+  font-size: clamp(2rem, 5.4vw, 4.4rem) !important;
+  padding-left: 0.32em;
+}
+html.ed-c #couverture-nom .ed-et { font-family: "Cormorant Garamond", serif; text-transform: none; letter-spacing: 0; padding: 0 0.3em; }
+html.ed-c .couverture-meta { font-size: 1.3rem !important; }
+html.ed-c .mot-texte, html.ed-c .mot-carte .eyebrow { color: var(--ed-encre) !important; }
+html.ed-c .parties-barre button { color: var(--ed-doux) !important; }
+html.ed-c .parties-barre button[aria-pressed="true"] { color: var(--ed-encre) !important; border-bottom-color: var(--ed-encre) !important; }
+html.ed-c .galerie-notes, html.ed-c .galerie-notes a { color: var(--ed-doux) !important; }
+html.ed-c .ed-chapitre-titre {
+  font-family: "Jost", sans-serif !important;
+  font-style: normal !important;
+  font-weight: 300 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.34em;
+  font-size: clamp(1.4rem, 3vw, 2.2rem) !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9em;
+}
+html.ed-c .ed-chapitre-titre::before,
+html.ed-c .ed-chapitre-titre::after { content: ""; width: 48px; height: 1px; background: currentColor; opacity: 0.5; }
+html.ed-c .galerie-client-grid { grid-template-columns: repeat(3, 1fr); gap: 6px !important; max-width: 1200px; }
+html.ed-c .galerie-client-tile { grid-column: span 1 !important; aspect-ratio: 3 / 2 !important; border-radius: 0 !important; background: #000; }
+html.ed-c .galerie-client-tile img { filter: saturate(0.92) contrast(1.04); }
+html.ed-c .galerie-client-tile:hover img { filter: none; }
+html.ed-c #favoris-barre { background: rgba(28, 25, 22, 0.72) !important; color: var(--ed-encre) !important; border-color: var(--ed-trait) !important; }
+html.ed-c #favoris-barre button { color: var(--ed-encre) !important; }
+@media (max-width: 700px) {
+  html.ed-c .galerie-client-grid { grid-template-columns: 1fr; gap: 4px !important; }
+  html.ed-c .galerie-couverture::after { top: 6vh; bottom: 6vh; }
+  html.ed-c .couverture-img { top: 6vh !important; height: calc(100% - 12vh) !important; }
+  html.ed-c #couverture-nom { letter-spacing: 0.18em !important; padding-left: 0.18em; }
+}
+
+/* ---------- A : couverture de magazine — titre en haut, infos en bas ---------- */
+html.ed-a .couverture-texte {
+  top: calc(var(--h-entete, 77px) + 3vh) !important;
+  bottom: 0 !important;
+  justify-content: flex-start;
+}
+html.ed-a .couverture-texte .couverture-sous { margin-top: auto !important; }
+html.ed-a .galerie-couverture::after {
+  background:
+    linear-gradient(to bottom, rgba(14, 12, 10, 0.62) 0%, rgba(14, 12, 10, 0.18) 34%, rgba(14, 12, 10, 0) 52%),
+    linear-gradient(to top, rgba(14, 12, 10, 0.6) 0%, rgba(14, 12, 10, 0) 26%) !important;
+}
+
+/* ---------- C : le texte dans la bande noire du bas, comme un générique ---------- */
+html.ed-c .galerie-couverture::after { display: none; }
+html.ed-c .couverture-img { height: calc(100% - 9vh - 30vh) !important; }
+html.ed-c .couverture-texte { padding-bottom: 3.2vh !important; }
+html.ed-c .couverture-texte .eyebrow { margin-bottom: 8px; }
+html.ed-c #couverture-nom { font-size: clamp(1.7rem, 3.6vw, 3rem) !important; }
+html.ed-c .couverture-sous { margin-top: 12px !important; }
+html.ed-c .galerie-couverture #couverture-voir { margin-top: 10px; padding-bottom: 30px !important; }
+html.ed-c .galerie-couverture #couverture-voir::after { height: 24px; }
+@media (max-width: 700px) {
+  html.ed-c .couverture-img { top: 6vh !important; height: calc(100% - 6vh - 36vh) !important; }
+}
