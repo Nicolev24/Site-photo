@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>L'atelier de Lise — Fleuriste à Tournai</title>
+<meta name="description" content="L'atelier de Lise, fleuriste rue Albert 35 à Tournai. Des fleurs pour toutes les occasions : mariage, deuil, anniversaire, ou juste pour faire plaisir.">
+<style>@font-face{font-family:"Fraunces";src:url("/maquettes/polices/fraunces.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("/maquettes/polices/fraunces-italic.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Jost";src:url("/maquettes/polices/jost.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+:root{
+  --vert:#1e3c47;
+  --vert-nuit:#0f3442;
+  --rose:#a8375d;
+  --creme:#faf7f1;
+  --lin:#efe8db;
+  --encre:#1c2b31;
+  --gris:#4e5b60;
+  --rayon:999px;
+  --coin:6px;
+  --titre:"Fraunces", serif;
+  --texte:"Jost", sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--encre);font-family:var(--texte);font-size:18px;line-height:1.65;font-weight:400}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--rose);outline-offset:4px;border-radius:2px}
+h1,h2,h3{font-family:var(--titre);font-weight:400;line-height:1.05;text-wrap:balance;margin:0;color:var(--vert-nuit);letter-spacing:-.01em}
+p{margin:0}
+.mince{background:var(--vert-nuit);color:#f2efe8;font-size:13px;text-align:center;padding:8px 16px;letter-spacing:.02em}
+
+/* En-tête */
+.entete{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1240px;margin:0 auto;padding:16px 24px}
+.entete .logo img{width:72px;height:auto}
+.entete nav{display:flex;gap:32px;font-size:15px;letter-spacing:.06em}
+.entete nav a{text-decoration:none;padding:8px 0;border-bottom:1px solid transparent;transition:border-color .3s}
+.entete nav a:hover{border-color:var(--rose)}
+.tel-haut{font-size:15px;text-decoration:none;letter-spacing:.04em;white-space:nowrap}
+.tel-haut:hover{color:var(--rose)}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 28px;border-radius:var(--rayon);font-family:var(--texte);font-size:16px;letter-spacing:.04em;text-decoration:none;border:1px solid var(--vert-nuit);transition:background .35s,color .35s,border-color .35s}
+.btn-plein{background:var(--vert-nuit);color:#fff}
+.btn-plein:hover{background:var(--rose);border-color:var(--rose)}
+.btn-trait{background:transparent;color:var(--vert-nuit)}
+.btn-trait:hover{background:var(--vert-nuit);color:#fff}
+
+/* Ouverture */
+.ouverture{max-width:1240px;margin:0 auto;padding:40px 24px 96px;display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
+.ouverture .mots{order:1}
+.ouverture .arche{order:2}
+.lieu{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);margin-bottom:24px}
+.ouverture h1{font-size:clamp(44px,6.4vw,92px);line-height:1;font-weight:300}
+.ouverture h1 em{font-style:italic;color:var(--rose);font-weight:300}
+.ouverture .chapo{margin-top:32px;max-width:34ch;font-size:19px;color:var(--gris)}
+.actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
+.note{margin-top:40px;display:flex;align-items:baseline;gap:12px;font-size:15px;color:var(--gris)}
+.note strong{font-family:var(--titre);font-size:32px;font-weight:400;color:var(--vert-nuit)}
+.arche{position:relative}
+.arche .cadre{border-radius:999px 999px var(--coin) var(--coin);overflow:hidden;aspect-ratio:4/5;background:var(--lin)}
+.arche .cadre img{width:100%;height:100%;object-fit:cover;object-position:62% 60%}
+.brin{position:absolute;width:150px;left:-56px;bottom:56px;color:var(--vert);transform-origin:90% 90%}
+.legende{font-family:var(--titre);font-style:italic;font-size:19px;color:var(--vert);margin-top:16px;padding-left:8px}
+
+/* Occasions */
+.occasions{background:var(--lin);padding:120px 24px}
+.occasions .int{max-width:1100px;margin:0 auto}
+.occasions .intro{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:80px}
+.occasions h2{font-size:clamp(36px,4.6vw,64px);font-weight:300}
+.occasions h2 em{color:var(--rose)}
+.occasions .intro p{color:var(--gris);max-width:44ch}
+.liste-occ{list-style:none;margin:0;padding:0}
+.liste-occ li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;padding:40px 0;border-top:1px solid rgba(15,52,66,.2);align-items:baseline}
+.liste-occ li:last-child{border-bottom:1px solid rgba(15,52,66,.2)}
+.liste-occ li:nth-child(2){padding-left:8%}
+.liste-occ li:nth-child(3){padding-left:16%}
+.liste-occ li:nth-child(4){padding-left:4%}
+.liste-occ h3{font-size:clamp(32px,4vw,54px);font-style:italic;font-weight:300;transition:color .4s,transform .4s}
+.liste-occ li:hover h3{color:var(--rose);transform:translateX(8px)}
+.liste-occ p{color:var(--gris);max-width:46ch}
+
+/* Herbier */
+.herbier{max-width:1240px;margin:0 auto;padding:128px 24px 112px}
+.herbier .tete{max-width:640px;margin-left:8%}
+.herbier h2{font-size:clamp(36px,4.6vw,64px);font-weight:300}
+.herbier .tete p{margin-top:24px;color:var(--gris);max-width:52ch}
+.planche{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:80px}
+.p1{grid-column:1 / span 7;margin-top:0}
+.p1 .ph{aspect-ratio:4/3;border-radius:var(--coin);overflow:hidden}
+.p2{grid-column:9 / span 4;margin-top:-120px}
+.p2 .ph{aspect-ratio:3/4;border-radius:999px 999px var(--coin) var(--coin);overflow:hidden}
+.p3{grid-column:6 / span 4;margin-top:-64px}
+.p3 .ph{aspect-ratio:1;border-radius:50%;overflow:hidden}
+.p4{grid-column:1 / span 4;align-self:center;padding:0 0 0 8%}
+.ph{background:var(--lin)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+figure{margin:0}
+figure:hover .ph img{transform:scale(1.04)}
+.p3 .ph img{transform:scale(1.15);object-position:40% 60%}
+.p3:hover .ph img{transform:scale(1.2)}
+figcaption{margin-top:16px;font-family:var(--titre);font-style:italic;font-size:19px;line-height:1.35;color:var(--vert);max-width:30ch}
+figcaption small{display:block;font-family:var(--texte);font-style:normal;font-size:13px;color:var(--gris);margin-top:4px;letter-spacing:.02em}
+.p2 figcaption{transform:rotate(-2deg)}
+.p3 figcaption{transform:rotate(1.5deg);margin-left:16px}
+.p4 p{font-family:var(--titre);font-size:clamp(24px,2.4vw,32px);line-height:1.25;color:var(--vert-nuit);font-weight:300}
+.p4 p em{color:var(--rose)}
+
+/* Commander */
+.commander{background:var(--vert-nuit);color:#eef0ea;padding:112px 24px}
+.commander .int{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:start}
+.commander h2{color:#fff;font-size:clamp(36px,4.6vw,64px);font-weight:300}
+.commander h2 em{color:#f1b9cb}
+.commander .int>div>p{margin-top:24px;max-width:44ch;color:#d5dcd8}
+.voies{list-style:none;margin:0;padding:0}
+.voies li{border-top:1px solid rgba(255,255,255,.22)}
+.voies li:last-child{border-bottom:1px solid rgba(255,255,255,.22)}
+.voies a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:24px 0;text-decoration:none;min-height:44px;transition:padding .35s,color .35s}
+.voies a:hover{padding-left:12px;color:#f1b9cb}
+.voies .q{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#b9c6c4}
+.voies .v{font-family:var(--titre);font-size:clamp(20px,2.2vw,28px);color:#fff;text-align:right;overflow-wrap:anywhere}
+.voies a:hover .v{color:#f1b9cb}
+
+/* Avis */
+.avis{max-width:1180px;margin:0 auto;padding:128px 24px}
+.avis .haut{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:64px}
+.avis h2{font-size:clamp(36px,4.6vw,64px);font-weight:300;max-width:14ch}
+.avis .score{font-size:15px;color:var(--gris)}
+.avis .score strong{font-family:var(--titre);font-weight:400;font-size:48px;color:var(--rose);display:block;line-height:1}
+.grand-avis{font-family:var(--titre);font-weight:300;font-size:clamp(24px,2.9vw,38px);line-height:1.3;color:var(--vert-nuit);max-width:28ch;margin:0}
+.signe{margin-top:24px;font-size:15px;color:var(--gris)}
+.petits{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:96px;padding-left:20%}
+.petits blockquote{margin:0;font-size:18px;line-height:1.6}
+.petits blockquote p::before{content:"« "}
+.petits blockquote p::after{content:" »"}
+.petits blockquote:nth-child(2){margin-top:64px}
+
+/* Horaires */
+.venir{background:var(--lin);padding:112px 24px 128px}
+.venir .int{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.venir h2{font-size:clamp(36px,4.6vw,64px);font-weight:300}
+.adresse{margin-top:32px;font-size:19px;line-height:1.6;font-style:normal}
+.adresse a{text-decoration-color:rgba(15,52,66,.35);text-underline-offset:4px}
+.adresse a:hover{color:var(--rose)}
+.venir .actions{margin-top:32px}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{text-align:left;padding:16px 0;border-bottom:1px solid rgba(15,52,66,.18);font-weight:400;vertical-align:top}
+th{font-family:var(--titre);font-size:20px;color:var(--vert-nuit);width:38%}
+td{color:var(--gris)}
+tr.ferme th,tr.ferme td{color:#6b7478}
+.horaires-note{margin-top:24px;font-size:15px;color:var(--gris)}
+
+/* Pied */
+.pied{background:var(--creme);padding:64px 24px 48px;text-align:center}
+.pied img{width:96px;margin:0 auto 24px}
+.pied p{font-size:15px;color:var(--gris)}
+.pied .mq{margin-top:24px;font-size:13px}
+.pied .mq a{color:var(--vert-nuit)}
+
+/* Barre téléphone */
+.barre{display:none}
+
+/* Animations d'ouverture */
+@keyframes monte{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes devoile{from{clip-path:inset(100% 0 0 0 round 999px 999px 6px 6px)}to{clip-path:inset(0 0 0 0 round 999px 999px 6px 6px)}}
+@keyframes zoom{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes balance{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+.ouverture .lieu{animation:monte .9s ease-out both}
+.ouverture h1{animation:monte 1.1s .15s ease-out both}
+.ouverture .chapo{animation:monte 1.1s .35s ease-out both}
+.ouverture .actions,.ouverture .note{animation:monte 1.1s .5s ease-out both}
+.arche .cadre{animation:devoile 1.6s .1s cubic-bezier(.65,0,.2,1) both}
+.arche .cadre img{animation:zoom 6s ease-out both}
+.brin{animation:balance 7s ease-in-out infinite}
+
+@supports (animation-timeline: view()){
+  @keyframes eclot{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  .apparait{animation:eclot linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+}
+
+/* Tablette / téléphone */
+@media (max-width:860px){
+  body{padding-bottom:88px;font-size:17px}
+  .entete nav,.tel-haut{display:none}
+  .entete{justify-content:center;padding:16px}
+  .entete .logo img{width:88px}
+  .ouverture{grid-template-columns:1fr;gap:40px;padding:8px 20px 80px}
+  .ouverture .arche{order:1;max-width:420px;width:100%;margin:0 auto}
+  .ouverture .mots{order:2}
+  .brin{width:96px;left:-20px;bottom:40px}
+  .ouverture .actions{display:none}
+  .occasions{padding:88px 20px}
+  .occasions .intro{grid-template-columns:1fr;gap:24px;margin-bottom:48px}
+  .liste-occ li{grid-template-columns:1fr;gap:12px;padding:32px 0}
+  .liste-occ li:nth-child(n){padding-left:0}
+  .herbier{padding:96px 20px 80px}
+  .herbier .tete{margin-left:0}
+  .planche{grid-template-columns:repeat(6,1fr);gap:16px;margin-top:56px}
+  .p1{grid-column:1 / -1}
+  .p2{grid-column:2 / -1;margin-top:40px}
+  .p3{grid-column:1 / span 4;margin-top:40px}
+  .p4{grid-column:1 / -1;padding:40px 0 0}
+  .commander{padding:88px 20px}
+  .commander .int{grid-template-columns:1fr;gap:48px}
+  .voies a{flex-direction:column;gap:4px}
+  .voies .v{text-align:left}
+  .avis{padding:96px 20px}
+  .petits{grid-template-columns:1fr;padding-left:0;gap:40px;margin-top:64px}
+  .petits blockquote:nth-child(2){margin-top:0}
+  .venir{padding:88px 20px 96px}
+  .venir .int{grid-template-columns:1fr;gap:48px}
+  .barre{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:rgba(250,247,241,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(15,52,66,.14)}
+  .barre .btn{min-height:48px;padding:12px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<style>html,body{max-width:100%;overflow-x:clip}img,svg,video{max-width:100%}</style></head>
+<body>
+
+<div class="mince">Maquette — une proposition de nouveau site, pas le site publié</div>
+
+<header class="entete">
+  <a class="logo" href="#haut" aria-label="L'atelier de Lise, fleuriste — haut de page">
+    <img src="https://3a90681446.clvaw-cdnwnd.com/9394059a3f16767b16ec746b9e706936/200000232-03bc403bc6/201221%20-%20Logo%20Atelier%20de%20Lise.png?ph=3a90681446" alt="L'atelier de Lise, fleuriste" width="72" height="78">
+  </a>
+  <nav aria-label="Navigation principale">
+    <a href="#occasions">Occasions</a>
+    <a href="#atelier">L'atelier</a>
+    <a href="#commander">Commander</a>
+    <a href="#venir">Horaires</a>
+  </nav>
+  <a class="tel-haut" href="tel:+3269212900">069 21 29 00</a>
+</header>
+
+<main id="haut">
+
+<section class="ouverture">
+  <div class="mots">
+    <p class="lieu">Fleuriste · Rue Albert, Tournai</p>
+    <h1>Des fleurs pour <em>toutes</em> les occasions.</h1>
+    <p class="chapo">Des seaux pleins de fleurs fraîches, des bouquets composés devant vous, et toujours un petit quelque chose à offrir.</p>
+    <div class="actions">
+      <a class="btn btn-plein" href="tel:+3269212900">Appeler l'atelier</a>
+      <a class="btn btn-trait" href="#venir">Horaires et adresse</a>
+    </div>
+    <p class="note"><strong>4,9</strong> sur 5 · 46 avis Google</p>
+  </div>
+  <div class="arche">
+    <div class="cadre">
+      <img src="https://3a90681446.clvaw-cdnwnd.com/9394059a3f16767b16ec746b9e706936/200000228-98d4f98d52/IMG_20201220_214500.jpg?ph=3a90681446" alt="Les fleurs fraîches de l'atelier : gerberas, roses, hortensias et astrances alignés dans leurs seaux" width="800" height="473">
+    </div>
+    <svg class="brin" viewBox="0 0 160 200" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+      <path d="M140 190 C120 140 96 96 40 20"/>
+      <path d="M124 150 C104 150 92 138 88 122 C104 122 118 132 124 150Z"/>
+      <path d="M116 128 C124 110 140 104 152 106 C148 122 134 130 116 128Z"/>
+      <path d="M100 102 C80 102 68 90 64 74 C82 74 96 86 100 102Z"/>
+      <path d="M90 84 C96 66 112 58 126 60 C122 76 108 84 90 84Z"/>
+      <path d="M70 56 C54 54 44 44 42 30 C58 32 68 42 70 56Z"/>
+      <circle cx="40" cy="18" r="5"/>
+    </svg>
+    <p class="legende">Les fleurs du jour, à l'atelier.</p>
+  </div>
+</section>
+
+<section class="occasions" id="occasions">
+  <div class="int">
+    <div class="intro apparait">
+      <h2>Pour dire merci, <em>oui</em>, ou au revoir.</h2>
+      <p>Chaque bouquet commence par une conversation : pour qui, pour quand, quelles couleurs. Lise compose ensuite, avec les fleurs de la saison.</p>
+    </div>
+    <ul class="liste-occ">
+      <li class="apparait">
+        <h3>Mariage</h3>
+        <p>Bouquet de la mariée, boutonnières, compositions pour les tables. On en parle tôt, on prépare ensemble, et le jour venu, tout est prêt.</p>
+      </li>
+      <li class="apparait">
+        <h3>Deuil</h3>
+        <p>Gerbes, coussins, compositions pour la cérémonie. Avec délicatesse, et sans vous compliquer la tâche dans un moment difficile.</p>
+      </li>
+      <li class="apparait">
+        <h3>Anniversaire</h3>
+        <p>Un bouquet qui lui ressemble : tendre, éclatant, champêtre. Dites-nous juste ce qu'elle aime.</p>
+      </li>
+      <li class="apparait">
+        <h3>Sans raison</h3>
+        <p>Surprenez-la avec de superbes fleurs. Ou faites-vous plaisir : quelques tiges pour la maison, ça suffit à changer la semaine.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="herbier" id="atelier">
+  <div class="tete apparait">
+    <h2>Et bien plus encore…</h2>
+    <p>À l'atelier, il n'y a pas que des fleurs coupées. Des plantes, des cache-pots en zinc et en osier, des bougies, de la déco qui change avec les saisons. De quoi composer un cadeau complet, ou habiller un coin de votre maison.</p>
+  </div>
+
+  <div class="planche">
+    <figure class="p1 apparait">
+      <div class="ph"><img src="https://lh3.googleusercontent.com/grass-cs/AL4_8Whsn8XJTPtCCKueIRjhgplinPwwQpR2f8PttMu0iMM1ULfipnp287-roG5hStqd8moUbfP-8kAjo4429lfVvo9nlRtqcBCv7Tcb5AbEszP_Z_UKpnwzYGwhIOtSvHyLymsnkkogRA=s4800-w1400" alt="Le vieil établi de l'atelier garni d'hortensias, de fougères, d'aloès et de paniers en osier" loading="lazy" width="800" height="600"></div>
+      <figcaption>Le vieil établi : hortensias, fougères et paniers tressés.<small>Photo : L'atelier de Lise</small></figcaption>
+    </figure>
+    <figure class="p2 apparait">
+      <div class="ph"><img src="https://lh3.googleusercontent.com/grass-cs/AL4_8WiTzopuYVbaWMOUfUItl_Xt9DK3wkpwKe9yOPzgP8JMc1KdB0NLFfkdxLtBWaN-TX2GorxDeXz_-pQbdhPk-XDQS_51Nwr9qLk20D-29wJw50FbCWsOrUQgY07n4JaMcL0cVDcQ=s4800-w1400" alt="Un coin de la boutique le soir, avec guirlandes lumineuses, plantes en paniers et vieux buffet" loading="lazy" width="800" height="1067"></div>
+      <figcaption>Le soir, sous les guirlandes.<small>Photo : Manon B</small></figcaption>
+    </figure>
+    <div class="p4 apparait">
+      <p>On y entre pour un bouquet, on en ressort avec <em>le sourire</em>.</p>
+    </div>
+    <figure class="p3 apparait">
+      <div class="ph"><img src="https://lh3.googleusercontent.com/grass-cs/AL4_8Wj_SVbagPr_ZFRapgEdr_z5HOt54DTzLrkLdoudkw59bja1obHyQc-dMBTnxOwb4D2pHYqq9h5SNmAUQTm1vkSvOp9WUIbopx3w4fRkUIsjBQH7b7918aKeYp3mn2xMnSsMhk9hMg=s4800-w1400" alt="Les étagères de la boutique en hiver : sapin illuminé, bougies, pots et cache-pots" loading="lazy" width="800" height="1067"></div>
+      <figcaption>Bougies, pots et sapin pour les fêtes.<small>Photo : Manon B</small></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="commander" id="commander">
+  <div class="int">
+    <div class="apparait">
+      <h2>Un bouquet à prévoir&nbsp;? <em>Parlons-en.</em></h2>
+      <p>Le plus simple : un coup de fil, ou passer à l'atelier. Dites-nous l'occasion, le jour, et vos envies. Pour un mariage ou une cérémonie, prenez contact assez tôt.</p>
+    </div>
+    <ul class="voies apparait">
+      <li><a href="tel:+3269212900"><span class="q">Par téléphone</span><span class="v">069 21 29 00</span></a></li>
+      <li><a href="mailto:lise.dewasme@hotmail.com"><span class="q">Par e-mail</span><span class="v">lise.dewasme@hotmail.com</span></a></li>
+      <li><a href="https://maps.google.com/?cid=5515344638751252865" target="_blank" rel="noopener"><span class="q">À l'atelier</span><span class="v">Rue Albert 35, Tournai</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="avis" aria-labelledby="titre-avis">
+  <div class="haut apparait">
+    <h2 id="titre-avis">Ce qu'en disent ceux qui sont passés.</h2>
+    <p class="score"><strong>4,9 / 5</strong>46 avis Google</p>
+  </div>
+  <figure class="apparait">
+    <blockquote class="grand-avis">« Un grand merci à notre fleuriste pour ces compositions et bouquets juste magnifiques. Tout était parfait, fait avec beaucoup de goût, et a vraiment embelli notre journée. On a adoré le résultat, bien au-delà de nos attentes ! Pauline et Gaylord »</blockquote>
+    <figcaption class="signe" style="font-family:var(--texte);font-style:normal;font-size:15px;color:var(--gris)">Pauline Gransart · avis Google</figcaption>
+  </figure>
+  <div class="petits">
+    <figure class="apparait">
+      <blockquote><p>Jamais déçu. J'ai vu Lise grandir dans son métier et sa passion. Une fleuriste de grande qualité.</p></blockquote>
+      <figcaption style="font-family:var(--texte);font-style:normal;font-size:15px;color:var(--gris)">Vincent Aubry · avis Google</figcaption>
+    </figure>
+    <figure class="apparait">
+      <blockquote><p>Les compositions de Lise apporteront douceur &amp; fraîcheur dans vos maisons! Dans sa boutique on trouve toujours un petit quelque chose à offrir. Et le gros + dans tout ça, c'est qu'elle a le sourire jusqu'aux oreilles, du coup quand vous en sortez, vous faites pareil…</p></blockquote>
+      <figcaption style="font-family:var(--texte);font-style:normal;font-size:15px;color:var(--gris)">scheiza · avis Google</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="venir" id="venir">
+  <div class="int">
+    <div class="apparait">
+      <h2>Passer à l'atelier</h2>
+      <address class="adresse">
+        Rue Albert 35<br>7540 Tournai<br>
+        <a href="tel:+3269212900">069 21 29 00</a>
+      </address>
+      <div class="actions">
+        <a class="btn btn-plein" href="https://maps.google.com/?cid=5515344638751252865" target="_blank" rel="noopener">Itinéraire</a>
+        <a class="btn btn-trait" href="tel:+3269212900">Appeler</a>
+      </div>
+    </div>
+    <div class="apparait">
+      <table>
+        <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Horaires d'ouverture</caption>
+        <tbody>
+          <tr class="ferme"><th scope="row">Lundi</th><td>Fermé</td></tr>
+          <tr class="ferme"><th scope="row">Mardi</th><td>Fermé</td></tr>
+          <tr><th scope="row">Mercredi</th><td>9 h – 12 h 30 · 14 h 30 – 18 h</td></tr>
+          <tr><th scope="row">Jeudi</th><td>9 h – 12 h 30 · 14 h 30 – 18 h</td></tr>
+          <tr><th scope="row">Vendredi</th><td>9 h – 12 h 30 · 14 h 30 – 18 h</td></tr>
+          <tr><th scope="row">Samedi</th><td>9 h – 12 h 30 · 14 h 30 – 18 h</td></tr>
+          <tr class="ferme"><th scope="row">Dimanche</th><td>Fermé</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied">
+  <img src="https://3a90681446.clvaw-cdnwnd.com/9394059a3f16767b16ec746b9e706936/200000232-03bc403bc6/201221%20-%20Logo%20Atelier%20de%20Lise.png?ph=3a90681446" alt="L'atelier de Lise, fleuriste" width="96" height="104" loading="lazy">
+  <p>L'atelier de Lise · Fleuriste · Rue Albert 35, 7540 Tournai</p>
+  <p class="mq">Maquette proposée par Nicolas Leveugle — <a href="https://nicolasleveugle.be">nicolasleveugle.be</a></p>
+</footer>
+
+<nav class="barre" aria-label="Actions rapides">
+  <a class="btn btn-plein" href="tel:+3269212900">Appeler</a>
+  <a class="btn btn-trait" href="https://maps.google.com/?cid=5515344638751252865" target="_blank" rel="noopener">Itinéraire</a>
+</nav>
+
+</body>
+</html>
