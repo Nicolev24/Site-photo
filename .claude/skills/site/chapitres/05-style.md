@@ -17,7 +17,7 @@
 - Boutons : **fins, contour, en pilule** (`border-radius: 999px`). « Réserver » dans la barre : 36 px de haut, partout identique.
 - Mode jour/nuit : `js/theme.js` (clé `localStorage` **`theme`** = `jour`|`nuit`, posé avant l'affichage). **Une seule icône** : lune en jour, soleil en nuit. Sur téléphone, le bouton est dans le menu (« Mode nuit / Mode jour »), comme l'accueil.
 
-## Refonte typographique (maquette, 21 décembre 2026, en attente de « validé »)
+## Refonte typographique (maquette, 21 décembre 2026) — refusée par Nicolas (« je n'aime pas, oublie pour l'instant »)
 Demande de Nicolas : site plus « waouh », moderne, qui plaise aux jeunes ; il garde les couleurs, doute de la police et de l'emplacement des textes.
 - Maquette : `labo/refonte/` (copies de index, moi, travail, services, tarifs-mariage, tarifs-photos-commerce, contact, générées avec `<base href="/">` + noindex) ; couche `labo/refonte/refonte.css` + `refonte.js`.
 - Polices proposées : **Instrument Serif** (titres, en minuscules naturelles, grands, serrés, mot en italique) + **Geist** (texte et libellés), fichiers dans `labo/refonte/polices/` (licence OFL). Astuce de maquette : elles prennent les noms « Cormorant Garamond » et « Jost », donc tout le site bascule sans toucher aux autres fichiers.
