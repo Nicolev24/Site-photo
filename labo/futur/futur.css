@@ -285,7 +285,7 @@ html[data-lumiere="nuit"] .ouverture { --fond-page: #1c1c1f; }
 .tiers i:nth-child(3) { top: 33.333%; left: 0; right: 0; height: 1px; } .tiers i:nth-child(4) { top: 66.666%; left: 0; right: 0; height: 1px; }
 
 /* Le bas de la photo s'assombrit sous les textes */
-.ouverture-bas::before { content: ""; position: absolute; inset: -22vh 0 -60px; z-index: -1; pointer-events: none; background: linear-gradient(rgba(16, 8, 3, 0), rgba(16, 8, 3, .34) 34%, rgba(16, 8, 3, .6)); opacity: 0; transition: opacity .9s; }
+.ouverture-bas::before { content: ""; position: absolute; inset: -22vh 0 -160px; z-index: -1; pointer-events: none; background: linear-gradient(rgba(16, 8, 3, 0), rgba(16, 8, 3, .34) 34%, rgba(16, 8, 3, .6)); opacity: 0; transition: opacity .9s; }
 .prete .ouverture-bas::before { opacity: var(--voile-bas, .55); }
 .tete { transition: transform .5s var(--sortie), background-color .3s, color .3s, opacity .6s; } .ouvre .tete { opacity: 0; }
 
