@@ -24,3 +24,7 @@
 
 ---
 [← Table des matières](../SKILL.md)
+
+## Maquette Tarifs option A (21 décembre 2026, en attente de validation)
+`labo/tarifs/` : copies de `services.html` et des 5 pages `tarifs-*.html` (`<base href="../../">`, `noindex`), qui lisent `labo/tarifs/tarifs.json` au lieu de `content/tarifs.json` (petit script en tête qui détourne `fetch`) et remplacent les deux constructeurs `tarifs_projets` / `tarifs_projet` par ceux de `labo/tarifs/tarifs-labo.js` (style : `labo/tarifs/tarifs-labo.css`). Nouveautés : grande photo d'ouverture avec deux boutons, cartes « Sur devis » (bord en pointillés), bande « Quelques images » (4 photos décalées), « Ce qui fait varier le prix » (site), « Comment ça se passe » en 4 étapes, appel final sur photo (contact + WhatsApp), mention TVA. Nouveaux champs de `tarifs.json` : `promesse`, `etapes`, `galerie`, `facteurs`, `devis_seulement`, `hero`, `appel`, formule `devis`, `mention_tva`. **À la validation** : recopier le constructeur et le style dans `js/sections-renderer.js` et `css/theme-site.css`, les données dans `content/tarifs.json`, adapter `remplirFormules` (formulaire de contact), `outils/version-texte.mjs` (pas d'offre Google sans prix) et l'app de gestion, puis supprimer `labo/tarifs/`.
+
