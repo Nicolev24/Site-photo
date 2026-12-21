@@ -4,13 +4,5 @@
     "description": "Site internet pour commerce, sur mesure : une maquette offerte, puis un devis clair et détaillé. Adapté au téléphone, bien présenté sur Google. Ath, Wallonie, Bruxelles.",
     "og_image": "images/formules/site-vitrine.jpg"
   },
-  "sections": [
-    {
-      "id": "formules",
-      "type": "tarifs_projet",
-      "data": {
-        "projet": "site"
-      }
-    }
-  ]
+  "projet": "site"
 }

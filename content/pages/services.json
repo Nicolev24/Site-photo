@@ -4,16 +4,7 @@
     "description": "Tous mes tarifs : séance photo dès 120 €, mariage dès 300 €, événement dès 200 €. Commerces : séance photo dès 150 €, site internet sur mesure avec maquette offerte. Ath, Wallonie, Bruxelles.",
     "og_image": "images/mariages/premiere-danse-etincelles.jpg"
   },
-  "sections": [
-    {
-      "id": "tarifs",
-      "type": "tarifs_projets",
-      "data": {
-        "eyebrow": "Tarifs",
-        "title": "Mes *tarifs*",
-        "text": "Choisissez votre projet pour voir les formules et leurs prix.",
-        "aide": "Pas sûr de votre choix ?"
-      }
-    }
-  ]
+  "univers": true,
+  "titre": "Tarifs",
+  "questions": "Vos questions"
 }

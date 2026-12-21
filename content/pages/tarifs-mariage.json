@@ -4,13 +4,5 @@
     "description": "Photographe de mariage à Ath : cérémonie 300 €, demi-journée 590 €, journée complète 990 €. Galerie privée en ligne, aucune limite de photos.",
     "og_image": "images/mariages/premiere-danse-etincelles.jpg"
   },
-  "sections": [
-    {
-      "id": "formules",
-      "type": "tarifs_projet",
-      "data": {
-        "projet": "mariage"
-      }
-    }
-  ]
+  "projet": "mariage"
 }

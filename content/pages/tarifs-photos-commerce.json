@@ -4,13 +4,5 @@
     "description": "Photos pour votre commerce : séance Essentielle 150 €, séance Complète 230 €, ou sur mesure sur devis. Prêtes pour Google, vos réseaux et votre site. Ath, Wallonie, Bruxelles.",
     "og_image": "images/commerces/salon-vue-ensemble.jpg"
   },
-  "sections": [
-    {
-      "id": "formules",
-      "type": "tarifs_projet",
-      "data": {
-        "projet": "photos-commerce"
-      }
-    }
-  ]
+  "projet": "photos-commerce"
 }

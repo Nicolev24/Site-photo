@@ -4,64 +4,49 @@
     "description": "Mentions légales du site de Nicolas Leveugle, photographe indépendant à Ath, Belgique.",
     "og_image": "images/hero.jpg"
   },
-  "sections": [
+  "titre": "Mentions légales",
+  "texte": "Informations relatives à l'éditeur de ce site.",
+  "blocs": [
     {
-      "id": "header-1",
-      "type": "texte",
-      "data": {
-        "eyebrow": "Informations légales",
-        "title": "Mentions légales",
-        "text": "Informations relatives à l'éditeur de ce site."
-      }
+      "type": "titre",
+      "texte": "Éditeur du site"
     },
     {
-      "id": "corps-1",
-      "type": "texte_juridique",
-      "data": {
-        "blocks": [
-          {
-            "type": "heading",
-            "text": "Éditeur du site"
-          },
-          {
-            "type": "paragraph",
-            "text": "Ce site est édité par Nicolas Leveugle, exerçant sous le nom commercial « Nicolas Leveugle Photographie », en tant qu'indépendant à titre complémentaire en Belgique."
-          },
-          {
-            "type": "liste",
-            "items": [
-              "Nom et prénom : Nicolas Leveugle",
-              "Adresse : Ath",
-              "Numéro d'entreprise (BCE) : BE 1031.251.144",
-              "Email : nicolasleveugle@hotmail.com"
-            ]
-          },
-          {
-            "type": "heading",
-            "text": "Hébergement"
-          },
-          {
-            "type": "paragraph",
-            "text": "Ce site est hébergé par GitHub, Inc. (GitHub Pages), 88 Colin P Kelly Jr Street, San Francisco, CA 94107, États-Unis."
-          },
-          {
-            "type": "heading",
-            "text": "Responsable de la publication"
-          },
-          {
-            "type": "paragraph",
-            "text": "Nicolas Leveugle est responsable de la publication du contenu de ce site."
-          },
-          {
-            "type": "heading",
-            "text": "Propriété intellectuelle"
-          },
-          {
-            "type": "paragraph",
-            "text": "Sauf mention contraire, l'ensemble des photographies, textes et éléments graphiques présents sur ce site sont la propriété de Nicolas Leveugle et sont protégés par le droit d'auteur. Toute reproduction, représentation ou utilisation, totale ou partielle, sans autorisation préalable est interdite."
-          }
-        ]
-      }
+      "type": "texte",
+      "texte": "Ce site est édité par Nicolas Leveugle, exerçant sous le nom commercial « Nicolas Leveugle Photographie », en tant qu'indépendant à titre complémentaire en Belgique."
+    },
+    {
+      "type": "liste",
+      "lignes": [
+        "Nom et prénom : Nicolas Leveugle",
+        "Adresse : Ath",
+        "Numéro d'entreprise (BCE) : BE 1031.251.144",
+        "Email : nicolasleveugle@hotmail.com"
+      ]
+    },
+    {
+      "type": "titre",
+      "texte": "Hébergement"
+    },
+    {
+      "type": "texte",
+      "texte": "Ce site est hébergé par GitHub, Inc. (GitHub Pages), 88 Colin P Kelly Jr Street, San Francisco, CA 94107, États-Unis."
+    },
+    {
+      "type": "titre",
+      "texte": "Responsable de la publication"
+    },
+    {
+      "type": "texte",
+      "texte": "Nicolas Leveugle est responsable de la publication du contenu de ce site."
+    },
+    {
+      "type": "titre",
+      "texte": "Propriété intellectuelle"
+    },
+    {
+      "type": "texte",
+      "texte": "Sauf mention contraire, l'ensemble des photographies, textes et éléments graphiques présents sur ce site sont la propriété de Nicolas Leveugle et sont protégés par le droit d'auteur. Toute reproduction, représentation ou utilisation, totale ou partielle, sans autorisation préalable est interdite."
     }
   ]
 }

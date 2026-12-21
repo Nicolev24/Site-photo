@@ -1,6 +1,6 @@
 # L'admin et le contenu
 
-*Mis à jour : 7 décembre 2026*
+*Mis à jour : 22 décembre 2026 — **en cours de refonte** (tableau de bord). Le nouveau site a changé la forme des contenus : ne pas utiliser l'ancien éditeur de pages en attendant.*
 
 ## Connexion
 - Adresse : `https://nicolasleveugle.be/admin/` (`noindex`, interdit dans `robots.txt`).

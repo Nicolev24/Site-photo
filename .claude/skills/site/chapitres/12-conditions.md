@@ -2,7 +2,7 @@
 
 Source de vérité des règles fixées par Nicolas. Ajouter les nouvelles en haut, avec la date.
 
-**22 décembre 2026** (sur la maquette `labo/futur/`)
+**22 décembre 2026** (nouveau site, **validé et mis en ligne** le même soir)
 - **Pas de galerie sur le site.** « Je préfère montrer quelques photos avec des textes, de façon présentable, plutôt qu'une galerie avec plein de photos. » Et **ne jamais mélanger commerce et privé**.
 - **Pas de description sous les photos** (le texte alternatif pour Google et les malvoyants reste, invisible).
 - **Accueil court** : le détail va sur la page dédiée au sujet, pour qu'elle ait quelque chose à dire. Une info = une seule place.
@@ -39,7 +39,7 @@ Source de vérité des règles fixées par Nicolas. Ajouter les nouvelles en hau
 **Plus anciennes (toujours valables)**
 - Réponses **en français simple**, sans jargon ; Nicolas n'est pas développeur.
 - Pour un changement important : maquette dans `labo/` d'abord ; **rien ne change en ligne tant que Nicolas n'a pas dit « validé »** (ou « mets en ligne »).
-- Garder le contenu modifiable dans l'admin (`content/*.json`, `render.js`, `sections-renderer.js`), le système Particulier/Commerce et le référencement.
+- Garder le contenu modifiable dans l'admin (`content/*.json`), le système Particulier/Commerce et le référencement.
 - Galerie client : ne pas la changer sans son accord.
 - Jamais de mot de passe, jeton ou clé dans la conversation (utiliser le formulaire sécurisé de la session).
 

@@ -1,42 +1,110 @@
 {
-  "textes": {
-    "particuliers": {
-      "0": "Mariages, couples, portraits : des photos naturelles, une lumière soignée.",
-      "1": "On parle de vos envies, des lieux et du bon moment. Réponse sous 48 h.",
-      "2": "Je vous guide sans vous figer. Vous vivez le moment, je m'occupe du reste.",
-      "3": "Un instant vrai, pas une pose.",
-      "4": "Vos photos retouchées, dans votre galerie privée en ligne.",
-      "titre2": "Le jour J.",
-      "titre4": "Rien qu'à vous."
-    },
-    "commerces": {
-      "0": "Commerces et indépendants : votre lieu, votre équipe, votre savoir-faire.",
-      "1": "On fixe un créneau qui vous arrange et la liste des photos utiles.",
-      "2": "Je viens sur place, sans bloquer votre journée. Vous travaillez, je photographie.",
-      "3": "Votre métier, sur le vif.",
-      "4": "Retouchées, prêtes pour Google, vos réseaux et votre site.",
-      "titre2": "La séance.",
-      "titre4": "Prêtes à servir."
-    }
+  "ouverture": {
+    "sur": "Photographe à Ath",
+    "titre": "La lumière d'abord.",
+    "particuliers": "Mariages, couples, portraits : des photos naturelles, une lumière soignée.",
+    "commerces": "Commerces et indépendants : votre lieu, votre équipe, votre savoir-faire."
   },
-  "polas": {
+  "travail": {
+    "titre": "Mon travail",
+    "lien": "En voir plus",
     "particuliers": [
-      "mariages/premiere-danse-etincelles",
-      "portfolio/portraits/img2",
-      "mariages/maries-colonnes"
+      {
+        "image": "images/portfolio/portraits/saut-arbre-dore.jpg",
+        "alt": "Une jeune femme saute sous un arbre doré, à contre-jour",
+        "position": "50% 46%"
+      },
+      {
+        "image": "images/mariages/maries-colonnes.jpg",
+        "alt": "Les mariés main dans la main sous des colonnes de pierre",
+        "position": "50% 30%"
+      },
+      {
+        "image": "images/mariages/sortie-confettis.jpg",
+        "alt": "Les mariés, bras levés, acclamés par leurs invités",
+        "position": "50% 62%"
+      }
     ],
     "commerces": [
-      "commerces/salon-vue-ensemble",
-      "commerces/coupe-ciseaux",
-      "portfolio/entreprises/img1"
+      {
+        "image": "images/commerces/coupe-ciseaux.jpg",
+        "alt": "Coupe aux ciseaux, en gros plan",
+        "position": "50% 50%"
+      },
+      {
+        "image": "images/commerces/barbier-sourire-client.jpg",
+        "alt": "Le barbier sourit en taillant la barbe d'un client",
+        "position": "50% 62%"
+      },
+      {
+        "image": "images/commerces/casque-blanc.jpg",
+        "alt": "Un casque blanc net au premier plan, l'équipe floue derrière",
+        "position": "50% 82%"
+      }
     ]
   },
-  "moi": {
-    "titre": "Je suis Nicolas.",
-    "texte": "Photographe indépendant basé à Ath. J'aime photographier les gens tels qu'ils sont, sans mise en scène."
+  "declic": {
+    "titre": "Le déclic.",
+    "particuliers": [
+      "D'abord, la lumière.",
+      "Puis un détail.",
+      "Un instant vrai, pas une pose.",
+      "Et les couleurs, avec soin."
+    ],
+    "commerces": [
+      "D'abord, la lumière.",
+      "Puis vous.",
+      "Votre métier, sur le vif.",
+      "Et on ne voit plus que vous."
+    ]
+  },
+  "choix": {
+    "particuliers": {
+      "debut": "Vous préparez",
+      "mots": [
+        {
+          "projet": "mariage",
+          "mot": "un mariage",
+          "image": "images/mariages/bouquet-chateau.jpg",
+          "position": "50% 72%"
+        },
+        {
+          "projet": "seance",
+          "mot": "une séance photo",
+          "image": "images/portfolio/portraits/saut-arbre-dore.jpg",
+          "position": "50% 44%"
+        },
+        {
+          "projet": "evenement",
+          "mot": "un événement",
+          "image": "images/mariages/bouquets-leves.jpg",
+          "position": "50% 34%"
+        }
+      ],
+      "autre": "Vous êtes un commerce ?"
+    },
+    "commerces": {
+      "debut": "Il vous faut",
+      "mots": [
+        {
+          "projet": "photos-commerce",
+          "mot": "des photos",
+          "image": "images/commerces/salon-vue-ensemble.jpg",
+          "position": "36% 40%"
+        },
+        {
+          "projet": "site",
+          "mot": "un site web",
+          "image": "images/commerces/outils-miroir.jpg",
+          "position": "50% 45%"
+        }
+      ],
+      "autre": "Vous êtes un particulier ?"
+    }
   },
   "fin": {
     "titre": "À vous de passer devant l'objectif.",
+    "bouton": "Réserver une séance",
     "note": "Réponse sous 48 h · Ath, Wallonie & Bruxelles"
   }
 }

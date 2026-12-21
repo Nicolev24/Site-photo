@@ -1,31 +1,28 @@
 # Carte du dépôt
 
-*Mis à jour : 17 novembre 2026*
+*Mis à jour : 22 décembre 2026*
 
 | Chemin | Contenu |
 |---|---|
-| `index.html` | accueil (Polaroïds), référencement complet + fiche entreprise JSON-LD |
-| `moi.html`, `travail.html`, `services.html`, `contact.html`, `mentions-legales.html`, `confidentialite.html` | pages construites depuis `content/pages/*.json` (même gabarit) |
+| `index.html` | accueil, en-tête Google + fiche entreprise JSON-LD |
+| `travail.html`, `services.html` (= Tarifs), `tarifs-*.html` (5 projets), `moi.html`, `contact.html`, `mentions-legales.html`, `confidentialite.html` | les pages (chapitre 3) |
+| `404.html` | « Page floue. » (chemins absolus `/css/…` car servie à n'importe quelle adresse) |
 | `a-propos.html`, `portfolio.html` | anciennes adresses → renvoient vers `moi.html` / `travail.html` |
-| `404.html` | page d'erreur (chemins absolus `/css/…` car servie à n'importe quelle adresse) |
-| `css/style.css` | styles historiques de toutes les sections (ne pas réécrire : on surcharge) |
-| `css/theme-site.css` | **palette jour/nuit du site**, titres, boutons, bouton lune/soleil |
-| `css/theme-site-auto.css` | **généré** par `outils/theme-neutre.py` : les anciennes touches dorées de `style.css` passées en noir/blanc |
-| `css/entete.css` | **en-tête et menu** des pages et de l'espace client (identiques à l'accueil) |
-| `css/accueil.css`, `js/accueil.js` | accueil uniquement |
-| `js/theme.js` | mode jour/nuit (clé `localStorage` `theme`), bouton lune/soleil + « Mode nuit » dans le menu téléphone |
-| `js/render.js` | construit une page depuis son JSON, menu, pied, SEO, navigation sans rechargement |
-| `js/sections-renderer.js` | le HTML de chaque type de section, formulaire de contact |
-| `js/main.js` | menu téléphone, apparition au défilement, en-tête (verre, barre sur photo) |
-| `js/univers.js` | Particulier / Commerce (chargé dans le `<head>`) |
-| `content/` | contenu modifiable : `pages/*.json`, `navigation.json`, `contact.json`, `site.json`, `appearance.json`, `images.json` (généré) |
-| `admin/` | admin du site (`app.js`, `editor.js`, `theme-pro.css`, `auth.json` = jeton GitHub chiffré) |
-| `galerie/` | espace client (`app.js`, `style.css`, `theme.css`) |
+| `css/site.css` | **le style du site** : couleurs, police, boutons, en-tête, accueil, scènes |
+| `css/site-pages.css` | les pages intérieures |
+| `js/site/commun.js` | ce que toutes les pages partagent (objet `F`) : lecture des contenus, photos, Particulier/Commerce, jour/nuit, en-tête, menu, pied, gestes, statistiques, aperçu de l'admin |
+| `js/site/<page>.js` | `accueil`, `travail`, `tarifs`, `formule` (un projet), `moi`, `contact`, `texte` (pages légales) |
+| `js/site/` moteurs | `lumiere` (soleil d'Ath), `objectif` (mise au point en direct), `volante` (sujet en 3D), `ouverture`, `scenes` (déclic, avant/pendant/après), `essai` (déclencheur), `signe` (grand nom) |
+| `scenes/` | photos préparées pour les scènes animées (photo, profondeur, découpe) ; faites par `outils/preparer-photo.py`, **pas modifiables dans l'admin** |
+| `fonts/` | `ronde.woff2`, `signe.json` (site) ; Cormorant, Jost, Caveat (galeries clients) |
+| `content/` | contenu modifiable : `accueil.json`, `tarifs.json`, `contact.json`, `site.json`, `pages/*.json` ; `images.json` (généré) ; `navigation.json` et `appearance.json` ne servent plus qu'aux galeries |
+| `admin/` | admin du site (chapitre 6) ; `auth.json` = jeton GitHub chiffré |
+| `galerie/` | espace client (`app.js`, `style.css`, `theme.css`, `pixieset.css`) ; s'appuie encore sur `css/style.css`, `css/entete.css`, `js/theme.js`, `js/main.js` : **ne pas y toucher sans tester les galeries** |
 | `galerie-admin/` | admin des galeries (parle au Worker) |
 | `worker/` | serveur Cloudflare `galerie-api` (`src/index.js`, `wrangler.toml`) |
-| `outils/` | `optimiser-images.mjs`, `version-texte.mjs`, `theme-neutre.py` |
+| `outils/` | `optimiser-images.mjs`, `version-texte.mjs` (robot), `preparer-photo.py` (scènes) |
 | `images/` | photos originales ; `images/tailles/` = versions WebP générées |
-| `labo/` | maquettes et essais (accueil 3D/film, galerie d'exemple `labo/galerie/`, **nouveau design en cours `labo/futur/`**, chapitre 5) — `noindex` |
+| `labo/` | maquettes et essais — `noindex` |
 | `sitemap.xml`, `robots.txt`, `site.webmanifest`, `icones/`, `favicon.ico` | Google et icônes |
 | `.claude/skills/site/` | ce livre |
 

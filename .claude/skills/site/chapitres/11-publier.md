@@ -1,6 +1,6 @@
 # Tester et publier
 
-*Mis à jour : 17 novembre 2026*
+*Mis à jour : 22 décembre 2026*
 
 ## Avant de modifier
 - `git fetch origin main` et partir de `main` à jour (le robot y fait ses propres commits).
@@ -8,9 +8,11 @@
 
 ## Tester localement
 - Serveur : `python3 -m http.server 8973` à la racine (en arrière-plan), puis Playwright (déjà installé : `require('playwright')`).
-- À vérifier à chaque fois : téléphone (`devices['iPhone 13']`, `devices['iPhone SE']`) **et** ordinateur (1440×900, 1920×1080), **jour et nuit** (`localStorage.setItem('theme','nuit')` via `addInitScript`), menu ouvert, aucune erreur `pageerror`, aucune réponse ≥ 400, aucun débordement en largeur, images chargées, un seul `h1`.
+- Après avoir changé un contenu ou une page : `node outils/version-texte.mjs && node outils/optimiser-images.mjs` (comme le robot).
+- À vérifier à chaque fois : téléphone (`devices['iPhone 13']`, `devices['iPhone SE']`) **et** ordinateur (1440×900, 1920×1080), tablette (820×1180), **jour et nuit** (`?lumiere=nuit`), **Particulier et Commerce** (`?pour=commerces`), menu ouvert, aucune erreur `pageerror`, aucune réponse ≥ 400, aucun débordement en largeur, images chargées, un seul `h1`.
 - Messages « cloudflareinsights » en local : normaux (statistiques bloquées hors du vrai domaine).
-- Une page JSON servie à `/nexistepas` en local ne montre pas `404.html` (GitHub Pages oui) : tester `/404.html` directement.
+- Le formulaire de contact se teste **en interceptant** `formsubmit.co` (Playwright `route`), sinon Nicolas reçoit un vrai message.
+- Une page servie à `/nexistepas` en local ne montre pas `404.html` (GitHub Pages oui) : tester `/404.html` directement.
 
 ## Publier
 - Augmenter les `?v=N` des fichiers CSS/JS modifiés dans les pages qui les chargent (sinon les navigateurs gardent l'ancienne version).

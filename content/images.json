@@ -20,6 +20,35 @@
       ],
       "empreinte": "18e16fd2330f"
     },
+    "images/commerces/casque-blanc.jpg": {
+      "l": 1300,
+      "h": 1950,
+      "tailles": [
+        480,
+        800
+      ],
+      "empreinte": "28488cc4ad7f"
+    },
+    "images/commerces/casques-chantier.jpg": {
+      "l": 2400,
+      "h": 1600,
+      "tailles": [
+        480,
+        800,
+        1200,
+        1600
+      ],
+      "empreinte": "07e7d79b3ceb"
+    },
+    "images/commerces/chantier-gilet-orange.jpg": {
+      "l": 959,
+      "h": 1199,
+      "tailles": [
+        480,
+        800
+      ],
+      "empreinte": "b0022bdd9240"
+    },
     "images/commerces/coupe-ciseaux.jpg": {
       "l": 1733,
       "h": 2600,
@@ -478,6 +507,16 @@
       ],
       "empreinte": "006b6a449c56"
     },
+    "images/portfolio/portraits/feuille-visage.jpg": {
+      "l": 1733,
+      "h": 2600,
+      "tailles": [
+        480,
+        800,
+        1200
+      ],
+      "empreinte": "4ab56590c011"
+    },
     "images/portfolio/portraits/img1.jpg": {
       "l": 1350,
       "h": 1800,
@@ -516,6 +555,16 @@
         800
       ],
       "empreinte": "c309ef829fed"
+    },
+    "images/portfolio/portraits/saut-arbre-dore.jpg": {
+      "l": 1733,
+      "h": 2600,
+      "tailles": [
+        480,
+        800,
+        1200
+      ],
+      "empreinte": "23fc394286b6"
     },
     "images/portrait-machu-picchu.jpg": {
       "l": 1050,

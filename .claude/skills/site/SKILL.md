@@ -1,6 +1,6 @@
 ---
 name: site
-description: Livre du site nicolasleveugle.be (photographe à Ath) — pages, page d'accueil Polaroïds, style jour/nuit, admin, Particulier/Commerce, espace client et galeries, référencement Google, photos, publication, conditions de Nicolas, décisions passées, et méthode pour refaire un site pour un client. À lire en premier avant toute modification du site, de l'admin ou de la galerie, ou pour créer le site d'un client.
+description: Livre du site nicolasleveugle.be (photographe à Ath) — pages, accueil, style « La lumière d'abord », jour/nuit, admin, Particulier/Commerce, espace client et galeries, référencement Google, photos, publication, conditions de Nicolas, décisions passées, et méthode pour refaire un site pour un client. À lire en premier avant toute modification du site, de l'admin ou de la galerie, ou pour créer le site d'un client.
 ---
 
 # Livre du site
@@ -14,8 +14,8 @@ Ne lis que le chapitre dont tu as besoin : chaque ligne dit à quelle question i
 1. [Le site en bref](chapitres/01-vue-ensemble.md) — *Comment le site est hébergé, publié, et qui fait quoi ?*
 2. [Carte du dépôt](chapitres/02-carte.md) — *Où se trouve quoi ?*
 3. [Les pages](chapitres/03-pages.md) — *Quelles pages, d'où vient leur contenu, comment en ajouter une ?*
-4. [La page d'accueil (Polaroïds)](chapitres/04-accueil.md) — *Comment marche l'accueil, comment changer ses textes, photos, effet ?*
-5. [Le style : couleurs, polices, en-tête, menu](chapitres/05-style.md) — *Quelles couleurs et règles de design, quels fichiers de style ?*
+4. [La page d'accueil](chapitres/04-accueil.md) — *Comment marche l'accueil, comment changer ses textes, photos, effet ?*
+5. [Le style : couleurs, police, formes, mouvements](chapitres/05-style.md) — *Quelles couleurs et règles de design, quels fichiers de style ?*
 6. [L'admin et le contenu](chapitres/06-admin.md) — *Comment Nicolas modifie le site, quelles sections existent ?*
 7. [Particulier / Commerce](chapitres/07-univers.md) — *Comment le site s'adapte au type de visiteur ?*
 8. [Espace client et galeries](chapitres/08-galerie.md) — *Comment marchent les galeries privées, le serveur, l'admin des galeries ?*

@@ -1,6 +1,6 @@
 # Décisions et essais passés
 
-*Mis à jour : 21 décembre 2026* — pour ne pas reproposer ce qui a déjà été refusé.
+*Mis à jour : 22 décembre 2026* — pour ne pas reproposer ce qui a déjà été refusé.
 
 | Quand | Essai | Résultat |
 |---|---|---|
@@ -31,4 +31,5 @@
 - **Abandonné (21 déc. 2026)** : refonte typographique Instrument Serif + Geist, titres en minuscules, boutons rectangulaires (`labo/refonte/`, chapitre 5). Nicolas n'aime pas ; sujet mis de côté, ne pas reproposer cette direction telle quelle.
 - **Abandonné** : 3 cartes « Sur devis » pour le site (version 1), jugées trompeuses par Nicolas. **Gardé** : version 2 avec le questionnaire.
 - **Écarté le 22 déc. 2026 (maquette `labo/futur/`)** : accueil qui montrait tout (formules avec prix, lumière de la date, bande du jour J, galerie), page « Mon travail » en planche de photos qu'on zoome et filtre, légendes sous les photos, recherche. Remplacé par un accueil court et des pages de projet complètes (chapitre 5).
-- **En attente de son avis (22 déc. 2026)** : maquette « La lumière d'abord » (`labo/futur/`, chapitre 5), version réorganisée. Essais écartés en chemin : police Archivo et boutons à angles droits (« je n'aime pas le côté carré ») ; scène « Le déclic » sur fond noir (la feuille seule sur la page claire est plus douce).
+- **Validé et mis en ligne le 22 déc. 2026** : « La lumière d'abord » (maquette `labo/futur/`, chapitres 3 à 5). Essais écartés en chemin : police Archivo et boutons à angles droits (« je n'aime pas le côté carré ») ; scène « Le déclic » sur fond noir (la feuille seule sur la page claire est plus douce).
+- **L'ancien site** (Polaroïds, Cormorant Garamond, en ligne du 17 novembre au 22 décembre 2026) est entier au commit `45ad189`.
