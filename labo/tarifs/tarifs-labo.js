@@ -70,7 +70,7 @@
           <span class="tp-tuile-texte">
             <span class="tp-tuile-nom">${escapeHtml(p.nom)}</span>
             <span class="tp-tuile-pourqui">${escapeHtml(p.pourqui || "")}</span>
-            <span class="tp-tuile-prix">${escapeHtml(prixDe(p))}</span>
+            <span class="tp-tuile-prix">${escapeHtml(p.devis_seulement ? "Maquette offerte" : prixDe(p))}</span>
             <span class="tp-tuile-lien">${p.devis_seulement ? "Découvrir" : "Voir les formules"} ${TP_FLECHE}</span>
           </span>
         </a>`).join("")}
@@ -104,7 +104,11 @@
     const autres = projets.filter((x) => x.univers === p.univers && x !== p);
     const inclus = (tarifs.inclus || []).filter(Boolean);
     const galerie = (p.galerie || []).filter(Boolean);
-    const formules = p.formules || [];
+    const tout = p.formules || [];
+    const formules = tout.filter((f) => !estDevis(f));
+    const surMesure = tout.find(estDevis);
+    const sansQuestionnaire = /variante=b/.test(window.location.search);
+    const cible = p.devis_seulement ? "#recevez" : "#formules";
     const carte = (f) => {
       const devis = estDevis(f);
       return `
@@ -127,25 +131,44 @@
           <h1>${escapeHtml(p.nom)}</h1>
           ${p.promesse ? `<p class="tl-promesse">${escapeHtml(p.promesse)}</p>` : ""}
           <div class="tl-boutons">
-            <a class="btn tl-btn-clair" href="#formules">${p.devis_seulement ? "Voir les possibilités" : "Voir les formules"}</a>
-            <a class="btn tl-btn-contour" href="${escapeHtml(contact(p.devis_seulement ? "Site web (devis)" : p.nom))}">${p.devis_seulement ? "Ma maquette offerte" : "Me contacter"}</a>
+            <a class="btn tl-btn-clair tl-ancre" href="${cible}">${p.devis_seulement ? "Découvrir" : "Voir les formules"}</a>
+            <a class="btn tl-btn-contour${p.devis_seulement && !sansQuestionnaire ? " tl-ancre" : ""}" href="${p.devis_seulement && !sansQuestionnaire ? "#devis" : escapeHtml(contact(p.devis_seulement ? "Site web (devis)" : p.nom))}">${p.devis_seulement ? "Ma maquette offerte" : "Me contacter"}</a>
           </div>
         </div>
       </section>
 
-      <section class="container tp-formules" id="formules" aria-labelledby="tl-f-t">
+      ${(p.recevez || []).length ? `<section class="container tl-recevez" id="recevez" aria-labelledby="tl-r-t">
         <div class="tl-titre-section">
-          <p class="tp-eyebrow">${p.devis_seulement ? "Sur mesure" : "Les formules"}</p>
-          <h2 id="tl-f-t">${p.devis_seulement ? "Un site pensé <em>pour votre commerce</em>" : `Choisissez <em>votre formule</em>`}</h2>
-          ${p.devis_seulement ? `<p class="tp-chapo">Chaque commerce est différent : votre site aussi. Je commence par une maquette offerte, puis je vous propose un devis adapté à ce dont vous avez vraiment besoin.</p>` : ""}
+          <p class="tp-eyebrow">${p.devis_seulement ? "Votre site" : "Ce que vous recevez"}</p>
+          <h2 id="tl-r-t">${p.devis_seulement ? "Tout ce qu'il faut <em>pour être trouvé</em>" : "Bien plus que <em>des photos</em>"}</h2>
+        </div>
+        <ul>${p.recevez.map((r, i) => `<li><span class="tl-num">${String(i + 1).padStart(2, "0")}</span><h3>${escapeHtml(r.titre)}</h3><p>${escapeHtml(r.texte)}</p></li>`).join("")}</ul>
+      </section>` : ""}
+
+      ${formules.length ? `<section class="container tp-formules" id="formules" aria-labelledby="tl-f-t">
+        <div class="tl-titre-section">
+          <p class="tp-eyebrow">Les formules</p>
+          <h2 id="tl-f-t">Choisissez <em>votre formule</em></h2>
         </div>
         <div class="tp-grille tp-n${formules.length}">${formules.map(carte).join("")}</div>
-        ${inclus.length && !p.devis_seulement ? `<p class="tp-inclus">Toujours inclus : ${inclus.map((x) => `<span>${escapeHtml(x)}</span>`).join("")}</p>` : ""}
-      </section>
+        ${inclus.length ? `<p class="tp-inclus">Toujours inclus : ${inclus.map((x) => `<span>${escapeHtml(x)}</span>`).join("")}</p>` : ""}
+        ${surMesure ? `<a class="tl-sur-mesure" href="${escapeHtml(contact(surMesure.nom))}">
+          <span><b>Besoin de plus ?</b> ${escapeHtml((surMesure.inclus || [])[0] || surMesure.duree || "")}, ${escapeHtml(String((surMesure.inclus || [])[1] || "").toLowerCase())}.</span>
+          <span class="tl-sur-mesure-lien">Demander un devis ${TP_FLECHE}</span></a>` : ""}
+      </section>` : ""}
 
       ${galerie.length ? `<section class="container tl-galerie tl-g${galerie.length}" aria-label="Quelques images">
         ${galerie.map((g) => `<figure>${img(g, basePath, "(max-width: 860px) 50vw, 25vw")}</figure>`).join("")}
         <a class="tl-galerie-lien" href="${resolveHref("travail.html", basePath)}?pour=${p.univers}">${p.devis_seulement ? "Voir mes photos de commerces" : "Voir plus de photos"} ${TP_FLECHE}</a>
+      </section>` : ""}
+
+      ${(p.exemples || []).length ? `<section class="container tl-exemples" aria-labelledby="tl-ex-t">
+        <div class="tl-titre-section">
+          <p class="tp-eyebrow">Des exemples</p>
+          <h2 id="tl-ex-t">Chaque commerce, <em>son site</em></h2>
+          <p class="tp-chapo">Quelques exemples de ce qu'on peut faire. Le vôtre sera pensé pour votre activité.</p>
+        </div>
+        <div class="tl-ex-grille">${p.exemples.map((x) => `<article><h3>${escapeHtml(x.titre)}</h3><p>${escapeHtml(x.texte)}</p><ul>${(x.points || []).map((y) => `<li>${TP_COCHE}<span>${escapeHtml(y)}</span></li>`).join("")}</ul></article>`).join("")}</div>
       </section>` : ""}
 
       ${(p.facteurs || []).length ? `<section class="container tl-facteurs" aria-labelledby="tl-fa-t">
@@ -155,6 +178,23 @@
       </section>` : ""}
 
       ${etapesHtml(p)}
+
+      ${p.devis_seulement && !sansQuestionnaire ? `<section class="container tl-devis-form" id="devis" aria-labelledby="tl-q-t">
+        <div class="tl-titre-section">
+          <p class="tp-eyebrow">Votre maquette offerte</p>
+          <h2 id="tl-q-t">Trois questions, <em>et c'est parti</em></h2>
+          <p class="tp-chapo">Répondez en quelques clics : je prépare votre maquette et je reviens vers vous sous 48 h.</p>
+        </div>
+        <form class="tl-q">
+          <fieldset><legend><span class="tl-num">01</span> Votre commerce</legend>
+            <div class="tl-choix">${["Coiffure, beauté", "Restaurant, café", "Boutique", "Artisan", "Autre"].map((x) => `<label><input type="radio" name="q1" value="${x}" /><span>${x}</span></label>`).join("")}</div></fieldset>
+          <fieldset><legend><span class="tl-num">02</span> Vous avez déjà un site ?</legend>
+            <div class="tl-choix">${["Non, pas encore", "Oui, à moderniser"].map((x) => `<label><input type="radio" name="q2" value="${x}" /><span>${x}</span></label>`).join("")}</div></fieldset>
+          <fieldset><legend><span class="tl-num">03</span> Vous voulez aussi des photos ?</legend>
+            <div class="tl-choix">${["Oui, une séance photo", "Non, j'ai mes photos", "Je ne sais pas encore"].map((x) => `<label><input type="radio" name="q3" value="${x}" /><span>${x}</span></label>`).join("")}</div></fieldset>
+          <button type="submit" class="btn btn-primary">Recevoir ma maquette offerte</button>
+        </form>
+      </section>` : ""}
 
       ${options.length && !p.devis_seulement ? `<section class="container tp-options" aria-labelledby="tp-opt-t">
         <h2 id="tp-opt-t">Options</h2>
@@ -171,15 +211,24 @@
 
       ${autres.length ? `<section class="container tp-autres" aria-label="Autres tarifs">
         <p class="tp-eyebrow">Voir aussi</p>
-        <div>${autres.map((x) => `<a href="${escapeHtml(lien(x.page, x.univers))}"><span>${escapeHtml(x.nom)}</span><small>${escapeHtml(prixDe(x))}</small>${TP_FLECHE}</a>`).join("")}</div>
+        <div>${autres.map((x) => `<a href="${escapeHtml(lien(x.page, x.univers))}"><span>${escapeHtml(x.nom)}</span><small>${escapeHtml(x.devis_seulement ? "Maquette offerte" : prixDe(x))}</small>${TP_FLECHE}</a>`).join("")}</div>
       </section>` : ""}
       ${tarifs.mention_tva ? `<p class="container tl-tva">${escapeHtml(tarifs.mention_tva)}</p>` : ""}`);
-    noeud.querySelectorAll('a[href="#formules"]').forEach((a) =>
+    noeud.querySelectorAll("a.tl-ancre").forEach((a) =>
       a.addEventListener("click", (e) => {
+        const cibleEl = document.querySelector(a.getAttribute("href"));
+        if (!cibleEl) return;
         e.preventDefault();
-        document.getElementById("formules").scrollIntoView({ behavior: "smooth" });
+        cibleEl.scrollIntoView({ behavior: "smooth" });
       })
     );
+    const q = noeud.querySelector(".tl-q");
+    if (q) q.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const f = new FormData(q);
+      const message = ["Commerce : " + (f.get("q1") || "?"), "Site actuel : " + (f.get("q2") || "?"), "Photos : " + (f.get("q3") || "?")].join("\n");
+      window.location.href = contact("Site web (devis)") + "&message=" + encodeURIComponent(message);
+    });
     return noeud;
   }
 

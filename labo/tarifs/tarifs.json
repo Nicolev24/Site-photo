@@ -83,6 +83,32 @@
         "images/mariages/preparatifs-boutons-manchette.jpg",
         "images/mariages/maries-course-jardin.jpg",
         "images/mariages/gateau-lumiere.jpg"
+      ],
+      "recevez": [
+        {
+          "titre": "Toute votre journée racontée",
+          "texte": "Les émotions, les détails, les gens que vous aimez."
+        },
+        {
+          "titre": "Un programme préparé ensemble",
+          "texte": "Je vous aide à caler les moments clés et les photos de groupe."
+        },
+        {
+          "titre": "Des photos retouchées avec soin",
+          "texte": "Une lumière douce et naturelle, sans effets qui vieillissent mal."
+        },
+        {
+          "titre": "Aucune limite de photos",
+          "texte": "Vous recevez toutes les belles images de la journée."
+        },
+        {
+          "titre": "Votre galerie privée",
+          "texte": "À partager avec vos proches, à télécharger en haute qualité."
+        },
+        {
+          "titre": "Une réponse sous 48 h",
+          "texte": "Avant comme après le mariage, je reste joignable."
+        }
       ]
     },
     {
@@ -152,6 +178,32 @@
         "images/portfolio/portraits/img2.jpg",
         "images/portfolio/couples/img3.jpg",
         "images/portfolio/portraits/img3.jpg"
+      ],
+      "recevez": [
+        {
+          "titre": "Des conseils avant la séance",
+          "texte": "Le lieu, la lumière, les tenues : vous arrivez serein."
+        },
+        {
+          "titre": "Un moment sans pression",
+          "texte": "Je vous guide, on rit, les photos viennent toutes seules."
+        },
+        {
+          "titre": "Des photos retouchées avec soin",
+          "texte": "Naturelles, lumineuses, qui vous ressemblent."
+        },
+        {
+          "titre": "Aucune limite de photos",
+          "texte": "Toutes les belles images de la séance."
+        },
+        {
+          "titre": "Votre galerie privée",
+          "texte": "À partager, à télécharger, à imprimer."
+        },
+        {
+          "titre": "Un lieu à votre goût",
+          "texte": "Extérieur, chez vous, ou un lieu que je vous conseille."
+        }
       ]
     },
     {
@@ -227,6 +279,32 @@
         "images/portfolio/evenements/img2.jpg",
         "images/portfolio/evenements/img3.jpg",
         "images/portfolio/evenements/img4.jpg"
+      ],
+      "recevez": [
+        {
+          "titre": "Discret, au bon moment",
+          "texte": "Je capte l'ambiance sans déranger vos invités."
+        },
+        {
+          "titre": "Les photos de groupe organisées",
+          "texte": "Rapides et efficaces, pour ne pas casser la fête."
+        },
+        {
+          "titre": "Des photos retouchées avec soin",
+          "texte": "Une ambiance chaleureuse et naturelle."
+        },
+        {
+          "titre": "Aucune limite de photos",
+          "texte": "Toutes les belles images de votre événement."
+        },
+        {
+          "titre": "Votre galerie privée",
+          "texte": "Facile à partager avec tous vos invités."
+        },
+        {
+          "titre": "Une réponse sous 48 h",
+          "texte": "Pour préparer le programme ensemble."
+        }
       ]
     },
     {
@@ -303,6 +381,32 @@
         "images/commerces/coupe-ciseaux.jpg",
         "images/commerces/serviette-chaude.jpg",
         "images/commerces/salon-trophees.jpg"
+      ],
+      "recevez": [
+        {
+          "titre": "Une liste de photos préparée ensemble",
+          "texte": "Votre lieu, vos produits, votre équipe : rien n'est oublié."
+        },
+        {
+          "titre": "Des photos prêtes à publier",
+          "texte": "Aux bons formats pour Google, Instagram, Facebook et votre site."
+        },
+        {
+          "titre": "Utilisation publicitaire incluse",
+          "texte": "Site, menus, flyers, affiches : les photos sont à vous."
+        },
+        {
+          "titre": "Au moment qui vous arrange",
+          "texte": "Avant l'ouverture ou pendant un moment calme."
+        },
+        {
+          "titre": "Votre galerie privée",
+          "texte": "Toutes les photos en haute qualité, à télécharger."
+        },
+        {
+          "titre": "Des conseils pour les utiliser",
+          "texte": "Quoi publier, où, et comment mettre votre fiche Google en valeur."
+        }
       ]
     },
     {
@@ -314,44 +418,7 @@
       "image": "images/formules/site-vitrine.jpg",
       "alt": "Exemple de site vitrine affiché sur un ordinateur et un téléphone",
       "position": "50% 50%",
-      "formules": [
-        {
-          "nom": "Site vitrine",
-          "duree": "Une page claire et complète",
-          "prix": "Sur devis",
-          "devis": true,
-          "phare": false,
-          "inclus": [
-            "Vos services, vos horaires, votre adresse",
-            "Adapté au téléphone et à l'ordinateur",
-            "Bien présenté sur Google"
-          ]
-        },
-        {
-          "nom": "Site + photos",
-          "duree": "Votre site avec vos propres photos",
-          "prix": "Sur devis",
-          "devis": true,
-          "phare": true,
-          "inclus": [
-            "Une séance photo de votre commerce",
-            "Des images qui sont vraiment les vôtres",
-            "Un seul devis, à prix avantageux"
-          ]
-        },
-        {
-          "nom": "Site sur mesure",
-          "duree": "Plusieurs pages, besoins particuliers",
-          "prix": "Sur devis",
-          "devis": true,
-          "phare": false,
-          "inclus": [
-            "Plusieurs pages ou plusieurs langues",
-            "Réservation ou prise de rendez-vous",
-            "Pensé pour votre activité"
-          ]
-        }
-      ],
+      "formules": [],
       "options": [],
       "note": "",
       "promesse": "Un site à votre image, simple à trouver et agréable à parcourir.",
@@ -385,7 +452,62 @@
         "images/formules/pack-photo-site.jpg"
       ],
       "hero": "images/commerces/outils-miroir.jpg",
-      "appel": "images/commerces/barbier-portrait-miroir.jpg"
+      "appel": "images/commerces/barbier-portrait-miroir.jpg",
+      "recevez": [
+        {
+          "titre": "Adapté au téléphone",
+          "texte": "La plupart de vos clients vous cherchent sur leur téléphone."
+        },
+        {
+          "titre": "Bien présenté sur Google",
+          "texte": "Votre nom, votre métier et votre ville, au bon endroit."
+        },
+        {
+          "titre": "Vos horaires, votre adresse",
+          "texte": "Et un bouton pour appeler ou venir en un geste."
+        },
+        {
+          "titre": "À votre image",
+          "texte": "Vos couleurs, votre ambiance, vos vraies photos."
+        },
+        {
+          "titre": "Réservation possible",
+          "texte": "Prise de rendez-vous ou de table, si vous en avez besoin."
+        },
+        {
+          "titre": "Une maquette offerte",
+          "texte": "Vous voyez votre site avant de décider quoi que ce soit."
+        }
+      ],
+      "exemples": [
+        {
+          "titre": "Le salon de coiffure",
+          "texte": "Une page claire : les prestations, l'équipe, les horaires, et un bouton pour prendre rendez-vous.",
+          "points": [
+            "1 page",
+            "Prise de rendez-vous",
+            "Photos du salon et de l'équipe"
+          ]
+        },
+        {
+          "titre": "Le restaurant",
+          "texte": "La carte, l'ambiance de la salle, les horaires, la réservation d'une table et les avis Google.",
+          "points": [
+            "1 à 3 pages",
+            "Carte et réservation",
+            "Photos des plats et de la salle"
+          ]
+        },
+        {
+          "titre": "L'artisan ou la boutique",
+          "texte": "Vos réalisations ou vos produits mis en valeur, votre zone d'intervention et un formulaire de contact.",
+          "points": [
+            "Plusieurs pages",
+            "Réalisations ou produits",
+            "Formulaire de demande"
+          ]
+        }
+      ]
     }
   ],
   "faq": {
