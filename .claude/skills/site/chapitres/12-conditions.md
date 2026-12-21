@@ -2,6 +2,12 @@
 
 Source de vérité des règles fixées par Nicolas. Ajouter les nouvelles en haut, avec la date.
 
+**22 décembre 2026** (sur la maquette `labo/futur/`)
+- **Pas de galerie sur le site.** « Je préfère montrer quelques photos avec des textes, de façon présentable, plutôt qu'une galerie avec plein de photos. » Et **ne jamais mélanger commerce et privé**.
+- **Pas de description sous les photos** (le texte alternatif pour Google et les malvoyants reste, invisible).
+- **Accueil court** : le détail va sur la page dédiée au sujet, pour qu'elle ait quelque chose à dire. Une info = une seule place.
+- **Pas de barre de recherche** (« pas utile »).
+
 **21 décembre 2026**
 - **Nouveau design du site** : « futuriste plutôt que classique et comme tout le monde » ; **formes douces et rondes, il n'aime pas le côté « carré » des boutons** ; il « kiffe » le site du croissant (« doux, attirant, vraiment pensé pour le futur ») : un objet seul sur une page claire, qui se transforme au défilement. Penser **ordinateur, tablette et téléphone**. (Pour les galeries clients, le style Pixieset du 8 décembre reste en place tant qu'il ne demande pas de les accorder.)
 - On peut prendre des photos dans les **galeries clients** avec les liens qu'il donne (jamais son mot de passe) ; avant une mise en ligne, lui rappeler de vérifier l'accord des personnes ; effacer les noms lisibles.

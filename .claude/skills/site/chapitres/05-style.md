@@ -1,6 +1,6 @@
 # Le style : couleurs, polices, en-tête, menu
 
-*Mis à jour : 21 décembre 2026*
+*Mis à jour : 22 décembre 2026*
 
 ## Palette (« studio » : noir et blanc, jamais de blanc pur ni de noir pur)
 | | Jour | Nuit |
@@ -25,7 +25,18 @@ Demande de Nicolas : un site « futuriste plutôt que classique et comme tout le
 - **Formes** : tout ce qui se touche est une pastille (bouton = pastille + goutte) ; ouverture, formules et pied = grandes cartes arrondies posées dans la page (`--r-carte`, `--bord`) ; en-tête = pastille flottante dès qu'on défile ; sur téléphone, menu + « Réserver » dans une barre ronde en bas (le « socle »).
 - **Jour / nuit** : par défaut le site suit le **vrai soleil d'Ath** (`js/lumiere.js`, calcul sans service extérieur, exact à la minute) ; l'interrupteur force un mode (clé `futur-lumiere`).
 
-**Pages** : `index.html`, `travail.html` (planche qu'on zoome), `tarifs.html`, `formule.html?projet=mariage|seance|evenement|photos-commerce|site`, `moi.html`, `contact.html` (phrase à compléter ; **envoi simulé**). Toutes `noindex`. Textes et prix lus dans `content/*.json`, comme le vrai site. Pour tester : `?lumiere=jour|nuit`, `?pour=particuliers|commerces`.
+**Avis de Nicolas (22 décembre 2026)** : animations et textes OK ; il a demandé moins d'infos sur l'accueil, pas de descriptions sous les photos, pas de recherche, pas de galerie. D'où la règle : **une info = une seule place**.
+
+| Page | Son rôle, et rien d'autre |
+|---|---|
+| `index.html` | Donner envie et orienter, en 5 blocs : ouverture, 3 photos (`TRIO`), « Le déclic. », la phrase « Vous préparez un mariage, une séance photo ou un événement ? » (`PROJETS`, on touche un mot), portrait rond + Réserver. **Aucun prix.** |
+| `travail.html` | Une **présentation**, pas une galerie : 3 chapitres par univers, 2 photos et un texte chacun (`CHAPITRES` dans `js/travail.js`). Particulier et Commerce jamais mélangés. Pour en voir plus : Instagram. |
+| `tarifs.html` | Choisir : les projets avec « dès … € », ce qui est toujours compris, les questions. |
+| `formule.html?projet=mariage\|seance\|evenement\|photos-commerce\|site` | Tout le détail d'un projet : prix et durée, puis **Avant** (lumière de la date, ou liste des photos), **Pendant** (4 ou 5 photos en bande), **Après** (galerie et cœurs, ou formats), ce qu'on reçoit (`RECIT` dans `js/scenes.js`). |
+| `moi.html` | La personne, et le déclencheur à essayer. |
+| `contact.html` | La phrase à compléter (**envoi simulé**) ; la formule et la date choisies y arrivent déjà remplies. |
+
+Toutes `noindex`. Textes et prix lus dans `content/*.json`, comme le vrai site. Pour tester : `?lumiere=jour|nuit`, `?pour=particuliers|commerces`.
 
 **Moteurs**
 - `js/objectif.js` : vraie mise au point en direct sur une photo (carte de profondeur + ronds de lumière), aussi l'aspect « photo brute » et le tirage arrondi. `js/ouverture.js` : l'ouverture (le nom passe derrière les mariés, le point suit la souris ou le doigt).
@@ -34,7 +45,7 @@ Demande de Nicolas : un site « futuriste plutôt que classique et comme tout le
 - Préparer une photo : `outils/preparer-photo.py` (fabrique photo, profondeur, découpe, points de lumière ; modèles libres à télécharger, jamais publiés).
 - Replis prévus : sans carte graphique (photos fixes), « réduire les animations » (tout est posé), navigateur ancien.
 
-**Où sont les 10 transitions de la vidéo** : 1 interrupteur → jour/nuit ; 2 maintenir → déclencheur (Qui suis-je) ; 3 bouton aimanté → boutons Réserver ; 4 onglet glissant → Particulier/Commerce, formules, filtres ; 5 chargement qui passe le relais → Mon travail ; 6 bouton qui devient une barre → envoi du contact ; 7 menu qui sort de son bouton → téléphone ; 8 recherche qui s'ouvre → en-tête et menu ; 9 étiquette qui penche avec la vitesse → photos et bande du jour J ; 10 cœur liquide → galerie de démonstration.
+**Où sont les transitions de la vidéo** (8 sur 10 ; la recherche et le chargement de la galerie sont partis avec ces deux éléments) : interrupteur → jour/nuit ; maintenir → déclencheur (Qui suis-je) ; bouton aimanté → boutons Réserver ; onglet glissant → Particulier/Commerce, formules ; bouton qui devient une barre → envoi du contact ; menu qui sort de son bouton → téléphone ; étiquette qui penche avec la vitesse → photos et bande « Pendant » ; cœur liquide → galerie de démonstration.
 
 **À faire si Nicolas valide** : reprendre l'admin et `sections-renderer.js` (les constructeurs actuels ne connaissent pas ces mises en page), brancher le vrai envoi du contact, garder `<head>` / JSON-LD / version texte (chapitre 9), passer les photos de `labo/futur/photos/` dans `images/`, puis accorder « Vos shootings », les galeries et l'admin. **Avant la mise en ligne : Nicolas vérifie l'accord des personnes et des entreprises** visibles sur les photos prises dans les galeries clients (une séance d'automne : `feuille`, `saut` ; une journée sécurité en entreprise : `casques`, `casque`, où un nom a été effacé d'une étiquette).
 

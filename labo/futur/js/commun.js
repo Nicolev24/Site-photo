@@ -40,6 +40,9 @@
     return `<img src="${defaut}" srcset="${jeu}" sizes="${sizes}" alt="${F.h(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${position ? ` style="object-position:${position}"` : ""} onerror="this.onerror=null;this.removeAttribute('srcset');${src.startsWith("labo:") ? "" : `this.src='${RACINE}${src}'`}">`;
   };
 
+  /** Vraies tailles des photos : on réserve la bonne place avant qu'elles arrivent. */
+  let dims; F.dims = () => (dims ||= fetch("photos/dimensions.json").then((r) => r.json()).catch(() => ({})));
+
   /* ---------- Particulier / Commerce (même mémoire que le site) ---------- */
   const CLE_U = "site-photo-univers", norme = (v) => (/^commerce/.test(v || "") ? "commerces" : /^particulier/.test(v || "") ? "particuliers" : null);
   let univers = norme(new URLSearchParams(location.search).get("pour")); 
@@ -122,7 +125,7 @@
   /** Prépare tout ce qui apparaît dans un morceau de page. */
   F.reveler = (racine = document) => {
     F.$$(".point, .defile", racine).forEach(F.decouper);
-    F.$$(".point, .monte, .rideau", racine).forEach((e) => { if (!e.closest("[data-attend]")) oeil.observe(e); });
+    F.$$(".point, .monte, .rideau, .trio", racine).forEach((e) => { if (!e.closest("[data-attend]")) oeil.observe(e); });
     if (!CSS.supports("animation-timeline: view()")) F.$$(".defile", racine).forEach((e) => { e.classList.remove("defile"); e.classList.add("point"); oeil.observe(e); });
   };
   F.montrer = (racine) => F.$$(".point, .monte, .rideau", racine).concat(racine.matches?.(".point, .monte, .rideau") ? [racine] : []).forEach((e) => e.classList.add("net"));
@@ -197,41 +200,6 @@
     clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("bouge"); if (oui) { b.classList.add("plein"); navigator.vibrate?.(12); } }, F.calme ? 0 : oui ? 950 : 520); dire?.(F.$$('.coeur-liquide[aria-pressed="true"]', zone).length, b, oui);
   });
 
-  /* 8. La recherche qui s'ouvre : tout le site, sans serveur. */
-  let index = null;
-  const plat = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, " ");
-  async function preparerRecherche() {
-    if (index) return index;
-    const [t, c] = await Promise.all([F.lire("tarifs.json"), F.lire("contact.json")]);
-    index = [];
-    t.projets.forEach((p) => { const pr = p.formules.find((f) => !f.devis); index.push({ n: p.nom, d: p.pourqui, p: pr ? `dès ${pr.prix}` : "sur devis", u: `formule.html?projet=${p.id}`, m: `${p.pourqui} ${p.formules.map((f) => f.nom + " " + f.inclus.join(" ")).join(" ")} prix tarif ${p.univers} ${p.id === "mariage" ? "marier epouser ceremonie noces" : ""} ${p.id === "seance" ? "famille couple grossesse portrait shooting" : ""} ${p.id === "site" ? "internet vitrine web" : ""}` }); });
-    index.push({ n: "Mon travail", d: "Toutes les photos", u: "travail.html", m: "photos galerie portfolio images exemples" }, { n: "Qui suis-je", d: "Nicolas, photographe à Ath", u: "moi.html", m: "nicolas leveugle a propos" },
-      { n: "Réserver", d: "Réponse sous 48 h", u: "contact.html", m: "contact message date disponibilite rendez-vous mail" }, { n: "Espace client", d: "Vos photos, dans votre galerie privée", u: RACINE + "galerie/index.html", m: "galerie connexion mot de passe telecharger mes photos" },
-      { n: "WhatsApp", d: "M’écrire directement", u: c.whatsapp_url, m: "telephone appeler ecrire message" }, { n: "Instagram", d: c.instagram_handle, u: c.instagram_url, m: "insta reseau" });
-    ["particuliers", "commerces"].forEach((u) => t.faq[u].forEach((q) => index.push({ n: q.question, d: q.answer.length > 96 ? q.answer.slice(0, 94).replace(/\s\S*$/, "") + "…" : q.answer, u: `tarifs.html?pour=${u}#questions`, m: q.answer, faq: 1 })));
-    index.forEach((i) => (i.k = plat(i.n + " " + i.d + " " + i.m), i.kn = plat(i.n)));
-    return index;
-  }
-  const cherche = (id) => `<div class="cherche" data-cherche><div class="cherche-boite"><button type="button" aria-label="Chercher" aria-expanded="false"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.6" cy="7.6" r="5.4"/><path d="m11.700 11.700 4.800 4.800"/></svg></button><input type="search" id="${id}" placeholder="Que cherchez-vous ?" autocomplete="off" enterkeyhint="go" tabindex="-1" role="combobox" aria-expanded="false" aria-controls="${id}-r" aria-label="Que cherchez-vous ?"></div><div class="trouve" id="${id}-r" role="listbox" aria-label="Résultats"></div></div>`;
-  function activerRecherche(c) {
-    const b = F.$("button", c), i = F.$("input", c), r = F.$(".trouve", c); let sel = 0, res = [];
-    const ouvrir = (o) => { c.classList.toggle("ouvert", o); b.setAttribute("aria-expanded", String(o)); i.tabIndex = o ? 0 : -1; if (o) { preparerRecherche().then(chercher); i.focus({ preventScroll: true }); } else { i.value = ""; c.classList.remove("plein"); i.blur(); } };
-    const chercher = () => {
-      const m = plat(i.value).split(/\s+/).filter(Boolean);
-      if (!m.length || !index) { c.classList.remove("plein"); i.setAttribute("aria-expanded", "false"); return; }
-      res = index.map((x) => ({ x, s: m.every((q) => x.k.includes(q)) ? (m.every((q) => x.kn.includes(q)) ? 3 : 1) + (x.kn.startsWith(m[0]) ? 2 : 0) - (x.faq ? 1 : 0) : 0 })).filter((x) => x.s > 0).sort((a, z) => z.s - a.s).slice(0, 5).map((x) => x.x); sel = 0;
-      r.innerHTML = res.length ? res.map((x, k) => `<a href="${x.u}" role="option" id="${i.id}-${k}" aria-selected="${k === 0}" tabindex="-1"${/^http/.test(x.u) ? ' target="_blank" rel="noopener"' : ""}><b>${F.t(x.n)}</b>${x.p ? `<em>${F.t(x.p)}</em>` : ""}<small>${F.t(x.d)}</small></a>`).join("") : `<p>${F.t(`Rien pour « ${i.value} ». Écrivez-moi, je vous réponds sous 48 h.`)}</p>`;
-      c.classList.add("plein"); i.setAttribute("aria-expanded", "true"); i.setAttribute("aria-activedescendant", res.length ? `${i.id}-0` : "");
-    };
-    b.addEventListener("click", () => ouvrir(!c.classList.contains("ouvert"))); i.addEventListener("input", chercher);
-    i.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { e.stopPropagation(); ouvrir(false); b.focus(); } else if (e.key === "Enter") { e.preventDefault(); F.$$("a", r)[sel]?.click(); }
-      else if (/Arrow(Up|Down)/.test(e.key) && res.length) { e.preventDefault(); sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + res.length) % res.length; F.$$("a", r).forEach((a, k) => a.setAttribute("aria-selected", String(k === sel))); i.setAttribute("aria-activedescendant", `${i.id}-${sel}`); }
-    });
-    document.addEventListener("pointerdown", (e) => { if (c.classList.contains("ouvert") && !c.contains(e.target)) ouvrir(false); });
-    return ouvrir;
-  }
-
   /* ============================================================ EN-TÊTE, MENU, PIED */
   const LIENS = [["travail.html", "Mon travail", "Travail"], ["tarifs.html", "Tarifs", "Tarifs"], ["moi.html", "Qui suis-je", "Qui suis-je"], ["contact.html", "Contact", "Contact"], [RACINE + "galerie/index.html", "Espace client", "Espace client"]];
   const ici = location.pathname.split("/").pop() || "index.html";
@@ -250,19 +218,17 @@
       <a class="nom" href="index.html" translate="no">Nicolas Leveugle</a>
       <span class="jourdhui" title="La lumière à Ath, en ce moment">${F.aujourdhui()}</span>
       <nav aria-label="Pages">${LIENS.map(([h, , t]) => `<a href="${h}"${courant(h)}>${t}</a>`).join("")}<span class="sous" aria-hidden="true"></span></nav>
-      ${cherche("ch-haut")}${interrupteur()}${F.cta("Réserver", "contact.html")}
+      ${interrupteur()}${F.cta("Réserver", "contact.html")}
     </header>`);
     b.insertAdjacentHTML("beforeend", `<div class="fond-menu"></div><div class="socle${surPhoto ? " attend" : ""}">
       <div class="volet-menu" id="menu"><nav aria-label="Menu"><ul>${LIENS.map(([h, t], i) => `<li class="vm" style="--i:${LIENS.length - i}"><a href="${h}"${courant(h)}>${t}</a></li>`).join("")}</ul></nav>
-      <div class="volet-bas vm" style="--i:0">${cherche("ch-bas")}<span class="vb"><span class="jourdhui">${F.aujourdhui()}</span>${interrupteur()}</span></div></div>
+      <div class="volet-bas vm" style="--i:0"><span class="jourdhui">${F.aujourdhui()}</span>${interrupteur()}</div></div>
       <nav class="socle-barre" aria-label="Accès rapide"><button type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><span class="traits" aria-hidden="true"><i></i><i></i></span></button>${ici === "contact.html" ? `<a href="https://wa.me/message/QGBTDTZWFZ4YN1" target="_blank" rel="noopener"><span>WhatsApp</span>${FLECHE}</a>` : `<a href="contact.html"><span>Réserver</span>${FLECHE}</a>`}</nav></div>`);
 
     const tete = F.$(".tete"), socle = F.$(".socle"), bm = F.$(".socle-barre button"), fond = F.$(".fond-menu"), volet = F.$(".volet-menu"); volet.inert = true;
     const menu = (o) => { socle.classList.toggle("ouvert", o); fond.classList.toggle("vu", o); bm.setAttribute("aria-expanded", String(o)); bm.firstElementChild.textContent = o ? "Fermer" : "Menu"; volet.inert = !o; };
     bm.addEventListener("click", () => menu(!socle.classList.contains("ouvert"))); fond.addEventListener("click", () => menu(false));
     addEventListener("keydown", (e) => { if (e.key === "Escape" && socle.classList.contains("ouvert")) { menu(false); bm.focus(); } });
-    const [ouvrirH] = F.$$("[data-cherche]").map(activerRecherche);
-    addEventListener("keydown", (e) => { if (((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) && !F.tel()) { e.preventDefault(); tete.classList.remove("haut"); ouvrirH(true); } });
     setInterval(() => F.$$(".jourdhui").forEach((j) => (j.innerHTML = F.aujourdhui())), 30000);
 
     // tant que « Réserver » est caché (ouverture), le menu occupe sa place jusqu'au bord

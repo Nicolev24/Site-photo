@@ -8,30 +8,26 @@
 .fin-page { padding-block: var(--pas); row-gap: 28px; align-items: end; } .fin-page .t-l { grid-column: 1 / span 8; } .fin-page > div { grid-column: 9 / -1; justify-self: end; }
 .t-l.point { overflow-wrap: anywhere; }
 
-/* ---------- Mon travail : la planche ---------- */
-.reglages { position: sticky; top: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px var(--marge); background: var(--fond); transition: top .5s var(--sortie); }
-@media (min-width: 900px) { .tete:not(.haut) ~ main .reglages { top: 60px; } }
-.reglages > #filtres { max-width: 100%; overflow-x: auto; scrollbar-width: none; } .reglages > #filtres::-webkit-scrollbar { display: none; }
-.zoom { display: flex; align-items: center; gap: 6px; flex: none; }
-.zoom button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; } .zoom button:hover { background: color-mix(in srgb, var(--encre) 9%, transparent); } .zoom svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.7; fill: none; }
-.zoom input { -webkit-appearance: none; appearance: none; width: clamp(120px, 14vw, 220px); height: 44px; background: linear-gradient(var(--trait), var(--trait)) 50% 50% / 100% 4px no-repeat; cursor: ew-resize; }
-.zoom input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--encre); transition: transform .4s var(--ressort-vif); } .zoom input:active::-webkit-slider-thumb { transform: scale(1.25, .85); }
-.zoom input::-moz-range-thumb { width: 24px; height: 24px; background: var(--encre); border: 0; border-radius: 50%; }
-.planche-contact { position: relative; margin: 8px var(--marge) 0; touch-action: pan-y; }
-.tuile { position: absolute; left: 0; top: 0; border-radius: clamp(6px, .8vw, 12px); overflow: hidden; background: var(--fond-2); transform-origin: 0 0; cursor: zoom-in; }
-.tuile img { width: 100%; height: 100%; object-fit: cover; }
-/* 5. Le chargement passe le relais : la lumière balaie la case, la photo est derrière */
-.tuile::after { content: ""; position: absolute; inset: 0 -60% 0 0; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--fond-2) 82%, #fff) 34%, var(--fond-2) 62%); transform: translate3d(-34%, 0, 0); animation: attend 1.5s ease-in-out infinite; }
-@keyframes attend { 50% { transform: translate3d(-26%, 0, 0); } }
-.tuile.la::after { animation: relais .95s var(--sortie) both; }
-@keyframes relais { to { transform: translate3d(105%, 0, 0); } }
-.tuile.sortie { opacity: 0; pointer-events: none; }
-.loupe { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--encre); overflow: hidden; }
-.loupe::backdrop { background: var(--fond); opacity: 0; transition: opacity .35s; } .loupe.vue::backdrop { opacity: 1; }
-.loupe-scene { position: absolute; inset: 20px var(--marge) 82px; touch-action: none; } .loupe-scene img { border-radius: var(--r-photo); position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; }
-.loupe-bas { position: absolute; left: var(--marge); right: var(--marge); bottom: 14px; height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 16px; opacity: 0; transition: opacity .3s; } .loupe.vue .loupe-bas { opacity: 1; }
-.loupe-bas p { font-size: .9375rem; line-height: 1.3; letter-spacing: -.012em; } .loupe-bas div { display: flex; gap: 6px; flex: none; }
-.loupe-bas button { border-radius: 50%; width: 54px; height: 54px; display: grid; place-items: center; background: var(--encre); color: var(--fond); } .loupe-bas svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+/* ---------- Mon travail : des chapitres, deux photos et un texte ---------- */
+.t-tete { padding-top: clamp(116px, 12vw, 190px); padding-bottom: clamp(56px, 7vw, 120px); row-gap: clamp(22px, 2.4vw, 36px); align-items: end; }
+.t-tete h1 { grid-column: 1 / span 11; font-size: clamp(2.9rem, 7.7vw, 7.8rem); } .t-tete .corps { grid-column: 1 / span 6; max-width: 27em; } .t-tete > :last-child { grid-column: 9 / -1; justify-self: end; }
+.chapitre { padding-bottom: clamp(96px, 11vw, 180px); align-items: center; row-gap: 34px; }
+.chapitre .images { grid-column: 1 / span 6; position: relative; padding: 0 13% 11% 0; }
+.chapitre figure > div { overflow: hidden; border-radius: var(--r-bloc); aspect-ratio: 4 / 5; background: var(--fond-2); } .chapitre img { width: 100%; height: 100%; object-fit: cover; }
+.chapitre .petite { position: absolute; right: 0; bottom: 0; width: 45%; } .chapitre .petite > div { box-shadow: 0 0 0 clamp(6px, .75vw, 11px) var(--fond), 0 34px 60px rgba(0, 0, 0, .2); }
+.chapitre .texte { grid-column: 8 / -1; } .chapitre .num { font-weight: 500; letter-spacing: -.015em; color: var(--doux); margin-bottom: 1em; } .chapitre .t-l { font-size: clamp(2.3rem, 4.5vw, 4.5rem); margin-bottom: .42em; } .chapitre .corps { max-width: 23em; } .chapitre .lien { margin-top: clamp(22px, 2.4vw, 36px); }
+.suite-travail { display: grid; gap: 14px; justify-items: end; }
+@media (min-width: 900px) {
+  .chapitre:nth-child(even) .images { grid-column: 7 / -1; padding: 0 0 11% 13%; } .chapitre:nth-child(even) .petite { right: auto; left: 0; } .chapitre:nth-child(even) .texte { grid-column: 1 / span 5; grid-row: 1; }
+}
+/* La grande photo respire dans son cadre, la petite se pose par-dessus : à la vitesse du doigt */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .chapitre .grande img { animation: respire linear both; animation-timeline: view(); } @keyframes respire { from { transform: translate3d(0, -4%, 0) scale(1.13); } to { transform: translate3d(0, 4%, 0) scale(1.13); } }
+    .chapitre .petite { animation: se-pose linear both; animation-timeline: view(); animation-range: entry 0% cover 52%; } @keyframes se-pose { from { transform: translate3d(0, 34%, 0) rotate(var(--a, 7deg)); } to { transform: none; } }
+    .chapitre:nth-child(even) .petite { --a: -7deg; }
+  }
+}
 
 /* ---------- Tarifs : un projet par ligne, le mot zoome ---------- */
 .lignes { border-bottom: 1px solid var(--trait); }
@@ -98,7 +94,9 @@
 /* ============================================================ TABLETTE ET TÉLÉPHONE */
 @media (max-width: 899px) {
   .debut-page { padding-top: 104px; } .debut-page .t-xl, .debut-page > :nth-child(2) { grid-column: 1 / -1; justify-self: start; }
-  .fin-page .t-l, .fin-page > div { grid-column: 1 / -1; justify-self: start; }
+  .fin-page .t-l, .fin-page > div { grid-column: 1 / -1; justify-self: start; } .suite-travail { justify-items: start; }
+  .t-tete { padding-top: 104px; padding-bottom: 44px; } .t-tete h1, .t-tete .corps, .t-tete > :last-child { grid-column: 1 / -1; justify-self: start; }
+  .chapitre { padding-bottom: 92px; } .chapitre .images, .chapitre .texte { grid-column: 1 / -1; } .chapitre .images { padding: 0 0 19% 0; margin-inline: -8px; } .chapitre .petite { right: 8px; width: 50%; } .chapitre:nth-child(even) .petite { right: auto; left: 8px; }
   .recevez ul { grid-template-columns: 1fr 1fr; } .parcours ol { grid-template-columns: 1fr 1fr; } .quelques .rideau { grid-column: span 6; } .quelques .rideau:nth-child(2n) { margin-bottom: 0; }
   .questions > h2, .questions > div { grid-column: 1 / -1; position: static; }
   .montant, .compris { grid-column: 1 / -1; } .phrase, .directs { grid-column: 1 / -1; } .directs { grid-template-columns: 1fr 1fr; }
@@ -107,8 +105,6 @@
 }
 @media (max-width: 599px) {
   .debut-page { padding-bottom: 26px; } #univers, #univers .onglets, .duree .onglets { width: 100%; } .duree .onglets > button, .duree .onglets .copie span { padding: 0 6px; font-size: .875rem; }
-  .reglages { padding-block: 6px; } .zoom input { display: none; } .zoom { gap: 0; }
-  .planche-contact { margin-inline: 0; }
   .ligne { padding-block: 0 24px; border: 0; grid-template-columns: minmax(0, 1fr) auto; } .ligne .rideau { display: block; grid-column: 1 / -1; aspect-ratio: 16 / 10; margin: 0 -8px 14px; border-radius: var(--r-bloc); }
   .ligne h2 { font-size: clamp(2.3rem, 10.6vw, 3rem); } .lignes { border: 0; }
   .f-tete { height: 78svh; } .f-tete .corps, .f-tete .des { grid-column: 1 / -1; justify-self: start; } .f-tete .grille { bottom: 26px; } .f-tete::after { background: linear-gradient(rgba(10, 8, 8, .46), rgba(10, 8, 8, 0) 26%, rgba(10, 8, 8, 0) 40%, rgba(10, 8, 8, .84)); }

@@ -1,22 +1,24 @@
 /* ============================================================
-   LES QUATRE TEMPS — de la première idée aux photos.
-   1. Tout se prépare  : la lumière de votre date (ou la liste des photos)
-   2. Le jour J        : la bande de photos, qui penche avec la vitesse
-   3. Le déclic        : la photo se fait au défilement (lumière, détail, instant, couleurs)
-   4. Rien qu'à vous   : la galerie et ses coups de cœur (ou les formats)
+   LES SCÈNES
+   Accueil            : Le déclic, la photo se fait au défilement.
+   Page d'un projet   : le récit en trois temps
+     Avant   : la lumière de votre date (ou la liste des photos, pour un commerce)
+     Pendant : quelques photos en bande, qui penche avec la vitesse
+     Après   : votre galerie et ses coups de cœur (ou les formats, pour un commerce)
+   Règle : une info n'a qu'une seule place sur le site.
    ============================================================ */
 (function () {
   "use strict";
   const F = window.F, { $, $$, borne, mix, c } = F, S = window.Lumiere;
   let nettoyer = [];
 
-  /* ---------- 1. La lumière de votre date ---------- */
-  function lumiereDate(t) {
+  /* ---------- Avant : la lumière de votre date ---------- */
+  function lumiereDate(texte, vers, fin) {
     const an = S.parties(Date.now()).a + (S.parties(Date.now()).m >= 6 ? 1 : 0);
     let j = 8; while (new Date(Date.UTC(an, 5, j, 12)).getUTCDay() !== 6) j++;       // un samedi de juin
     const defaut = `${an}-06-${String(j).padStart(2, "0")}`, p = S.parties(Date.now()), auj = `${p.a}-${String(p.m).padStart(2, "0")}-${String(p.j).padStart(2, "0")}`;
     const s = document.createElement("section"); s.className = "temps date-lumiere grille"; s.id = "preparer";
-    s.innerHTML = `<div class="intro"><p class="num">1/4</p><h2 class="t-xl point">Tout se prépare.</h2><p class="corps monte">${F.t(t["1"])} La plus belle lumière du jour dure une heure : choisissez votre date, je vous dis laquelle.</p></div>
+    s.innerHTML = `<div class="intro"><p class="num">Avant</p><h2 class="t-xl point">Tout se prépare.</h2><p class="corps monte">${F.t(texte)} La plus belle lumière du jour dure une heure : choisissez votre date, je vous dis laquelle.</p></div>
       <div class="choix-date monte"><label for="date">Votre date</label><input type="date" id="date" value="${defaut}" min="${auj}"></div>
       <div class="ciel"><div class="couche noire"></div><div class="couche bleue"></div><div class="couche doree"></div><div class="couche jour"></div>
         <svg preserveAspectRatio="none" aria-hidden="true"><path class="arc"/><path class="arc-dore m"/><path class="arc-dore s"/><path class="horizon"/></svg>
@@ -42,39 +44,36 @@
       $(".horizon", s).setAttribute("d", `M0 ${yDe(-0.833)}H${L}`);
       const lv = xDe(jour.lever), dd = xDe(jour.doreeDebut), co = xDe(jour.coucher), et = L < 700;
       rep.innerHTML = `<span style="left:${Math.max(lv, et ? 36 : 62)}px">${et ? "" : "lever "}${S.heure(jour.lever)}</span>${co - dd > (et ? 52 : 150) ? `<span style="left:${dd}px">${et ? "" : "doré dès "}${S.heure(jour.doreeDebut)}</span>` : ""}<span style="left:${Math.min(co, L - (et ? 38 : 74))}px">${et ? "" : "coucher "}${S.heure(jour.coucher)}</span>`;
-      $("#phrase-lumiere", s).textContent = F.fr(`${S.date(n).replace(/^./, (x) => x.toUpperCase())} : lumière dorée de ${S.heure(jour.doreeDebut)} à ${S.heure(jour.coucher)}. Le meilleur moment pour vos photos de couple.`);
-      lien.href = `contact.html?date=${champ.value}`;
+      $("#phrase-lumiere", s).textContent = F.fr(`${S.date(n).replace(/^./, (x) => x.toUpperCase())} : lumière dorée de ${S.heure(jour.doreeDebut)} à ${S.heure(jour.coucher)}. ${fin}`);
+      lien.href = vers(champ.value);
       const but = mix(jour.doreeDebut, jour.coucher, 0.42); stop(); if (anime) { const de = ms && Math.abs(ms - but) < 864e5 ? ms : jour.midi - 2 * 3600000; stop = F.anime({ duree: 1700, courbe: c.expo, maj: (v) => poser(mix(de, but, v)) }); } else poser(but);
     }
     const glisser = (e) => { stop(); const r = ciel.getBoundingClientRect(); poser(tDe(borne(e.clientX - r.left, 0, L))); };
     let tient = false; ciel.addEventListener("pointerdown", (e) => { tient = true; ciel.setPointerCapture(e.pointerId); glisser(e); }); ciel.addEventListener("pointermove", (e) => tient && glisser(e)); ["pointerup", "pointercancel"].forEach((t) => ciel.addEventListener(t, () => (tient = false)));
     sol.addEventListener("keydown", (e) => { const k = { ArrowRight: 10, ArrowUp: 10, ArrowLeft: -10, ArrowDown: -10 }[e.key]; if (k) { e.preventDefault(); stop(); poser(borne(ms + k * 60000, base + DEB * 3600000, base + FIN * 3600000)); } });
-    champ.addEventListener("change", () => champ.value && tracer(true));
+    champ.addEventListener("change", () => champ.value && tracer(true)); lien.addEventListener("click", () => (lien.href = vers(champ.value)));   // la formule choisie a pu changer entre-temps
     let vu = false; const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting) && !vu) { vu = true; tracer(true); } }, { threshold: 0.3 }); io.observe(ciel);
     const ro = new ResizeObserver(() => ciel.clientWidth !== L && tracer(false)); ro.observe(ciel); nettoyer.push(() => { io.disconnect(); ro.disconnect(); stop(); });
     return s;
   }
 
-  /* ---------- 1 bis. La liste des photos (commerces) ---------- */
-  function listePhotos(t) {
+  /* ---------- Avant : la liste des photos (commerces) ---------- */
+  function listePhotos(texte) {
     const L = [["La vitrine", "Ce qu'on voit en passant"], ["L'équipe", "Des visages, des prénoms"], ["Les produits", "Nets, bien éclairés"], ["Le geste", "Votre métier, sur le vif"], ["L'ambiance", "Le lieu, la lumière, les détails"], ["Les clients", "Avec leur accord"]];
     const s = document.createElement("section"); s.className = "temps date-lumiere grille"; s.id = "preparer";
-    s.innerHTML = `<div class="intro"><p class="num">1/4</p><h2 class="t-xl point">Tout se prépare.</h2><p class="corps monte">${F.t(t["1"])} Touchez ce dont vous avez besoin.</p></div>
+    s.innerHTML = `<div class="intro"><p class="num">Avant</p><h2 class="t-xl point">Tout se prépare.</h2><p class="corps monte">${F.t(texte)} Touchez ce dont vous avez besoin.</p></div>
       <div class="liste-photos monte">${L.map(([n, d], i) => `<label><input type="checkbox" value="${F.h(n)}"${i < 2 ? " checked" : ""}><b>${F.t(n)}</b><small>${F.t(d)}</small></label>`).join("")}</div>
       <div class="resultat"><p class="t-m" aria-live="polite"></p></div><a class="cta" href="contact.html"><span class="cta-t"><i>Envoyer ma liste</i></span><span class="cta-f">${F.fleche}${F.fleche}</span></a>`;
     const maj = () => { const v = $$("input:checked", s).map((i) => i.value); $(".resultat p", s).textContent = F.fr(v.length ? `Votre liste : ${v.map((x) => x.replace(/^./, (l) => l.toLowerCase())).join(", ")}.` : "Votre liste est vide, on la fera ensemble."); $(".cta", s).href = "contact.html?pour=commerces" + (v.length ? "&liste=" + encodeURIComponent(v.join(", ")) : ""); };
     s.addEventListener("change", maj); maj(); return s;
   }
 
-  /* ---------- 2. Le jour J ---------- */
-  const BANDES = {
-    particuliers: [["mariages/preparatifs-boutons-manchette", "Les préparatifs", "Le marié ajuste ses boutons de manchette"], ["mariages/preparatifs-temoins", "Les témoins", "Les témoins aident le marié à s'habiller"], ["mariages/baiser-renverse", "La cérémonie", "Le marié renverse la mariée pour un baiser"], ["mariages/baiser-invites", "La sortie", "Baiser des mariés à la sortie, entourés des invités"], ["mariages/baiser-cortege", "Le cortège", "Baiser des mariés pendant que le cortège passe"], ["mariages/bouquets-leves", "Le vin d'honneur", "Les témoins lèvent leurs bouquets"], ["mariages/maries-course-jardin", "Rien que vous deux", "Les mariés courent dans un jardin"], ["mariages/premiere-danse-tournoiement", "La première danse", "La mariée tourne pendant la première danse"]],
-    commerces: [["commerces/salon-vue-ensemble", "Le lieu", "Vue d'ensemble du salon de barbier"], ["commerces/barbier-sourire-client", "L'accueil", "Le barbier sourit à son client"], ["commerces/coupe-ciseaux", "Le geste", "Coupe aux ciseaux, en gros plan"], ["commerces/outils-miroir", "Les outils", "Les outils du barbier devant un miroir doré"], ["commerces/serviette-chaude", "Le soin", "Le barbier pose une serviette chaude"], ["portfolio/entreprises/img2", "Le chantier", "Réunion sur un chantier"], ["commerces/salon-trophees", "Le détail", "Figurines et trophée sur une étagère"]],
-  };
-  function jourJ(t) {
+  /* ---------- Pendant : quelques photos, en bande ---------- */
+  const ratio = (dims, src) => { const [l, h] = dims[src.split("|")[0]] || [4, 5]; return (l / h).toFixed(4); };
+  function bande(titre, texte, photos, dims) {
     const s = document.createElement("section"); s.className = "temps jourj"; s.id = "jourj";
-    s.innerHTML = `<div class="grille"><div class="intro"><p class="num">2/4</p><h2 class="t-xl point">${F.t(t.titre2)}</h2><p class="corps monte">${F.t(t["2"])}</p></div></div>
-      <div class="bande" tabindex="0" role="group" aria-label="Photos, à faire glisser">${BANDES[F.univers()].map(([p, l, a]) => `<figure>${F.image(`images/${p}.jpg`, a, { sizes: "(max-width: 899px) 90vw, 50vw" })}<figcaption>${F.t(l)}</figcaption></figure>`).join("")}</div><div class="regle" aria-hidden="true"><i></i></div>`;
+    s.innerHTML = `<div class="grille"><div class="intro"><p class="num">Pendant</p><h2 class="t-xl point">${F.t(titre)}</h2><p class="corps monte">${F.t(texte)}</p></div></div>
+      <div class="bande" tabindex="0" role="group" aria-label="Photos, à faire glisser">${photos.map(([p, a]) => `<figure style="--r:${ratio(dims, p)}">${F.image(p, a, { sizes: "(max-width: 899px) 90vw, 50vw" })}</figure>`).join("")}</div><div class="regle" aria-hidden="true"><i></i></div>`;
     const b = $(".bande", s), i = $(".regle i", s); let av = 0, at = 0;
     const incline = new F.Ressort((x) => b.style.setProperty("--penche", x.toFixed(2) + "deg"), { raideur: 120, frein: 13, precision: 0.02 });
     const suivre = () => { const n = performance.now(), dt = Math.max(8, n - at), v = (b.scrollLeft - av) / dt; av = b.scrollLeft; at = n; i.style.transform = `translate3d(${(b.scrollLeft / Math.max(1, b.scrollWidth - b.clientWidth)) * ((i.parentElement.clientWidth || 72) - 72)}px, 0, 0)`; if (!F.calme) { incline.vers(borne(v * -2.6, -5.5, 5.5)); clearTimeout(b._t); b._t = setTimeout(() => incline.vers(0), 70); } };
@@ -88,7 +87,7 @@
     return s;
   }
 
-  /* ---------- 3. Le déclic : la photo se fait sous vos yeux ----------
+  /* ---------- Le déclic (accueil) : la photo se fait sous vos yeux ----------
      Au défilement, à la vitesse du doigt : de la lumière floue, puis un détail net qui flotte,
      puis l'instant s'ouvre derrière lui, et les couleurs montent. */
   const FAIRE = {
@@ -107,7 +106,7 @@
     const q = FAIRE[F.univers()], mots = q.mots(t), R = 1.5, s = document.createElement("section"); s.className = "faire"; s.id = "declic";
     s.innerHTML = `<div class="faire-scene"><canvas class="toile" role="img" aria-label="${F.h(q.alt)}"></canvas>
       <div class="af" aria-hidden="true"><svg viewBox="0 0 90 90"><path/></svg></div>
-      <div class="faire-dit"><p class="num">3/4</p><h2 class="t-xl point">Le déclic.</h2></div>
+      <div class="faire-dit"><h2 class="t-xl point">Le déclic.</h2></div>
       <div class="faire-mots"><div class="etapes" aria-hidden="true">${mots.map(() => "<i></i>").join("")}</div>${mots.map((m) => `<p class="t-m">${F.t(m)}</p>`).join("")}</div></div>`;
     const sc = $(".faire-scene", s), toile = $(".toile", s), af = $(".af", s), ps = $$(".faire-mots p", s), es = $$(".etapes i", s);
     const part = (x, a, b) => borne((x - a) / (b - a)), doux = (x) => x * x * (3 - 2 * x), V = window.Volante;
@@ -182,43 +181,69 @@
     return s;
   }
 
-  /* ---------- 4. Votre galerie ---------- */
-  function galerie(t) {
-    const G = [[["portfolio/couples/img4", 1199 / 1800], ["mariages/maries-chien", 2576 / 1717]], [["mariages/maries-ponton-noir-et-blanc", 1923 / 2401], ["mariages/premiere-danse-enlaces", 1819 / 2273]]];
+  /* ---------- Après : votre galerie, et ce que vous recevez ---------- */
+  const details = (p, n) => `<ul class="details">${n.map((i) => p.recevez[i]).map((r, i) => `<li class="monte" style="--retard:${i * 90}ms"><p class="t-m">${F.t(r.titre)}</p><p>${F.t(r.texte)}</p></li>`).join("")}</ul>`;
+  function galerie(t, colonnes, recu, dims) {
     const s = document.createElement("section"); s.className = "temps galerie-demo grille"; s.id = "galerie"; let n = 0;
-    s.innerHTML = `<div class="intro"><p class="num">4/4</p><h2 class="t-xl point">${F.t(t.titre4)}</h2><p class="corps monte">${F.t(t["4"])} Essayez : touchez un cœur.</p><p class="compte" aria-live="polite"><b>0</b><span>coup de cœur</span></p></div>
-      <div class="planche">${G.map((col) => `<div class="col">${col.map(([p, r]) => `<div class="vignette rideau" style="aspect-ratio:${r}">${F.image(`images/${p}.jpg`, "", { sizes: "(max-width: 899px) 50vw, 25vw" })}${F.coeur(++n)}</div>`).join("")}</div>`).join("")}</div>`;
+    s.innerHTML = `<div class="intro"><p class="num">Après</p><h2 class="t-xl point">${F.t(t.titre4)}</h2><p class="corps monte">${F.t(t["4"])} Essayez : touchez un cœur.</p><p class="compte" aria-live="polite"><b>0</b><span>coup de cœur</span></p></div>
+      <div class="planche">${colonnes.map((col) => `<div class="col">${col.map((p) => `<div class="vignette rideau" style="aspect-ratio:${ratio(dims, p)}">${F.image(p, "", { sizes: "(max-width: 899px) 50vw, 25vw" })}${F.coeur(++n)}</div>`).join("")}</div>`).join("")}</div>${recu}`;
     const b = $(".compte b", s), l = $(".compte span", s); F.surCoeur($(".planche", s), (k) => { b.textContent = k; l.textContent = k > 1 ? "coups de cœur" : "coup de cœur"; if (!F.calme) b.animate([{ transform: "translateY(.28em)", filter: "blur(6px)", opacity: 0.2 }, { transform: "none", filter: "blur(0)", opacity: 1 }], { duration: 420, easing: "cubic-bezier(.16,1,.3,1)" }); });
     return s;
   }
 
-  /* ---------- 4 bis. Prêtes à servir : une photo, quatre formats ---------- */
-  function formats(t) {
+  /* ---------- Après (commerces) : une photo, quatre formats ---------- */
+  function formats(t, recu) {
     const FO = [{ v: "google", t: "Google", r: 4 / 3 }, { v: "insta", t: "Instagram", r: 4 / 5 }, { v: "site", t: "Votre site", r: 16 / 9 }, { v: "affiche", t: "Affiche", r: 1 / 1.414 }];
     const s = document.createElement("section"); s.className = "temps galerie-demo grille"; s.id = "galerie";
-    s.innerHTML = `<div class="intro"><p class="num">4/4</p><h2 class="t-xl point">${F.t(t.titre4)}</h2><p class="corps monte">${F.t(t["4"])}</p></div><div class="formats"><div class="formats-scene"><div class="formats-cadre">${F.image("images/commerces/salon-vue-ensemble.jpg", "Le salon de barbier, recadré selon le support", { sizes: "(max-width: 899px) 92vw, 46vw" })}</div></div><div></div></div>`;
+    s.innerHTML = `<div class="intro"><p class="num">Après</p><h2 class="t-xl point">${F.t(t.titre4)}</h2><p class="corps monte">${F.t(t["4"])}</p></div><div class="formats"><div class="formats-scene"><div class="formats-cadre">${F.image("images/commerces/salon-vue-ensemble.jpg", "Le salon de barbier, recadré selon le support", { sizes: "(max-width: 899px) 92vw, 46vw" })}</div></div><div></div></div>${recu}`;
     const sc = $(".formats-scene", s), cd = $(".formats-cadre", s); let r = FO[0].r;
     const poser = () => { const L = sc.clientWidth * 0.84, H = sc.clientHeight * 0.84, w = Math.min(L, H * r); cd.style.setProperty("--l", w + "px"); cd.style.setProperty("--h", w / r + "px"); };
     F.onglets($(".formats > div:last-child", s), FO, "google", (v) => { r = FO.find((f) => f.v === v).r; poser(); }); const ro = new ResizeObserver(poser); ro.observe(sc); nettoyer.push(() => ro.disconnect()); return s;
   }
 
-  F.scenes = async (z) => {
-    nettoyer.forEach((f) => f()); nettoyer = [];
-    const d = await F.lire("accueil.json"), u = F.univers(), t = d.textes[u];
-    z.replaceChildren(u === "commerces" ? listePhotos(t) : lumiereDate(t), jourJ(t), photoSeFait(t), u === "commerces" ? formats(t) : galerie(t));
-    F.reveler(z); $$(".cta", z).forEach(F.magnetique); F.tons?.();
+  /* ---------- Ce que montre chaque projet : peu de photos, bien choisies ---------- */
+  const RECIT = {
+    mariage: {
+      avant: "lumiere", fin: "Le meilleur moment pour vos photos de couple.",
+      photos: [["images/mariages/preparatifs-boutons-manchette.jpg", "Le marié ajuste ses boutons de manchette devant ses témoins"], ["images/mariages/baiser-renverse.jpg", "Le marié renverse la mariée pour un baiser à la fin de la cérémonie"], ["images/mariages/baiser-cortege.jpg", "Baiser des mariés pendant que le cortège passe devant eux"], ["images/mariages/maries-course-jardin.jpg", "Les mariés courent dans un jardin, la robe de la mariée au vent"], ["images/mariages/premiere-danse-tournoiement.jpg", "La mariée tourne pendant la première danse, devant les invités"]],
+      galerie: [["images/portfolio/couples/img4.jpg", "images/mariages/maries-chien.jpg"], ["images/mariages/maries-ponton-noir-et-blanc.jpg", "images/mariages/premiere-danse-enlaces.jpg"]], recu: [3, 2, 4],
+    },
+    seance: {
+      avant: "lumiere", fin: "Le meilleur moment pour votre séance.", titre: "Un moment sans pression.", texte: "Je vous guide, on rit, les photos viennent toutes seules.",
+      photos: [["images/portfolio/portraits/img3.jpg", "Deux amies assises sur un muret de briques"], ["labo:feuille-petit|800", "Une feuille d'érable tenue devant le visage, en lumière d'automne"], ["images/portfolio/portraits/img1.jpg", "Un jeune homme assis devant sa voiture bleue, dans un sous-bois"], ["images/portfolio/portraits/img4.jpg", "Portrait d'un homme en manteau, dans l'ombre"]],
+      galerie: [["images/portfolio/portraits/img3.jpg", "images/portfolio/portraits/img2.jpg"], ["labo:saut|800|1400", "images/portfolio/portraits/img1.jpg"]], recu: [3, 2, 4],
+    },
+    evenement: {
+      titre: "Discret, au bon moment.", texte: "Je capte l'ambiance sans déranger vos invités.",
+      photos: [["images/mariages/premiere-danse-etincelles.jpg", "Première danse entre deux fontaines d'étincelles"], ["images/mariages/sortie-confettis.jpg", "Sortie sous les confettis, au milieu des invités"], ["images/portfolio/evenements/img2.jpg", "Un cortège d'invités avance en riant"], ["images/portfolio/evenements/img3.jpg", "Une danse au milieu des invités"]],
+      galerie: [["images/mariages/bouquets-leves.jpg", "images/mariages/gateau-lumiere.jpg"], ["images/mariages/selfie-temoins.jpg", "images/mariages/premiere-danse-tournoiement.jpg"]], recu: [3, 1, 4],
+    },
+    "photos-commerce": {
+      avant: "liste",
+      photos: [["images/commerces/barbier-sourire-client.jpg", "Le barbier sourit en taillant la barbe d'un client"], ["images/commerces/coupe-ciseaux.jpg", "Coupe aux ciseaux, en gros plan"], ["images/portfolio/entreprises/img3.jpg", "Manutention d'un bloc de béton en entrepôt"], ["images/commerces/outils-miroir.jpg", "Les outils du barbier devant un miroir"], ["images/commerces/serviette-chaude.jpg", "Le barbier pose une serviette chaude sur un client"]], recu: [2, 4, 5],
+    },
+  };
+  const vider = () => { nettoyer.forEach((f) => f()); nettoyer = []; };
+  const montrerScenes = (z, l) => { z.replaceChildren(...l); F.reveler(z); $$(".cta", z).forEach(F.magnetique); F.tons?.(); };
+
+  /** Accueil : la scène du déclic, et rien d'autre. */
+  F.declic = async (z) => { const d = await F.lire("accueil.json"); vider(); montrerScenes(z, [photoSeFait(d.textes[F.univers()])]); };
+  /** Page d'un projet : avant, pendant, après. vers(date) : l'adresse du formulaire, avec la formule choisie. */
+  F.recit = async (z, p, vers) => {
+    const q = RECIT[p.id]; if (!q) return; const [d, dims] = await Promise.all([F.lire("accueil.json"), F.dims()]), t = d.textes[p.univers], recu = details(p, q.recu); vider();
+    montrerScenes(z, [q.avant === "liste" ? listePhotos(t["1"]) : q.avant ? lumiereDate(t["1"], vers, q.fin) : null, bande(q.titre || t.titre2, q.texte || t["2"], q.photos, dims), p.univers === "commerces" ? formats(t, recu) : galerie(t, q.galerie, recu, dims)].filter(Boolean));
   };
 
-  /* ---------- À vous : le cadre cherche quelqu'un, et trouve le bouton ---------- */
+  /* ---------- À vous : le cadre cherche, trouve Nicolas, puis le bouton ---------- */
   F.fin = (s) => {
-    const af = $(".af", s), b = $(".cta", s); if (F.calme) return; af.style.opacity = 1; let ici = false, id, tenu = false, l = 120, h = 120;
+    const af = $(".af", s), b = $(".cta", s), qui = $(".portrait-rond", s); if (F.calme) return; af.style.opacity = 1; let ici = false, id, vert, tenu = false, l = 120, h = 120;
     const pose = () => { af.style.transform = `translate3d(${x.x}px, ${y.x}px, 0)`; }, x = new F.Ressort(pose, { raideur: 55, frein: 12, precision: 0.1 }), y = new F.Ressort(pose, { raideur: 55, frein: 12, precision: 0.1 });
     const taille = (w, k) => { l = w; h = k; af.style.width = w + "px"; af.style.height = k + "px"; af.style.margin = `${-k / 2}px 0 0 ${-w / 2}px`; $("svg", af).setAttribute("viewBox", `0 0 ${w} ${k}`); const r = Math.min(k / 2.05, w > k * 1.6 ? k / 2.05 : 22), e = r + 6, m = Math.min(e, k / 2 - 3); $("path", af).setAttribute("d", `M0 ${m}V${r}A${r} ${r} 0 0 1 ${r} 0H${e}M${w - e} 0H${w - r}A${r} ${r} 0 0 1 ${w} ${r}V${m}M${w} ${k - m}V${k - r}A${r} ${r} 0 0 1 ${w - r} ${k}H${w - e}M${e} ${k}H${r}A${r} ${r} 0 0 1 0 ${k - r}V${k - m}`); };
-    taille(120, 120); let tour = 0; const z0 = () => s.getBoundingClientRect().top, r0 = () => $(".t-xl", s).getBoundingClientRect().top - z0(), r1 = () => $(".petit", s).getBoundingClientRect().bottom - z0();   // il cherche au-dessus et en dessous des textes
-    const chercher = () => { clearTimeout(id); if (!ici || tenu) return; tour++; if (tour % 5 === 4) { viser(); id = setTimeout(() => { lacher(); }, 2300); return; } const L = s.clientWidth, H = s.clientHeight; af.classList.remove("fait"); const g = 90 + Math.random() * 80; taille(g, g); x.vers(L * (0.16 + Math.random() * 0.68)); y.vers(tour % 2 ? r0() * 0.5 : H - (H - r1()) * 0.42); id = setTimeout(chercher, 900 + Math.random() * 500); };
-    const viser = () => { const r = b.getBoundingClientRect(), z = s.getBoundingClientRect(); taille(r.width + 36, r.height + 36); x.vers(r.left - z.left + r.width / 2); y.vers(r.top - z.top + r.height / 2); setTimeout(() => (tenu || tour % 5 === 4) && af.classList.add("fait"), 420); };
-    const lacher = () => { af.classList.remove("fait"); tenu = false; tour++; chercher(); };
-    b.addEventListener("pointerenter", () => { tenu = true; clearTimeout(id); viser(); }); b.addEventListener("pointerleave", lacher); b.addEventListener("focus", () => { tenu = true; viser(); }); b.addEventListener("blur", lacher);
+    taille(120, 120); let tour = 0; const z0 = () => s.getBoundingClientRect().top, r0 = () => qui.getBoundingClientRect().top - z0(), r1 = () => $(".petit", s).getBoundingClientRect().bottom - z0();   // il cherche au-dessus et en dessous des textes
+    const chercher = () => { clearTimeout(id); if (!ici || tenu) return; tour++; if (tour % 3 === 2) { viser(tour % 6 === 2 ? qui : b); id = setTimeout(() => { lacher(); }, 2100); return; } const L = s.clientWidth, H = s.clientHeight; af.classList.remove("fait"); const g = 90 + Math.random() * 80; taille(g, g); x.vers(L * (0.16 + Math.random() * 0.68)); y.vers(tour % 2 ? r0() * 0.5 : H - (H - r1()) * 0.42); id = setTimeout(chercher, 900 + Math.random() * 500); };
+    const viser = (e) => { const r = e.getBoundingClientRect(), z = s.getBoundingClientRect(); taille(r.width + 36, r.height + 36); x.vers(r.left - z.left + r.width / 2); y.vers(r.top - z.top + r.height / 2); clearTimeout(vert); vert = setTimeout(() => af.classList.add("fait"), 420); };
+    const lacher = () => { clearTimeout(vert); af.classList.remove("fait"); tenu = false; chercher(); };
+    [b, qui].forEach((e) => { const tenir = () => { tenu = true; clearTimeout(id); viser(e); }; e.addEventListener("pointerenter", tenir); e.addEventListener("focus", tenir); e.addEventListener("pointerleave", lacher); e.addEventListener("blur", lacher); });
     x.poser(s.clientWidth * 0.2); y.poser(s.clientHeight * 0.3);
     new IntersectionObserver((es) => { ici = es[es.length - 1].isIntersecting; if (ici) chercher(); else clearTimeout(id); }, { threshold: 0.2 }).observe(s);
   };
