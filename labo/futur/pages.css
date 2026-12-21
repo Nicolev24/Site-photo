@@ -60,11 +60,11 @@
 .duree { padding-block: var(--pas); row-gap: clamp(30px, 4vw, 60px); }
 .duree h2 { grid-column: 1 / -1; } .duree .onglets { grid-column: 1 / -1; justify-self: start; }
 .montant { grid-column: 1 / span 7; display: flex; align-items: baseline; gap: .12em; font-weight: 460; font-size: clamp(5.4rem, 18vw, 18rem); letter-spacing: -.065em; line-height: .8; font-feature-settings: "tnum"; overflow: hidden; padding: .06em .05em .1em 0; margin-left: -.03em; }
-.montant .c { display: inline-block; height: .8em; overflow: hidden; margin-right: -.115em; } .montant .c > span { display: block; transition: transform .8s var(--ressort); } .montant .c i { display: block; height: .8em; font-style: normal; }
+.montant .c { display: inline-block; height: .8em; clip-path: inset(0 -.2em); margin-right: -.115em; } .montant .c > span { display: block; transition: transform .8s var(--ressort); } .montant .c i { display: block; height: .8em; font-style: normal; }
 .montant.texte { font-size: clamp(3rem, 9vw, 9rem); }
 .compris { grid-column: 8 / -1; align-self: end; } .compris li { padding: 13px 0; border-top: 1px solid var(--trait); font-size: 1.125rem; letter-spacing: -.018em; line-height: 1.3; } .compris li:last-child { border-bottom: 1px solid var(--trait); }
 .journee { grid-column: 1 / -1; position: relative; } .journee .rail { position: relative; height: 68px; background: color-mix(in srgb, var(--encre) 8%, transparent); border-radius: var(--rond); }
-.journee .rail i { position: absolute; top: 0; bottom: 0; left: 0; right: 0; background: var(--encre); clip-path: inset(5px var(--d) 5px var(--g) round 999px); transition: --g .3s cubic-bezier(.3, 0, .1, 1), --d .7s var(--ressort); }
+.journee .rail i { position: absolute; top: 0; bottom: 0; left: 0; right: 0; background: var(--encre); clip-path: inset(5px max(5px, var(--d)) 5px max(5px, var(--g)) round 999px); transition: --g .3s cubic-bezier(.3, 0, .1, 1), --d .7s var(--ressort); }
 .journee ol { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: absolute; inset: 0 0 auto; height: 68px; pointer-events: none; }
 .journee li { display: grid; align-items: center; padding: 0 12px; font-size: .9375rem; font-weight: 500; letter-spacing: -.018em; line-height: 1.12; color: var(--doux); transition: color .35s; text-align: center; } .journee li.oui { color: var(--fond); }
 .journee .dit { margin-top: 12px; font-size: 1rem; letter-spacing: -.012em; }
@@ -113,6 +113,6 @@
   .ligne h2 { font-size: clamp(2.3rem, 10.6vw, 3rem); } .lignes { border: 0; }
   .f-tete { height: 78svh; } .f-tete .corps, .f-tete .des { grid-column: 1 / -1; justify-self: start; } .f-tete .grille { bottom: 26px; } .f-tete::after { background: linear-gradient(rgba(10, 8, 8, .46), rgba(10, 8, 8, 0) 26%, rgba(10, 8, 8, 0) 40%, rgba(10, 8, 8, .84)); }
   .recevez ul, .parcours ol { grid-template-columns: 1fr; } .parcours .t-m { margin-top: 12px; }
-  .journee .rail { height: calc(var(--n) * 46px); border-radius: 26px; } .journee .rail i { clip-path: inset(var(--g) 5px var(--d) 5px round 22px); } .journee ol { grid-auto-flow: row; grid-auto-rows: 46px; height: auto; } .journee li { text-align: left; padding: 0 22px; font-size: 1.0625rem; }
+  .journee .rail { height: calc(var(--n) * 46px); border-radius: 26px; } .journee .rail i { clip-path: inset(max(5px, var(--g)) 5px max(5px, var(--d)) 5px round 22px); } .journee ol { grid-auto-flow: row; grid-auto-rows: 46px; height: auto; } .journee li { text-align: left; padding: 0 22px; font-size: 1.0625rem; }
   .phrase { line-height: 1.42; } .envoi { max-width: none; } .directs { grid-template-columns: 1fr; gap: 18px; }
 }

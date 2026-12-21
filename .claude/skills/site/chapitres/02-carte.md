@@ -25,7 +25,7 @@
 | `worker/` | serveur Cloudflare `galerie-api` (`src/index.js`, `wrangler.toml`) |
 | `outils/` | `optimiser-images.mjs`, `version-texte.mjs`, `theme-neutre.py` |
 | `images/` | photos originales ; `images/tailles/` = versions WebP générées |
-| `labo/` | maquettes et essais (accueil 3D/film, galerie d'exemple `labo/galerie/`) — `noindex` |
+| `labo/` | maquettes et essais (accueil 3D/film, galerie d'exemple `labo/galerie/`, **nouveau design en cours `labo/futur/`**, chapitre 5) — `noindex` |
 | `sitemap.xml`, `robots.txt`, `site.webmanifest`, `icones/`, `favicon.ico` | Google et icônes |
 | `.claude/skills/site/` | ce livre |
 

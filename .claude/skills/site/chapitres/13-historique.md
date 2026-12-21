@@ -1,6 +1,6 @@
 # Décisions et essais passés
 
-*Mis à jour : 7 décembre 2026* — pour ne pas reproposer ce qui a déjà été refusé.
+*Mis à jour : 21 décembre 2026* — pour ne pas reproposer ce qui a déjà été refusé.
 
 | Quand | Essai | Résultat |
 |---|---|---|
@@ -30,3 +30,4 @@
 - **Version 2 (même jour, remarque de Nicolas : « trois cartes toutes sur devis, on dirait qu'il y a plusieurs formules à choisir »)** : plus de cartes pour le site ; chaque page de tarifs suit le même récit : photo d'ouverture → « Ce que vous recevez » (6 points, champ `recevez`) → formules à prix (seulement s'il y a un vrai choix) → bandeau « Besoin de plus ? » pour le sur-mesure (photos de commerce) → quelques images → exemples de sites (`exemples`) → ce qui fait varier le prix → étapes → **« Trois questions »** (site : le formulaire ouvre `contact.html?formule=Site web (devis)&message=…` ; `?variante=b` = sans questionnaire, pour comparer) → questions → appel final. La tuile du site affiche « Maquette offerte » au lieu d'un prix. À la validation : le formulaire de contact doit aussi lire `?message=`.
 - **Abandonné (21 déc. 2026)** : refonte typographique Instrument Serif + Geist, titres en minuscules, boutons rectangulaires (`labo/refonte/`, chapitre 5). Nicolas n'aime pas ; sujet mis de côté, ne pas reproposer cette direction telle quelle.
 - **Abandonné** : 3 cartes « Sur devis » pour le site (version 1), jugées trompeuses par Nicolas. **Gardé** : version 2 avec le questionnaire.
+- **En attente de son avis (21 déc. 2026)** : maquette « La lumière d'abord » (`labo/futur/`, chapitre 5). Essais écartés en chemin : police Archivo et boutons à angles droits (« je n'aime pas le côté carré ») ; scène « Le déclic » sur fond noir (la feuille seule sur la page claire est plus douce).

@@ -1,6 +1,6 @@
 # Le style : couleurs, polices, en-tête, menu
 
-*Mis à jour : 17 novembre 2026*
+*Mis à jour : 21 décembre 2026*
 
 ## Palette (« studio » : noir et blanc, jamais de blanc pur ni de noir pur)
 | | Jour | Nuit |
@@ -16,6 +16,27 @@
 - Polices : **Cormorant Garamond** (titres, en CAPITALES, fines), **Jost** (texte, petites capitales espacées pour les libellés).
 - Boutons : **fins, contour, en pilule** (`border-radius: 999px`). « Réserver » dans la barre : 36 px de haut, partout identique.
 - Mode jour/nuit : `js/theme.js` (clé `localStorage` **`theme`** = `jour`|`nuit`, posé avant l'affichage). **Une seule icône** : lune en jour, soleil en nuit. Sur téléphone, le bouton est dans le menu (« Mode nuit / Mode jour »), comme l'accueil.
+
+## Maquette en cours : « La lumière d'abord » (`labo/futur/`, 21 décembre 2026) — à montrer à Nicolas, rien en ligne
+Demande de Nicolas : un site « futuriste plutôt que classique et comme tout le monde », inspiré de ses trois vidéos (site Velde ; « 10 transitions » ; site du croissant « Aube »), **formes douces et rondes**, pensé aussi pour téléphone **et** tablette.
+
+**L'idée** : le site se comporte comme un appareil photo. La lumière arrive d'abord (tout passe du flou au net), le nom « zoome », et l'accueil raconte comment une photo se fait. Vert = le point est fait / choisi / envoyé ; rouge = coup de cœur. Les couleurs du site ne changent pas.
+- **Police** : Google Sans Flex réglée sur ses bouts ronds (`polices/ronde.woff2`, licence `OFL-ronde.txt`), une seule famille, largeur variable (60 à 151). Le grand nom est dessiné lettre par lettre (`polices/signe.json`, `js/signe.js`).
+- **Formes** : tout ce qui se touche est une pastille (bouton = pastille + goutte) ; ouverture, formules et pied = grandes cartes arrondies posées dans la page (`--r-carte`, `--bord`) ; en-tête = pastille flottante dès qu'on défile ; sur téléphone, menu + « Réserver » dans une barre ronde en bas (le « socle »).
+- **Jour / nuit** : par défaut le site suit le **vrai soleil d'Ath** (`js/lumiere.js`, calcul sans service extérieur, exact à la minute) ; l'interrupteur force un mode (clé `futur-lumiere`).
+
+**Pages** : `index.html`, `travail.html` (planche qu'on zoome), `tarifs.html`, `formule.html?projet=mariage|seance|evenement|photos-commerce|site`, `moi.html`, `contact.html` (phrase à compléter ; **envoi simulé**). Toutes `noindex`. Textes et prix lus dans `content/*.json`, comme le vrai site. Pour tester : `?lumiere=jour|nuit`, `?pour=particuliers|commerces`.
+
+**Moteurs**
+- `js/objectif.js` : vraie mise au point en direct sur une photo (carte de profondeur + ronds de lumière), aussi l'aspect « photo brute » et le tirage arrondi. `js/ouverture.js` : l'ouverture (le nom passe derrière les mariés, le point suit la souris ou le doigt).
+- `js/volante.js` : un sujet détaché de sa photo qui flotte en 3D (feuille d'érable ; buste du barbier pour les commerces). `js/scenes.js` → `photoSeFait` : la scène « Le déclic. » au défilement (lumière, détail, instant, couleurs).
+- `js/essai.js` : maintenir / relâcher pour déclencher (page Qui suis-je).
+- Préparer une photo : `outils/preparer-photo.py` (fabrique photo, profondeur, découpe, points de lumière ; modèles libres à télécharger, jamais publiés).
+- Replis prévus : sans carte graphique (photos fixes), « réduire les animations » (tout est posé), navigateur ancien.
+
+**Où sont les 10 transitions de la vidéo** : 1 interrupteur → jour/nuit ; 2 maintenir → déclencheur (Qui suis-je) ; 3 bouton aimanté → boutons Réserver ; 4 onglet glissant → Particulier/Commerce, formules, filtres ; 5 chargement qui passe le relais → Mon travail ; 6 bouton qui devient une barre → envoi du contact ; 7 menu qui sort de son bouton → téléphone ; 8 recherche qui s'ouvre → en-tête et menu ; 9 étiquette qui penche avec la vitesse → photos et bande du jour J ; 10 cœur liquide → galerie de démonstration.
+
+**À faire si Nicolas valide** : reprendre l'admin et `sections-renderer.js` (les constructeurs actuels ne connaissent pas ces mises en page), brancher le vrai envoi du contact, garder `<head>` / JSON-LD / version texte (chapitre 9), passer les photos de `labo/futur/photos/` dans `images/`, puis accorder « Vos shootings », les galeries et l'admin. **Avant la mise en ligne : Nicolas vérifie l'accord des personnes et des entreprises** visibles sur les photos prises dans les galeries clients (une séance d'automne : `feuille`, `saut` ; une journée sécurité en entreprise : `casques`, `casque`, où un nom a été effacé d'une étiquette).
 
 ## Refonte typographique (maquette, 21 décembre 2026) — refusée par Nicolas (« je n'aime pas, oublie pour l'instant »)
 Demande de Nicolas : site plus « waouh », moderne, qui plaise aux jeunes ; il garde les couleurs, doute de la police et de l'emplacement des textes.

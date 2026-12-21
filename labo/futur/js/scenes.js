@@ -41,7 +41,7 @@
       $(".arc", s).setAttribute("d", trait(base + DEB * 3600000, base + FIN * 3600000)); $(".arc-dore.m", s).setAttribute("d", trait(jour.lever, jour.doreeMatinFin || jour.lever)); $(".arc-dore.s", s).setAttribute("d", trait(jour.doreeDebut || jour.coucher, jour.coucher));
       $(".horizon", s).setAttribute("d", `M0 ${yDe(-0.833)}H${L}`);
       const lv = xDe(jour.lever), dd = xDe(jour.doreeDebut), co = xDe(jour.coucher), et = L < 700;
-      rep.innerHTML = `<span style="left:${lv}px">${et ? "" : "lever "}${S.heure(jour.lever)}</span>${co - dd > (et ? 52 : 150) ? `<span style="left:${dd}px">${et ? "" : "doré dès "}${S.heure(jour.doreeDebut)}</span>` : ""}<span style="left:${Math.min(co, L - (et ? 34 : 74))}px">${et ? "" : "coucher "}${S.heure(jour.coucher)}</span>`;
+      rep.innerHTML = `<span style="left:${Math.max(lv, et ? 36 : 62)}px">${et ? "" : "lever "}${S.heure(jour.lever)}</span>${co - dd > (et ? 52 : 150) ? `<span style="left:${dd}px">${et ? "" : "doré dès "}${S.heure(jour.doreeDebut)}</span>` : ""}<span style="left:${Math.min(co, L - (et ? 38 : 74))}px">${et ? "" : "coucher "}${S.heure(jour.coucher)}</span>`;
       $("#phrase-lumiere", s).textContent = F.fr(`${S.date(n).replace(/^./, (x) => x.toUpperCase())} : lumière dorée de ${S.heure(jour.doreeDebut)} à ${S.heure(jour.coucher)}. Le meilleur moment pour vos photos de couple.`);
       lien.href = `contact.html?date=${champ.value}`;
       const but = mix(jour.doreeDebut, jour.coucher, 0.42); stop(); if (anime) { const de = ms && Math.abs(ms - but) < 864e5 ? ms : jour.midi - 2 * 3600000; stop = F.anime({ duree: 1700, courbe: c.expo, maj: (v) => poser(mix(de, but, v)) }); } else poser(but);

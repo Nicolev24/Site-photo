@@ -60,7 +60,12 @@
     oeuvres(); await projets(); await F.scenes($("#temps")); F.fin($("#fin")); await F.pied();
     $$(".point, .defile, .monte, .rideau").length && F.reveler(document);
     F.etiquette($("#travail"), ".oeuvre .rideau", "Voir"); F.etiquette($("#formules"), ".projet > .rideau", "Voir le détail");
-    F.surUnivers(async () => { await textes(); oeuvres(); await projets(); await F.scenes($("#temps")); });
+    F.surUnivers(async () => {
+      // tout change au-dessus et en dessous : la section qu'on regarde, elle, ne bouge pas
+      const ici = $$("main > section").find((e) => { const r = e.getBoundingClientRect(); return r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.3; }), y = ici?.getBoundingClientRect().top;
+      const caler = () => { const d = ici ? ici.getBoundingClientRect().top - y : 0; if (Math.abs(d) > 1) scrollBy({ top: d, behavior: "instant" }); };
+      await textes(); oeuvres(); caler(); await projets(); caler(); await F.scenes($("#temps")); caler();
+    });
     // la photo cliquée devient l'ouverture de la page suivante
     document.addEventListener("click", (e) => { const a = e.target.closest(".projet a"); if (!a) return; const p = $(".rideau", a.closest(".projet")); if (p) p.style.viewTransitionName = "photo"; });
   })();
