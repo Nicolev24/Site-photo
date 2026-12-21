@@ -123,12 +123,18 @@ function versionTexte(page, donnees) {
         if (!p) break;
         morceaux.push(titre(`Tarifs ${p.nom}`, 1));
         if (p.pourqui) morceaux.push(`<p>${echapper(p.pourqui)}</p>`);
+        if (p.promesse) morceaux.push(`<p>${echapper(p.promesse)}</p>`);
+        if ((p.recevez || []).length) morceaux.push(`<h2>Ce que vous recevez</h2><ul>${p.recevez.map((r) => `<li>${echapper(r.titre)} : ${echapper(r.texte)}</li>`).join("")}</ul>`);
+        if (p.devis_seulement) morceaux.push(`<p>Sur devis, après une maquette offerte.</p>`);
         for (const f of p.formules || []) {
           morceaux.push(`<h2>${echapper(f.nom)} : ${echapper(f.prix)}${f.detail_prix ? ` (${echapper(f.detail_prix)})` : ""}</h2>`);
           if (f.duree) morceaux.push(`<p>${echapper(f.duree)}</p>`);
           morceaux.push(`<ul>${(f.inclus || []).map((x) => `<li>${echapper(x)}</li>`).join("")}</ul>`);
         }
-        const options = [...(p.options || []), donnees.tarifs.deplacement].filter((o) => o && o.nom);
+        if ((p.exemples || []).length) morceaux.push(`<h2>Exemples</h2><ul>${p.exemples.map((x) => `<li>${echapper(x.titre)} : ${echapper(x.texte)}</li>`).join("")}</ul>`);
+        if ((p.facteurs || []).length) morceaux.push(`<h2>Ce qui fait varier le prix</h2><ul>${p.facteurs.map((x) => `<li>${echapper(x)}</li>`).join("")}</ul>`);
+        if ((p.etapes || []).length) morceaux.push(`<h2>Comment ça se passe</h2><ol>${p.etapes.map((x) => `<li>${echapper(x.titre)} : ${echapper(x.texte)}</li>`).join("")}</ol>`);
+        const options = p.devis_seulement ? [] : [...(p.options || []), donnees.tarifs.deplacement].filter((o) => o && o.nom);
         if (options.length) morceaux.push(`<h2>Options</h2><ul>${options.map((o) => `<li>${echapper(o.nom)} : ${echapper(o.prix)}${o.detail ? ` ${echapper(o.detail)}` : ""}</li>`).join("")}</ul>`);
         if (p.note) morceaux.push(`<p>${echapper(p.note)}</p>`);
         const faq = ((donnees.tarifs.faq || {})[p.univers] || []).filter((q) => q && q.question);
@@ -136,6 +142,7 @@ function versionTexte(page, donnees) {
           morceaux.push(`<h2>Questions fréquentes</h2>`);
           for (const q of faq) morceaux.push(`<h3>${echapper(q.question)}</h3><p>${echapper(q.answer)}</p>`);
         }
+        if (donnees.tarifs.mention_tva) morceaux.push(`<p>${echapper(donnees.tarifs.mention_tva)}</p>`);
         break;
       }
       case "faq":

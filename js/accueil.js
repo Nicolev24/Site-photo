@@ -77,7 +77,7 @@
     ],
     commerces: [
       { title: "Photos de votre commerce", features: ["Pour Google, vos réseaux et votre site", "Séance Essentielle", "Séance Complète"], image: "images/commerces/salon-vue-ensemble.jpg", lien: "tarifs-photos-commerce.html" },
-      { title: "Site web", features: ["Site vitrine 1 page", "Pack Photo + Site"], image: "images/formules/site-vitrine.jpg", lien: "tarifs-site-web.html" },
+      { title: "Site web", features: ["Site sur mesure", "Maquette offerte"], image: "images/formules/site-vitrine.jpg", lien: "tarifs-site-web.html" },
     ],
   };
 

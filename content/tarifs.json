@@ -1,5 +1,9 @@
 {
-  "inclus": ["galerie privée en ligne", "aucune limite de photos", "réponse sous 48 h"],
+  "inclus": [
+    "galerie privée en ligne",
+    "aucune limite de photos",
+    "réponse sous 48 h"
+  ],
   "deplacement": {
     "nom": "Déplacement",
     "prix": "Gratuit jusqu'à 15 km d'Ath",
@@ -16,12 +20,96 @@
       "alt": "Première danse des mariés entre deux fontaines d'étincelles",
       "position": "50% 40%",
       "formules": [
-        { "nom": "Cérémonie", "duree": "Environ 2 h 30", "prix": "300 €", "detail_prix": "", "phare": false, "inclus": ["Mairie ou église", "Les photos de groupe", "Votre séance de couple"] },
-        { "nom": "Demi-journée", "duree": "Environ 5 h 30", "prix": "590 €", "detail_prix": "", "phare": true, "inclus": ["Préparatifs ou cérémonie", "Le vin d'honneur", "Photos de groupe et de couple"] },
-        { "nom": "Journée complète", "duree": "Environ 10 h", "prix": "990 €", "detail_prix": "", "phare": false, "inclus": ["Des préparatifs à l'ouverture du bal", "Tous les moments clés", "Photos de groupe et de couple"] }
+        {
+          "nom": "Cérémonie",
+          "duree": "Environ 2 h 30",
+          "prix": "300 €",
+          "detail_prix": "",
+          "phare": false,
+          "inclus": [
+            "Mairie ou église",
+            "Les photos de groupe",
+            "Votre séance de couple"
+          ]
+        },
+        {
+          "nom": "Demi-journée",
+          "duree": "Environ 5 h 30",
+          "prix": "590 €",
+          "detail_prix": "",
+          "phare": true,
+          "inclus": [
+            "Préparatifs ou cérémonie",
+            "Le vin d'honneur",
+            "Photos de groupe et de couple"
+          ]
+        },
+        {
+          "nom": "Journée complète",
+          "duree": "Environ 10 h",
+          "prix": "990 €",
+          "detail_prix": "",
+          "phare": false,
+          "inclus": [
+            "Des préparatifs à l'ouverture du bal",
+            "Tous les moments clés",
+            "Photos de groupe et de couple"
+          ]
+        }
       ],
       "options": [],
-      "note": "Un acompte de 30 % bloque la date, le solde se règle le jour J."
+      "note": "Un acompte de 30 % bloque la date, le solde se règle le jour J.",
+      "promesse": "Des images vraies de votre journée, des préparatifs à la dernière danse.",
+      "etapes": [
+        {
+          "titre": "Vous m'écrivez",
+          "texte": "Votre date, votre lieu, vos envies : je vous réponds sous 48 h."
+        },
+        {
+          "titre": "On prépare ensemble",
+          "texte": "On fixe le programme. Un acompte de 30 % bloque la date."
+        },
+        {
+          "titre": "Le jour J",
+          "texte": "Je suis discret, je vous guide quand il le faut, vous profitez."
+        },
+        {
+          "titre": "Votre galerie",
+          "texte": "Vos photos retouchées vous attendent dans une galerie privée en ligne."
+        }
+      ],
+      "galerie": [
+        "images/mariages/baiser-pont-chateau.jpg",
+        "images/mariages/preparatifs-boutons-manchette.jpg",
+        "images/mariages/maries-course-jardin.jpg",
+        "images/mariages/gateau-lumiere.jpg"
+      ],
+      "recevez": [
+        {
+          "titre": "Toute votre journée racontée",
+          "texte": "Les émotions, les détails, les gens que vous aimez."
+        },
+        {
+          "titre": "Un programme préparé ensemble",
+          "texte": "Je vous aide à caler les moments clés et les photos de groupe."
+        },
+        {
+          "titre": "Des photos retouchées avec soin",
+          "texte": "Une lumière douce et naturelle, sans effets qui vieillissent mal."
+        },
+        {
+          "titre": "Aucune limite de photos",
+          "texte": "Vous recevez toutes les belles images de la journée."
+        },
+        {
+          "titre": "Votre galerie privée",
+          "texte": "À partager avec vos proches, à télécharger en haute qualité."
+        },
+        {
+          "titre": "Une réponse sous 48 h",
+          "texte": "Avant comme après le mariage, je reste joignable."
+        }
+      ]
     },
     {
       "id": "seance",
@@ -33,28 +121,190 @@
       "alt": "Portrait d'un jeune homme devant une voiture, en extérieur",
       "position": "50% 55%",
       "formules": [
-        { "nom": "Formule découverte", "duree": "Environ 1 h", "prix": "120 €", "detail_prix": "", "phare": false, "inclus": ["1 lieu", "Idéal pour un portrait ou une photo de profil", "Galerie privée en ligne"] },
-        { "nom": "Formule complète", "duree": "Environ 2 h", "prix": "200 €", "detail_prix": "", "phare": true, "inclus": ["Plusieurs lieux possibles", "Idéal pour un couple ou une famille", "Galerie privée en ligne"] }
+        {
+          "nom": "Formule découverte",
+          "duree": "Environ 1 h",
+          "prix": "120 €",
+          "detail_prix": "",
+          "phare": false,
+          "inclus": [
+            "1 lieu",
+            "Idéal pour un portrait ou une photo de profil",
+            "Galerie privée en ligne"
+          ]
+        },
+        {
+          "nom": "Formule complète",
+          "duree": "Environ 2 h",
+          "prix": "200 €",
+          "detail_prix": "",
+          "phare": true,
+          "inclus": [
+            "Plusieurs lieux possibles",
+            "Idéal pour un couple ou une famille",
+            "Galerie privée en ligne"
+          ]
+        }
       ],
-      "options": [{ "nom": "Lieu supplémentaire", "prix": "30 €", "detail": "" }],
-      "note": ""
+      "options": [
+        {
+          "nom": "Lieu supplémentaire",
+          "prix": "30 €",
+          "detail": ""
+        }
+      ],
+      "note": "",
+      "promesse": "Une heure ou deux, sans pression, pour des photos qui vous ressemblent.",
+      "etapes": [
+        {
+          "titre": "Vous m'écrivez",
+          "texte": "Votre date, votre lieu, vos envies : je vous réponds sous 48 h."
+        },
+        {
+          "titre": "On prépare ensemble",
+          "texte": "On fixe le programme. Un acompte de 30 % bloque la date."
+        },
+        {
+          "titre": "Le jour J",
+          "texte": "Je suis discret, je vous guide quand il le faut, vous profitez."
+        },
+        {
+          "titre": "Votre galerie",
+          "texte": "Vos photos retouchées vous attendent dans une galerie privée en ligne."
+        }
+      ],
+      "galerie": [
+        "images/portfolio/portraits/img2.jpg",
+        "images/portfolio/portraits/img4.jpg",
+        "images/portfolio/portraits/img3.jpg"
+      ],
+      "recevez": [
+        {
+          "titre": "Des conseils avant la séance",
+          "texte": "Le lieu, la lumière, les tenues : vous arrivez serein."
+        },
+        {
+          "titre": "Un moment sans pression",
+          "texte": "Je vous guide, on rit, les photos viennent toutes seules."
+        },
+        {
+          "titre": "Des photos retouchées avec soin",
+          "texte": "Naturelles, lumineuses, qui vous ressemblent."
+        },
+        {
+          "titre": "Aucune limite de photos",
+          "texte": "Toutes les belles images de la séance."
+        },
+        {
+          "titre": "Votre galerie privée",
+          "texte": "À partager, à télécharger, à imprimer."
+        },
+        {
+          "titre": "Un lieu à votre goût",
+          "texte": "Extérieur, chez vous, ou un lieu que je vous conseille."
+        }
+      ]
     },
     {
       "id": "evenement",
       "univers": "particuliers",
       "page": "tarifs-evenement",
       "nom": "Événement",
-      "pourqui": "Anniversaire, baptême, communion, fête, entreprise",
+      "pourqui": "Anniversaire, baptême, communion, fête",
       "image": "images/mariages/sortie-confettis.jpg",
       "alt": "Sortie des mariés sous une pluie de confettis",
       "position": "50% 45%",
       "formules": [
-        { "nom": "Événement 2 heures", "duree": "Jusqu'à 2 h sur place", "prix": "200 €", "detail_prix": "", "phare": false, "inclus": ["Anniversaire, baptême, communion", "Photos de groupe et d'ambiance", "Galerie privée en ligne"] },
-        { "nom": "Événement 4 heures", "duree": "Jusqu'à 4 h sur place", "prix": "360 €", "detail_prix": "", "phare": true, "inclus": ["Tout l'événement ou presque", "Photos de groupe et d'ambiance", "Galerie privée en ligne"] },
-        { "nom": "Événement 6 heures", "duree": "Jusqu'à 6 h sur place", "prix": "490 €", "detail_prix": "", "phare": false, "inclus": ["Fête, soirée, journée d'entreprise", "Photos de groupe et d'ambiance", "Galerie privée en ligne"] }
+        {
+          "nom": "Événement 2 heures",
+          "duree": "Jusqu'à 2 h sur place",
+          "prix": "200 €",
+          "detail_prix": "",
+          "phare": false,
+          "inclus": [
+            "Anniversaire, baptême, communion",
+            "Photos de groupe et d'ambiance",
+            "Galerie privée en ligne"
+          ]
+        },
+        {
+          "nom": "Événement 4 heures",
+          "duree": "Jusqu'à 4 h sur place",
+          "prix": "360 €",
+          "detail_prix": "",
+          "phare": true,
+          "inclus": [
+            "Tout l'événement ou presque",
+            "Photos de groupe et d'ambiance",
+            "Galerie privée en ligne"
+          ]
+        },
+        {
+          "nom": "Événement 6 heures",
+          "duree": "Jusqu'à 6 h sur place",
+          "prix": "490 €",
+          "detail_prix": "",
+          "phare": false,
+          "inclus": [
+            "Fête, soirée, journée d'entreprise",
+            "Photos de groupe et d'ambiance",
+            "Galerie privée en ligne"
+          ]
+        }
       ],
       "options": [],
-      "note": ""
+      "note": "",
+      "promesse": "Vos invités, l'ambiance, les moments qu'on ne voit pas passer.",
+      "etapes": [
+        {
+          "titre": "Vous m'écrivez",
+          "texte": "Votre date, votre lieu, vos envies : je vous réponds sous 48 h."
+        },
+        {
+          "titre": "On prépare ensemble",
+          "texte": "On fixe le programme. Un acompte de 30 % bloque la date."
+        },
+        {
+          "titre": "Le jour J",
+          "texte": "Je suis discret, je vous guide quand il le faut, vous profitez."
+        },
+        {
+          "titre": "Votre galerie",
+          "texte": "Vos photos retouchées vous attendent dans une galerie privée en ligne."
+        }
+      ],
+      "galerie": [
+        "images/portfolio/evenements/img1.jpg",
+        "images/portfolio/evenements/img2.jpg",
+        "images/portfolio/evenements/img3.jpg",
+        "images/portfolio/evenements/img4.jpg"
+      ],
+      "recevez": [
+        {
+          "titre": "Discret, au bon moment",
+          "texte": "Je capte l'ambiance sans déranger vos invités."
+        },
+        {
+          "titre": "Les photos de groupe organisées",
+          "texte": "Rapides et efficaces, pour ne pas casser la fête."
+        },
+        {
+          "titre": "Des photos retouchées avec soin",
+          "texte": "Une ambiance chaleureuse et naturelle."
+        },
+        {
+          "titre": "Aucune limite de photos",
+          "texte": "Toutes les belles images de votre événement."
+        },
+        {
+          "titre": "Votre galerie privée",
+          "texte": "Facile à partager avec tous vos invités."
+        },
+        {
+          "titre": "Une réponse sous 48 h",
+          "texte": "Pour préparer le programme ensemble."
+        }
+      ]
     },
     {
       "id": "photos-commerce",
@@ -66,44 +316,256 @@
       "alt": "Vue d'ensemble du salon de barbier, sous ses néons hexagonaux",
       "position": "50% 45%",
       "formules": [
-        { "nom": "Séance Essentielle", "duree": "Environ 1 h sur place", "prix": "150 €", "detail_prix": "", "phare": false, "inclus": ["Liste des photos préparée ensemble", "Photos retouchées, prêtes à publier", "Utilisation publicitaire incluse (site, menus, flyers)"] },
-        { "nom": "Séance Complète", "duree": "Environ 2 h sur place", "prix": "230 €", "detail_prix": "", "phare": true, "inclus": ["Votre lieu, vos produits et votre équipe", "Liste des photos préparée ensemble", "Utilisation publicitaire incluse (site, menus, flyers)"] }
+        {
+          "nom": "Séance Essentielle",
+          "duree": "Environ 1 h sur place",
+          "prix": "150 €",
+          "detail_prix": "",
+          "phare": false,
+          "inclus": [
+            "Liste des photos préparée ensemble",
+            "Photos retouchées, prêtes à publier",
+            "Utilisation publicitaire incluse (site, menus, flyers)"
+          ]
+        },
+        {
+          "nom": "Séance Complète",
+          "duree": "Environ 2 h sur place",
+          "prix": "230 €",
+          "detail_prix": "",
+          "phare": true,
+          "inclus": [
+            "Votre lieu, vos produits et votre équipe",
+            "Liste des photos préparée ensemble",
+            "Utilisation publicitaire incluse (site, menus, flyers)"
+          ]
+        },
+        {
+          "nom": "Sur mesure",
+          "duree": "Journée, plusieurs lieux ou événement",
+          "prix": "Sur devis",
+          "devis": true,
+          "detail_prix": "",
+          "phare": false,
+          "inclus": [
+            "Reportage d'une journée ou de plusieurs établissements",
+            "Photos de produits, chantiers, événement d'entreprise",
+            "Un devis clair et détaillé, sous 48 h"
+          ]
+        }
       ],
       "options": [],
-      "note": "Prix TVA comprise."
+      "note": "",
+      "promesse": "Des photos qui donnent envie de pousser votre porte.",
+      "etapes": [
+        {
+          "titre": "On échange",
+          "texte": "Dix minutes pour comprendre votre commerce et ce dont vous avez besoin."
+        },
+        {
+          "titre": "La liste des photos",
+          "texte": "On prépare ensemble les images utiles : lieu, produits, équipe."
+        },
+        {
+          "titre": "La séance",
+          "texte": "Je viens sur place, au moment le plus calme pour vous."
+        },
+        {
+          "titre": "Prêtes à publier",
+          "texte": "Des photos retouchées, aux bons formats pour Google, vos réseaux et votre site."
+        }
+      ],
+      "galerie": [
+        "images/commerces/barbier-sourire-client.jpg",
+        "images/commerces/coupe-ciseaux.jpg",
+        "images/commerces/serviette-chaude.jpg",
+        "images/commerces/salon-trophees.jpg"
+      ],
+      "recevez": [
+        {
+          "titre": "Une liste de photos préparée ensemble",
+          "texte": "Votre lieu, vos produits, votre équipe : rien n'est oublié."
+        },
+        {
+          "titre": "Des photos prêtes à publier",
+          "texte": "Aux bons formats pour Google, Instagram, Facebook et votre site."
+        },
+        {
+          "titre": "Utilisation publicitaire incluse",
+          "texte": "Site, menus, flyers, affiches : les photos sont à vous."
+        },
+        {
+          "titre": "Au moment qui vous arrange",
+          "texte": "Avant l'ouverture ou pendant un moment calme."
+        },
+        {
+          "titre": "Votre galerie privée",
+          "texte": "Toutes les photos en haute qualité, à télécharger."
+        },
+        {
+          "titre": "Des conseils pour les utiliser",
+          "texte": "Quoi publier, où, et comment mettre votre fiche Google en valeur."
+        }
+      ]
     },
     {
       "id": "site",
       "univers": "commerces",
       "page": "tarifs-site-web",
       "nom": "Site web",
-      "pourqui": "Un site simple pour être trouvé",
+      "pourqui": "Un site à votre image pour être trouvé",
       "image": "images/formules/site-vitrine.jpg",
       "alt": "Exemple de site vitrine affiché sur un ordinateur et un téléphone",
       "position": "50% 50%",
-      "formules": [
-        { "nom": "Site vitrine 1 page", "duree": "Votre site en une page", "prix": "490 €", "detail_prix": "", "phare": false, "inclus": ["Moderne et rapide", "Adapté à tous les écrans", "Maquette gratuite avant de commencer"] },
-        { "nom": "Pack Photo + Site", "duree": "Séance Essentielle + site vitrine", "prix": "600 €", "detail_prix": "au lieu de 640 €", "phare": true, "inclus": ["Séance Essentielle incluse", "Site vitrine 1 page inclus", "40 € d'économie"] }
-      ],
+      "formules": [],
       "options": [],
-      "note": "Prix TVA comprise."
+      "note": "",
+      "promesse": "Un site à votre image, simple à trouver et agréable à parcourir.",
+      "etapes": [
+        {
+          "titre": "On échange",
+          "texte": "Vous me parlez de votre commerce, de vos clients et de ce que vous voulez montrer."
+        },
+        {
+          "titre": "Votre maquette offerte",
+          "texte": "Je vous montre à quoi pourrait ressembler votre page d'accueil, avant tout engagement."
+        },
+        {
+          "titre": "Un devis clair",
+          "texte": "Un prix fixe et détaillé, adapté à ce dont vous avez vraiment besoin."
+        },
+        {
+          "titre": "Mise en ligne",
+          "texte": "Je finalise avec vos textes et vos photos, et votre site est en ligne."
+        }
+      ],
+      "devis_seulement": true,
+      "facteurs": [
+        "Le nombre de pages et de langues",
+        "Les textes et les photos : fournis par vous ou créés pour vous",
+        "Les fonctions utiles : réservation, prise de rendez-vous, carte, avis",
+        "Le temps nécessaire pour reprendre un site existant"
+      ],
+      "galerie": [
+        "images/formules/site-vitrine.jpg",
+        "images/formules/pack-photo-site.jpg"
+      ],
+      "hero": "images/commerces/outils-miroir.jpg",
+      "appel": "images/commerces/barbier-portrait-miroir.jpg",
+      "recevez": [
+        {
+          "titre": "Adapté au téléphone",
+          "texte": "La plupart de vos clients vous cherchent sur leur téléphone."
+        },
+        {
+          "titre": "Bien présenté sur Google",
+          "texte": "Votre nom, votre métier et votre ville, au bon endroit."
+        },
+        {
+          "titre": "Vos horaires, votre adresse",
+          "texte": "Et un bouton pour appeler ou venir en un geste."
+        },
+        {
+          "titre": "À votre image",
+          "texte": "Vos couleurs, votre ambiance, vos vraies photos."
+        },
+        {
+          "titre": "Réservation possible",
+          "texte": "Prise de rendez-vous ou de table, si vous en avez besoin."
+        },
+        {
+          "titre": "Une maquette offerte",
+          "texte": "Vous voyez votre site avant de décider quoi que ce soit."
+        }
+      ],
+      "exemples": [
+        {
+          "titre": "Le salon de coiffure",
+          "texte": "Une page claire : les prestations, l'équipe, les horaires, et un bouton pour prendre rendez-vous.",
+          "points": [
+            "1 page",
+            "Prise de rendez-vous",
+            "Photos du salon et de l'équipe"
+          ]
+        },
+        {
+          "titre": "Le restaurant",
+          "texte": "La carte, l'ambiance de la salle, les horaires, la réservation d'une table et les avis Google.",
+          "points": [
+            "1 à 3 pages",
+            "Carte et réservation",
+            "Photos des plats et de la salle"
+          ]
+        },
+        {
+          "titre": "L'artisan ou la boutique",
+          "texte": "Vos réalisations ou vos produits mis en valeur, votre zone d'intervention et un formulaire de contact.",
+          "points": [
+            "Plusieurs pages",
+            "Réalisations ou produits",
+            "Formulaire de demande"
+          ]
+        }
+      ]
     }
   ],
   "faq": {
     "particuliers": [
-      { "question": "Quand est-ce que je reçois mes photos ?", "answer": "Le délai dépend de la période et de la séance : je vous l'indique dès la réservation. Vos photos vous attendent ensuite dans votre galerie privée en ligne." },
-      { "question": "Combien de photos vais-je recevoir ?", "answer": "Il n'y a aucune limite sur le nombre de photos livrées, quelle que soit la formule." },
-      { "question": "Vous vous déplacez ?", "answer": "Oui, partout en Wallonie et à Bruxelles. Le déplacement est gratuit jusqu'à 15 km d'Ath ; au-delà, il est compté 0,40 € par km, aller-retour, et indiqué à l'avance." },
-      { "question": "Comment réserver une date ?", "answer": "Envoyez-moi un message via la page contact, je vous réponds sous 48 h. Un acompte de 30 % bloque la date, le solde est réglé le jour de la séance." },
-      { "question": "Je ne sais pas quelle formule choisir", "answer": "Pas de souci : décrivez-moi votre projet en quelques mots et je vous conseille la formule la plus adaptée." }
+      {
+        "question": "Quand est-ce que je reçois mes photos ?",
+        "answer": "Le délai dépend de la période et de la séance : je vous l'indique dès la réservation. Vos photos vous attendent ensuite dans votre galerie privée en ligne."
+      },
+      {
+        "question": "Combien de photos vais-je recevoir ?",
+        "answer": "Il n'y a aucune limite sur le nombre de photos livrées, quelle que soit la formule."
+      },
+      {
+        "question": "Vous vous déplacez ?",
+        "answer": "Oui, partout en Wallonie et à Bruxelles. Le déplacement est gratuit jusqu'à 15 km d'Ath ; au-delà, il est compté 0,40 € par km, aller-retour, et indiqué à l'avance."
+      },
+      {
+        "question": "Comment réserver une date ?",
+        "answer": "Envoyez-moi un message via la page contact, je vous réponds sous 48 h. Un acompte de 30 % bloque la date, le solde est réglé le jour de la séance."
+      },
+      {
+        "question": "Je ne sais pas quelle formule choisir",
+        "answer": "Pas de souci : décrivez-moi votre projet en quelques mots et je vous conseille la formule la plus adaptée."
+      }
     ],
     "commerces": [
-      { "question": "Où pourrai-je utiliser les photos ?", "answer": "Sur votre fiche Google, vos réseaux sociaux et votre site internet : elles sont préparées pour ça." },
-      { "question": "Pourquoi un prix différent des particuliers ?", "answer": "La durée est la même, mais une séance pour un commerce demande un peu plus : on prépare ensemble la liste des photos utiles, je livre des formats prêts pour Google, vos réseaux et votre site, et vous pouvez utiliser les photos pour votre publicité (site, menus, flyers)." },
-      { "question": "La séance se fait dans mon commerce ?", "answer": "Oui, je viens sur place, partout en Wallonie et à Bruxelles. Le déplacement est gratuit jusqu'à 15 km d'Ath ; au-delà, il est compté 0,40 € par km, aller-retour, et indiqué à l'avance." },
-      { "question": "Quand est-ce que je reçois les photos ?", "answer": "Le délai dépend de la période et de la séance : je vous l'indique dès la réservation. Vos photos vous attendent ensuite dans votre galerie privée en ligne." },
-      { "question": "Comment se passe la création du site ?", "answer": "Je vous prépare d'abord une maquette gratuite et sans engagement. Si elle vous plaît, je finalise le site avec vos photos et vos informations." },
-      { "question": "Comment réserver ?", "answer": "Envoyez-moi un message via la page contact, je vous réponds sous 48 h. Pour la séance photo, un acompte de 30 % bloque la date, le solde est réglé le jour de la séance." }
+      {
+        "question": "Où pourrai-je utiliser les photos ?",
+        "answer": "Sur votre fiche Google, vos réseaux sociaux et votre site internet : elles sont préparées pour ça."
+      },
+      {
+        "question": "Pourquoi un prix différent des particuliers ?",
+        "answer": "La durée est la même, mais une séance pour un commerce demande un peu plus : on prépare ensemble la liste des photos utiles, je livre des formats prêts pour Google, vos réseaux et votre site, et vous pouvez utiliser les photos pour votre publicité (site, menus, flyers)."
+      },
+      {
+        "question": "La séance se fait dans mon commerce ?",
+        "answer": "Oui, je viens sur place, partout en Wallonie et à Bruxelles. Le déplacement est gratuit jusqu'à 15 km d'Ath ; au-delà, il est compté 0,40 € par km, aller-retour, et indiqué à l'avance."
+      },
+      {
+        "question": "Quand est-ce que je reçois les photos ?",
+        "answer": "Le délai dépend de la période et de la séance : je vous l'indique dès la réservation. Vos photos vous attendent ensuite dans votre galerie privée en ligne."
+      },
+      {
+        "question": "Combien coûte un site internet ?",
+        "answer": "Chaque commerce a des besoins différents : une page ou plusieurs, des photos à créer ou non, une réservation en ligne… C'est pour ça que je vous fais un devis après avoir vu votre maquette. Le prix est fixé avant de commencer."
+      },
+      {
+        "question": "Et pour une journée entière ou plusieurs établissements ?",
+        "answer": "C'est la formule Sur mesure : décrivez-moi votre besoin (chantier, produits, événement d'entreprise…), je vous envoie un devis détaillé sous 48 h."
+      },
+      {
+        "question": "Comment se passe la création du site ?",
+        "answer": "On en parle d'abord quelques minutes. Je vous prépare ensuite une maquette offerte de votre page d'accueil, puis un devis clair et détaillé. Si tout vous convient, je finalise le site avec vos textes et vos photos."
+      },
+      {
+        "question": "Comment réserver ?",
+        "answer": "Envoyez-moi un message via la page contact, je vous réponds sous 48 h. Pour la séance photo, un acompte de 30 % bloque la date, le solde est réglé le jour de la séance."
+      }
     ]
-  }
+  },
+  "mention_tva": "TVA non applicable : régime particulier de franchise des petites entreprises."
 }

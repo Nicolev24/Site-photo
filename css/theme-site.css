@@ -299,3 +299,163 @@ html[data-theme] .univers-entete-titre {
   .tarifs-page .tp-options, .tarifs-page .tp-faq { padding: 44px 20px 0; }
   .tarifs-page .tp-autres { padding: 44px 20px 56px; }
 }
+
+/* ===== Tarifs refaits (21 décembre 2026, validés par Nicolas) : pages racontées (classe .tl). ===== */
+
+.tl h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); line-height: 1.1; text-transform: uppercase; }
+.tl h2 em { font-style: italic; text-transform: none; }
+.tl .tp-chapo { margin-left: auto; margin-right: auto; }
+
+/* --- Boutons sur photo --- */
+.tl-boutons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.tl .tl-btn-clair { background: #f3f3f5; color: #121214; border: 1px solid #f3f3f5; }
+.tl .tl-btn-clair:hover { background: transparent; color: #f3f3f5; }
+.tl .tl-btn-contour { background: transparent; color: #f3f3f5; border: 1px solid rgba(243, 243, 245, .7); }
+.tl .tl-btn-contour:hover { background: #f3f3f5; color: #121214; }
+
+/* --- Page Tarifs : bande « toujours inclus » --- */
+.tarifs-page .tl-inclus-bande { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; padding: 34px 24px 72px; font-size: .9rem; color: var(--couleur-texte-attenue); }
+.tl-inclus-bande span { display: inline-flex; align-items: center; gap: 8px; }
+.tp-tuile-prix { letter-spacing: .01em; }
+
+/* --- Ouverture d'un projet : grande photo --- */
+.tarifs-page .tl-hero { position: relative; min-height: min(78vh, 720px); display: flex; align-items: flex-end; overflow: hidden; color: #f3f3f5; background: #161618; }
+.tl-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: tl-zoom 14s ease-out both; }
+@keyframes tl-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+.tl-hero-voile { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 10, 12, .86) 0%, rgba(10, 10, 12, .45) 42%, rgba(10, 10, 12, .1) 75%); }
+.tl-hero-texte { position: relative; width: 100%; padding: 120px 24px 64px; }
+.tl-hero .tp-eyebrow { color: rgba(243, 243, 245, .75); }
+.tl-hero h1 { font-size: clamp(2.8rem, 7vw, 5.4rem); }
+.tl-promesse { margin-top: 14px !important; max-width: 30em; font-size: 1.12rem; line-height: 1.55; color: rgba(243, 243, 245, .9); }
+.tl-retour { position: absolute; z-index: 2; top: 28px; left: max(24px, calc((100vw - 1180px) / 2 + 24px)); color: rgba(243, 243, 245, .85); text-decoration: none; font-size: .85rem; letter-spacing: .04em; }
+.tl-hero-texte > * { animation: tl-monte .9s cubic-bezier(.2, .7, .2, 1) both; }
+.tl-hero-texte > *:nth-child(3) { animation-delay: .08s; }
+.tl-hero-texte > *:nth-child(4) { animation-delay: .16s; }
+.tl-hero-texte > *:nth-child(5) { animation-delay: .24s; }
+@keyframes tl-monte { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* --- Titres de section --- */
+.tl-titre-section { text-align: center; margin-bottom: 44px; }
+.tarifs-page.tl .tp-formules { padding-top: 88px; scroll-margin-top: 70px; }
+.tl .tp-carte h3 { font-family: "Cormorant Garamond", serif; font-weight: 400; font-size: 1.7rem; text-transform: uppercase; }
+.tl .tl-devis { font-size: 2.3rem !important; font-style: italic; }
+.tl .tp-carte.est-devis { background: transparent; border-style: dashed; }
+.tl .tp-carte.est-devis.est-phare { border-style: solid; background: var(--couleur-carte); }
+
+/* --- Quelques images --- */
+.tarifs-page .tl-galerie { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 88px 24px 0; max-width: 1180px; }
+.tl-galerie.tl-g2 { grid-template-columns: 1.4fr 1fr; max-width: 1000px; }
+.tl-galerie figure { margin: 0; aspect-ratio: 4/5; overflow: hidden; border-radius: var(--rayon-bordure); background: var(--couleur-carte); }
+.tl-galerie.tl-g2 figure { aspect-ratio: 16/11; }
+.tl-galerie figure:nth-child(2), .tl-galerie figure:nth-child(4) { transform: translateY(28px); }
+.tl-galerie.tl-g2 figure:nth-child(2) { transform: none; }
+.tl-galerie img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.tl-galerie figure:hover img { transform: scale(1.04); }
+.tl-galerie-lien { grid-column: 1 / -1; justify-self: center; display: inline-flex; align-items: center; gap: 8px; margin-top: 46px; color: var(--couleur-texte); text-decoration: none; font-size: .76rem; letter-spacing: .16em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 4px; }
+
+/* --- Ce qui fait varier le prix (site) --- */
+.tarifs-page .tl-facteurs { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 96px 24px 0; max-width: 1080px; }
+.tl-facteurs .tp-chapo { margin-left: 0; }
+.tl-facteurs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.tl-facteurs li { display: grid; grid-template-columns: 18px 1fr; gap: 14px; padding: 18px 0; border-top: 1px solid var(--couleur-bordure); line-height: 1.5; }
+.tl-facteurs li:last-child { border-bottom: 1px solid var(--couleur-bordure); }
+.tl-facteurs li svg { margin-top: 3px; }
+
+/* --- Comment ça se passe --- */
+.tarifs-page .tl-etapes { margin-top: 104px; padding: 88px 0 92px; background: var(--couleur-fond-alt, rgba(0, 0, 0, .03)); text-align: center; }
+.tl-etapes ol { list-style: none; margin: 50px 0 0; padding: 0 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; text-align: left; counter-reset: none; }
+.tl-etapes li { position: relative; padding-top: 22px; border-top: 1px solid var(--couleur-texte); }
+.tl-num { display: block; font-family: "Cormorant Garamond", serif; font-size: 2.4rem; line-height: 1; font-style: italic; color: var(--couleur-texte-attenue); }
+.tl-etapes h3 { font-family: "Cormorant Garamond", serif; font-weight: 400; font-size: 1.45rem; text-transform: uppercase; margin: 14px 0 8px; }
+.tl-etapes p { color: var(--couleur-texte-attenue); line-height: 1.6; font-size: .95rem; }
+
+/* Les blocs Options et Questions gardent leur style ; un peu plus d'air. */
+.tarifs-page.tl .tp-options, .tarifs-page.tl .tp-faq { padding-top: 88px; }
+
+/* --- Appel final sur photo --- */
+.tarifs-page .tl-appel { position: relative; margin-top: 104px; min-height: 460px; display: flex; align-items: center; overflow: hidden; color: #f3f3f5; text-align: center; background: #161618; }
+.tl-appel > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tl-appel-voile { position: absolute; inset: 0; background: rgba(10, 10, 12, .62); }
+.tl-appel-texte { position: relative; padding: 88px 24px; }
+.tl-appel-texte p { margin: 16px auto 0 !important; max-width: 32em; color: rgba(243, 243, 245, .88); line-height: 1.6; }
+.tl-appel .tl-boutons { justify-content: center; }
+.tarifs-page.tl .tp-autres { padding-top: 72px; }
+.tl-tva { padding: 40px 24px 72px; text-align: center; font-size: .82rem; color: var(--couleur-texte-attenue); }
+
+/* --- Téléphone --- */
+@media (max-width: 860px) {
+  .tarifs-page .tl-hero { min-height: 74vh; }
+  .tl-hero-texte { padding: 100px 20px 44px; }
+  .tl-retour { left: 20px; top: 20px; }
+  .tl-boutons .btn { flex: 1 1 100%; justify-content: center; }
+  .tarifs-page.tl .tp-formules { padding-top: 64px; }
+  .tl-titre-section { margin-bottom: 34px; }
+  .tarifs-page .tl-galerie { grid-template-columns: 1fr 1fr; padding-top: 64px; gap: 10px; }
+  .tl-galerie.tl-g2 { grid-template-columns: 1fr; }
+  .tl-galerie figure:nth-child(2), .tl-galerie figure:nth-child(4) { transform: translateY(20px); }
+  .tarifs-page .tl-facteurs { grid-template-columns: 1fr; gap: 28px; padding-top: 72px; }
+  .tarifs-page .tl-etapes { margin-top: 80px; padding: 64px 0 68px; }
+  .tl-etapes ol { grid-template-columns: 1fr; gap: 26px; margin-top: 36px; }
+  .tarifs-page .tl-appel { margin-top: 80px; min-height: 420px; }
+  .tarifs-page.tl .tp-options, .tarifs-page.tl .tp-faq { padding-top: 64px; }
+  .tarifs-page .tl-inclus-bande { flex-direction: column; align-items: center; padding-bottom: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl-hero > img, .tl-hero-texte > * { animation: none; }
+}
+
+.tl-appel h2, .tl-appel h2 em, .tl-hero h1 { color: #f3f3f5; }
+.tarifs-page .tl-tva { display: block; max-width: none; text-align: center !important; }
+.tarifs-page .tl-inclus-bande + .tl-appel { margin-top: 0; }
+
+/* --- Ce que vous recevez (v2) --- */
+.tarifs-page .tl-recevez { padding: 96px 24px 0; max-width: 1080px; scroll-margin-top: 70px; }
+.tl-recevez ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 36px; }
+.tl-recevez li { padding-top: 18px; border-top: 1px solid var(--couleur-bordure); }
+.tl-recevez .tl-num { font-size: 1.6rem; }
+.tl-recevez h3 { font-family: "Cormorant Garamond", serif; font-weight: 400; font-size: 1.35rem; text-transform: uppercase; margin: 10px 0 6px; }
+.tl-recevez p { color: var(--couleur-texte-attenue); line-height: 1.6; font-size: .95rem; }
+
+/* --- Bandeau « Besoin de plus ? » --- */
+.tl-sur-mesure { display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1080px; margin: 30px auto 0; padding: 22px 28px; border: 1px solid var(--couleur-bordure); border-radius: var(--rayon-bordure); color: var(--couleur-texte); text-decoration: none; transition: border-color .25s, background .25s; }
+.tl-sur-mesure:hover { border-color: var(--couleur-texte); background: var(--couleur-carte); }
+.tl-sur-mesure span:first-child { line-height: 1.55; color: var(--couleur-texte-attenue); }
+.tl-sur-mesure b { color: var(--couleur-texte); font-weight: 500; margin-right: 4px; }
+.tl-sur-mesure-lien { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font-size: .76rem; letter-spacing: .16em; text-transform: uppercase; }
+.tp-grille.tp-n2 + .tp-inclus + .tl-sur-mesure { max-width: 760px; }
+
+/* --- Exemples de sites --- */
+.tarifs-page .tl-exemples { padding: 96px 24px 0; max-width: 1080px; }
+.tl-ex-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.tl-ex-grille article { padding: 30px 28px; background: var(--couleur-carte); border: 1px solid var(--couleur-bordure); border-radius: var(--rayon-bordure); }
+.tl-ex-grille h3 { font-family: "Cormorant Garamond", serif; font-weight: 400; font-size: 1.55rem; text-transform: uppercase; }
+.tl-ex-grille p { margin-top: 10px !important; color: var(--couleur-texte-attenue); line-height: 1.6; font-size: .95rem; }
+.tl-ex-grille ul { list-style: none; margin: 18px 0 0; padding: 16px 0 0; border-top: 1px solid var(--couleur-bordure); display: grid; gap: 8px; }
+.tl-ex-grille li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; font-size: .92rem; }
+
+/* --- Questionnaire « 3 questions » --- */
+.tarifs-page .tl-devis-form { padding: 96px 24px 0; max-width: 820px; scroll-margin-top: 70px; }
+.tl-q { display: grid; gap: 30px; padding: 40px; background: var(--couleur-carte); border: 1px solid var(--couleur-bordure); border-radius: var(--rayon-bordure); }
+.tl-q fieldset { border: 0; margin: 0; padding: 0; }
+.tl-q legend { display: flex; align-items: baseline; gap: 12px; font-family: "Cormorant Garamond", serif; font-size: 1.4rem; text-transform: uppercase; margin-bottom: 14px; }
+.tl-q legend .tl-num { font-size: 1.4rem; }
+.tl-choix { display: flex; flex-wrap: wrap; gap: 10px; }
+.tl-choix input { position: absolute; opacity: 0; pointer-events: none; }
+.tl-choix span { display: inline-block; padding: 11px 18px; border: 1px solid var(--couleur-bordure); border-radius: 999px; cursor: pointer; font-size: .92rem; transition: background .2s, color .2s, border-color .2s; }
+.tl-choix label:hover span { border-color: var(--couleur-texte); }
+.tl-choix input:checked + span { background: var(--couleur-texte); color: var(--couleur-sur-accent); border-color: var(--couleur-texte); }
+.tl-choix input:focus-visible + span { outline: 2px solid var(--couleur-texte); outline-offset: 2px; }
+.tl-q .btn { justify-self: center; margin-top: 6px; }
+
+@media (max-width: 860px) {
+  .tarifs-page .tl-recevez, .tarifs-page .tl-exemples, .tarifs-page .tl-devis-form { padding-top: 72px; }
+  .tl-recevez ul { grid-template-columns: 1fr; gap: 26px; }
+  .tl-ex-grille { grid-template-columns: 1fr; }
+  .tl-sur-mesure { flex-direction: column; align-items: flex-start; }
+  .tl-q { padding: 28px 22px; }
+  .tl-q .btn { justify-self: stretch; justify-content: center; }
+}
+.tl-choix label { position: relative; }
+.tarifs-page .tl-galerie.tl-g3 { grid-template-columns: repeat(3, 1fr); max-width: 900px; }
+.tl-galerie.tl-g3 figure:nth-child(2) { transform: translateY(28px); }
+@media (max-width: 860px) { .tarifs-page .tl-galerie.tl-g3 { grid-template-columns: 1fr 1fr; } .tl-galerie.tl-g3 figure:nth-child(3) { grid-column: 1 / -1; aspect-ratio: 4/3; } }
