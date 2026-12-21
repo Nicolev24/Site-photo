@@ -17,6 +17,13 @@
 - Boutons : **fins, contour, en pilule** (`border-radius: 999px`). « Réserver » dans la barre : 36 px de haut, partout identique.
 - Mode jour/nuit : `js/theme.js` (clé `localStorage` **`theme`** = `jour`|`nuit`, posé avant l'affichage). **Une seule icône** : lune en jour, soleil en nuit. Sur téléphone, le bouton est dans le menu (« Mode nuit / Mode jour »), comme l'accueil.
 
+## Refonte typographique (maquette, 21 décembre 2026, en attente de « validé »)
+Demande de Nicolas : site plus « waouh », moderne, qui plaise aux jeunes ; il garde les couleurs, doute de la police et de l'emplacement des textes.
+- Maquette : `labo/refonte/` (copies de index, moi, travail, services, tarifs-mariage, tarifs-photos-commerce, contact, générées avec `<base href="/">` + noindex) ; couche `labo/refonte/refonte.css` + `refonte.js`.
+- Polices proposées : **Instrument Serif** (titres, en minuscules naturelles, grands, serrés, mot en italique) + **Geist** (texte et libellés), fichiers dans `labo/refonte/polices/` (licence OFL). Astuce de maquette : elles prennent les noms « Cormorant Garamond » et « Jost », donc tout le site bascule sans toucher aux autres fichiers.
+- Aussi : boutons rectangulaires fins (comme les galeries), plus de petits traits courbes, bandeau « Faisons connaissance » sans encadré gris, titres qui montent doucement à l'apparition.
+- Si validé : remplacer les polices dans `fonts/` + `css/style.css`/`css/accueil.css`, retirer `text-transform: uppercase` des titres dans `css/theme-site.css`, `css/style.css`, `css/accueil.css` (et non par JS), puis faire de même dans l'admin et la galerie.
+
 ## Fichiers
 - `css/theme-site.css` : palette (`html[data-theme="jour|nuit"]`), titres, boutons, bouton lune/soleil, texte clair sur photo plein écran.
 - `css/theme-site-auto.css` : **généré** — `python3 outils/theme-neutre.py` (relancer si `css/style.css` change).
