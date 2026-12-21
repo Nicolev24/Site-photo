@@ -193,7 +193,7 @@ ul, ol { list-style: none; }
 .tete:focus-within { transform: none; }
 .tete .nom { font-weight: 600; letter-spacing: -.035em; font-size: 1.125rem; white-space: nowrap; transition: opacity .4s; }
 .tete.debut .nom { position: absolute; opacity: 0; pointer-events: none; }
-.tete .cta { transition: opacity .35s; } .tete.debut .cta { opacity: 0; pointer-events: none; }
+.tete { overflow-x: clip; overflow-y: visible; } .tete .cta { transition: opacity .35s, margin-right .6s var(--sortie); } .tete.debut .cta { opacity: 0; pointer-events: none; margin-right: calc(-1 * var(--place-cta, 170px)); }
 .jourdhui { display: inline-flex; align-items: center; gap: 9px; font-size: .875rem; letter-spacing: -.005em; white-space: nowrap; }
 .jourdhui svg { width: 20px; height: 20px; overflow: visible; }
 .jourdhui b { font-weight: 500; }

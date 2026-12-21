@@ -265,6 +265,10 @@
     addEventListener("keydown", (e) => { if (((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) && !F.tel()) { e.preventDefault(); tete.classList.remove("haut"); ouvrirH(true); } });
     setInterval(() => F.$$(".jourdhui").forEach((j) => (j.innerHTML = F.aujourdhui())), 30000);
 
+    // tant que « Réserver » est caché (ouverture), le menu occupe sa place jusqu'au bord
+    const placeCta = () => { const b = F.$(".cta", tete); if (b.offsetWidth) tete.style.setProperty("--place-cta", b.offsetWidth + parseFloat(getComputedStyle(tete).columnGap || 0) + "px"); };
+    placeCta(); document.fonts?.ready.then(placeCta); addEventListener("resize", placeCta);
+
     // le trait qui glisse sous les liens
     const nav = F.$(".tete nav"), sous = F.$(".sous", nav), as = F.$$("a", nav), base = as.find((a) => a.hasAttribute("aria-current")); let der = null;
     const viser = (a) => { if (!a) { nav.classList.remove("vu"); return; } const g = a.offsetLeft + 13, d = nav.clientWidth - a.offsetLeft - a.offsetWidth + 13; nav.classList.toggle("vers-droite", !!der && a.offsetLeft > der.offsetLeft); nav.classList.toggle("vers-gauche", !!der && a.offsetLeft < der.offsetLeft); if (!nav.classList.contains("vu")) { sous.style.transition = "opacity .2s"; } else sous.style.transition = ""; sous.style.setProperty("--g", g + "px"); sous.style.setProperty("--d", d + "px"); nav.classList.add("vu"); der = a; };
