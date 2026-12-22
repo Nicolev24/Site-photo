@@ -32,6 +32,7 @@
           "nom": "Cérémonie",
           "duree": "Environ 2 h 30",
           "prix": "300 €",
+          "ensemble": "L'essentiel de votre mariage : votre oui, les photos avec vos proches, puis un moment rien qu'à deux.",
           "phare": false,
           "inclus": [
             "Mairie ou église",
@@ -47,6 +48,7 @@
           "nom": "Demi-journée",
           "duree": "Environ 5 h 30",
           "prix": "590 €",
+          "ensemble": "Le temps de vivre la cérémonie sans courir, puis de rester avec vos invités pour le vin d'honneur.",
           "phare": true,
           "inclus": [
             "Préparatifs ou cérémonie",
@@ -62,6 +64,7 @@
           "nom": "Journée complète",
           "duree": "Environ 10 h",
           "prix": "990 €",
+          "ensemble": "Toute l'histoire, des préparatifs à l'ouverture du bal. Au fil des heures, vous oubliez l'appareil.",
           "phare": false,
           "inclus": [
             "Des préparatifs à l'ouverture du bal",
@@ -131,7 +134,11 @@
         }
       ],
       "options": [],
-      "note": "Un acompte de 30 % bloque la date, le solde se règle le jour J."
+      "note": "Un acompte de 30 % bloque la date, le solde se règle le jour J.",
+      "fil": {
+        "avant": "On parle de votre journée, des lieux et de l'horaire. Le jour J, vous n'avez plus à y penser.",
+        "apres": "Je trie, je retouche avec soin, puis vos photos arrivent dans votre galerie privée."
+      }
     },
     {
       "id": "seance",
@@ -155,6 +162,7 @@
           "nom": "Formule découverte",
           "duree": "Environ 1 h",
           "prix": "120 €",
+          "ensemble": "On fait connaissance, vous vous détendez, et les photos viennent toutes seules.",
           "phare": false,
           "inclus": [
             "1 lieu",
@@ -166,6 +174,7 @@
           "nom": "Formule complète",
           "duree": "Environ 2 h",
           "prix": "200 €",
+          "ensemble": "Le temps d'oublier l'appareil, de changer de lieu et d'essayer plusieurs ambiances.",
           "phare": true,
           "inclus": [
             "Plusieurs lieux possibles",
@@ -224,7 +233,11 @@
           "detail": ""
         }
       ],
-      "note": "Un acompte de 30 % bloque la date."
+      "note": "Un acompte de 30 % bloque la date.",
+      "fil": {
+        "avant": "On choisit le lieu, le bon moment et la tenue. Vous arrivez l'esprit léger.",
+        "apres": "Je trie, je retouche avec soin, puis vos photos arrivent dans votre galerie privée."
+      }
     },
     {
       "id": "evenement",
@@ -248,6 +261,7 @@
           "nom": "Événement 2 heures",
           "duree": "Jusqu'à 2 h sur place",
           "prix": "200 €",
+          "ensemble": "Les moments forts et les photos de groupe, sans interrompre la fête.",
           "phare": false,
           "inclus": [
             "Anniversaire, baptême, communion",
@@ -259,6 +273,7 @@
           "nom": "Événement 4 heures",
           "duree": "Jusqu'à 4 h sur place",
           "prix": "360 €",
+          "ensemble": "Les moments forts, et tout ce qui se passe entre eux : les rires, les retrouvailles, l'ambiance.",
           "phare": true,
           "inclus": [
             "Tout l'événement ou presque",
@@ -270,6 +285,7 @@
           "nom": "Événement 6 heures",
           "duree": "Jusqu'à 6 h sur place",
           "prix": "490 €",
+          "ensemble": "La fête du début à la fin, ou presque. J'ai le temps de me faire oublier et de tout raconter.",
           "phare": false,
           "inclus": [
             "Fête, soirée, journée d'entreprise",
@@ -321,7 +337,11 @@
         }
       ],
       "options": [],
-      "note": "Un acompte de 30 % bloque la date."
+      "note": "Un acompte de 30 % bloque la date.",
+      "fil": {
+        "avant": "On voit ensemble le déroulé et les moments à ne pas manquer.",
+        "apres": "Je trie, je retouche, puis vous partagez la galerie avec tous vos invités."
+      }
     },
     {
       "id": "photos-commerce",
@@ -345,6 +365,7 @@
           "nom": "Séance Essentielle",
           "duree": "Environ 1 h sur place",
           "prix": "150 €",
+          "ensemble": "On va droit au but : les photos de votre liste, celles dont vous avez besoin maintenant.",
           "phare": false,
           "inclus": [
             "Liste des photos préparée ensemble",
@@ -356,6 +377,7 @@
           "nom": "Séance Complète",
           "duree": "Environ 2 h sur place",
           "prix": "230 €",
+          "ensemble": "Le temps de montrer tout votre commerce : le lieu, les produits, et votre équipe au travail.",
           "phare": true,
           "inclus": [
             "Votre lieu, vos produits et votre équipe",
@@ -367,6 +389,7 @@
           "nom": "Sur mesure",
           "duree": "Journée, plusieurs lieux ou événement",
           "prix": "Sur devis",
+          "ensemble": "On construit le programme ensemble, selon votre activité et ce que vous voulez montrer.",
           "devis": true,
           "phare": false,
           "inclus": [
@@ -448,7 +471,11 @@
         }
       ],
       "options": [],
-      "note": ""
+      "note": "",
+      "fil": {
+        "avant": "On fixe un créneau qui vous arrange et la liste des photos utiles.",
+        "apres": "Je trie et je retouche. Vos photos sont prêtes pour Google, vos réseaux et votre site."
+      }
     },
     {
       "id": "site",

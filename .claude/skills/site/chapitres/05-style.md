@@ -51,5 +51,9 @@ Un seul point d'attention par écran, de l'espace, hiérarchie claire ; pas de p
 ---
 [← Table des matières](../SKILL.md)
 
-## Les prix : discrets, la durée en grand (demande de Nicolas, 22 décembre 2026)
-« Ce qu'il faut surtout montrer, c'est le travail et pas le prix. » Sur la page d'un projet, le prix (`.montant`) reste petit (~2,25 rem au plus). **Sur PC (≥ 900 px)**, c'est la durée (`.duree-dite`, lue dans `duree` : « Environ » / « 5 h 30 » / « ensemble ») qui répond en grand à « Combien de temps ensemble ? », avec ce qui est compris à droite et le prix en face du bouton. Sur téléphone et tablette : liste, puis petit prix (« nickel »). Page Tarifs : les « dès … € » gardent leur taille d'origine sur PC (Nicolas préférait). L'ancien prix géant est abandonné. Styles dans `css/site-pages.css`.
+## Pas de gros chiffres : ce qu'on fait ensemble (demandes de Nicolas, 22 décembre 2026)
+« Évite de mettre des chiffres en trop gros, que ce soit le timing ou le prix » ; « ce qu'il faut surtout montrer, c'est le travail ». Page d'un projet, bloc « Ce qu'on fait ensemble » :
+- **PC (≥ 900 px)** : `.fil` en trois colonnes, Avant / Ensemble (durée en petit) / Après. La phrase du milieu (`ensemble` de chaque formule) dit ce qu'on vit et pourquoi ce temps-là ; dessous, ce qui est compris ; pour le mariage, la barre des moments (la barre des heures est cachée) ; le prix en petit, en face du bouton. Textes : `projets[].fil.avant`, `.fil.apres`, `formules[].ensemble` (`content/tarifs.json`, modifiables dans l'admin).
+- **Téléphone et tablette** : liste, petit prix, barre (validé : « nickel »).
+- **Page Tarifs** : les « dès … € » gardent leur taille d'origine sur PC.
+Abandonnés : le prix géant, puis la durée géante (« 5 h 30 »).
