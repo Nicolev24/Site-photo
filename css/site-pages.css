@@ -33,7 +33,7 @@
 .lignes { border-bottom: 1px solid var(--trait); }
 .ligne { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 6px 24px; padding: clamp(20px, 2.3vw, 36px) var(--marge) clamp(22px, 2.6vw, 40px); border-top: 1px solid var(--trait); }
 .ligne h2 { font-weight: 460; font-size: clamp(2.5rem, 7.6vw, 7.6rem); line-height: .96; letter-spacing: -.045em; font-stretch: 100%; transition: font-stretch .55s var(--sortie), opacity .3s; }
-.ligne .des { font-size: clamp(1.0625rem, 1.3vw, 1.3rem); font-weight: 500; letter-spacing: -.02em; white-space: nowrap; } .ligne .pour { grid-column: 1; color: var(--doux); font-size: clamp(1rem, 1.3vw, 1.25rem); letter-spacing: -.012em; }
+.ligne .des { font-size: clamp(1.0625rem, 2.3vw, 2.25rem); font-weight: 500; letter-spacing: -.035em; white-space: nowrap; } .ligne .pour { grid-column: 1; color: var(--doux); font-size: clamp(1rem, 1.3vw, 1.25rem); letter-spacing: -.012em; }
 .ligne .rideau { display: none; }
 .apercu { position: fixed; left: 0; top: 0; z-index: 20; width: clamp(230px, 23vw, 360px); aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--r-bloc); pointer-events: none; opacity: 0; transition: opacity .2s; will-change: transform; }
 .apercu.vue { opacity: 1; } .apercu img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .22s; } .apercu img.la { opacity: 1; }
@@ -58,6 +58,7 @@
 .montant { grid-column: 9 / -1; align-self: end; justify-self: end; display: flex; align-items: baseline; gap: .12em; font-weight: 460; font-size: clamp(1.75rem, 2.2vw, 2.25rem); letter-spacing: -.04em; line-height: 1.2; font-feature-settings: "tnum"; overflow: hidden; padding: .06em .05em .1em 0; margin-left: -.03em; }
 .montant .c { display: inline-block; height: 1.2em; line-height: 1.2; clip-path: inset(0 -.2em); margin-right: -.115em; } .montant .c > span { display: block; transition: transform .8s var(--ressort); } .montant .c i { display: block; height: 1.2em; font-style: normal; }
 .montant.texte { font-size: clamp(1.5rem, 1.9vw, 2rem); }
+.duree-dite { display: none; } .agir { grid-column: 1 / -1; }
 .compris { grid-column: 1 / span 7; } .compris li { padding: clamp(13px, 1.2vw, 18px) 0; border-top: 1px solid var(--trait); font-size: clamp(1.125rem, 1.5vw, 1.5rem); letter-spacing: -.018em; line-height: 1.3; } .compris li:last-child { border-bottom: 1px solid var(--trait); }
 .journee { grid-column: 1 / -1; position: relative; } .journee .rail { position: relative; height: 68px; background: color-mix(in srgb, var(--encre) 8%, transparent); border-radius: var(--rond); }
 .journee .rail i { position: absolute; top: 0; bottom: 0; left: 0; right: 0; background: var(--encre); clip-path: inset(5px max(5px, var(--d)) 5px max(5px, var(--g)) round 999px); transition: --g .3s cubic-bezier(.3, 0, .1, 1), --d .7s var(--ressort); }
@@ -94,6 +95,16 @@
 .directs { grid-column: 10 / -1; display: grid; gap: 26px; align-content: start; } .directs li a, .directs li span:last-child { font-weight: 500; font-size: 1.125rem; letter-spacing: -.022em; overflow-wrap: anywhere; } .directs small { display: block; color: var(--doux); font-size: .9375rem; } .directs a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ============================================================ TABLETTE ET TÉLÉPHONE */
+/* Sur ordinateur, la durée répond en grand à « Combien de temps ensemble ? » ; le prix reste petit, en face du bouton. */
+@media (min-width: 900px) {
+  .duree .duree-dite { grid-column: 1 / span 7; align-self: end; display: grid; gap: 10px; } .duree-dite small { font-size: clamp(1.25rem, 1.8vw, 1.75rem); letter-spacing: -.025em; color: var(--doux); }
+  .duree-dite b { font-weight: 460; font-size: clamp(5rem, 11.5vw, 12rem); line-height: .86; letter-spacing: -.06em; white-space: nowrap; margin-left: -.04em; } .duree-dite span { display: flex; align-items: baseline; gap: .7em; font-size: clamp(1.25rem, 1.8vw, 1.75rem); letter-spacing: -.025em; } .duree-dite b.mots { font-size: clamp(3.4rem, 6.6vw, 7rem); white-space: normal; }
+  .duree .duree-dite + .compris { grid-column: 8 / -1; align-self: end; } .duree .duree-dite + .compris li { font-size: clamp(1.25rem, 1.65vw, 1.7rem); }
+  .duree .onglets > button, .duree .onglets .copie span { font-size: 1.125rem; }
+  .duree .journee li { font-size: clamp(1rem, 1.2vw, 1.25rem); } .duree .journee .rail, .duree .journee ol { height: 84px; }
+  .duree .journee .dit { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+  .duree .montant { order: 2; grid-column: 8 / -1; align-self: center; justify-self: start; } .duree.sur-devis .journee { visibility: hidden; height: 0; margin-top: calc(-1 * clamp(30px, 4vw, 60px)); } .duree .agir { order: 1; grid-column: 1 / span 7; }
+}
 @media (max-width: 899px) {
   .debut-page { padding-top: 104px; } .debut-page .t-xl, .debut-page > :nth-child(2) { grid-column: 1 / -1; justify-self: start; }
   .fin-page .t-l, .fin-page > div { grid-column: 1 / -1; justify-self: start; } .suite-travail { justify-items: start; }

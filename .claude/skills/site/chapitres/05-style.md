@@ -51,5 +51,5 @@ Un seul point d'attention par écran, de l'espace, hiérarchie claire ; pas de p
 ---
 [← Table des matières](../SKILL.md)
 
-## Les prix : discrets (demande de Nicolas, 22 décembre 2026)
-« Ce qu'il faut surtout montrer, c'est le travail et pas le prix. » Un prix reste affiché, mais **jamais en grand** : au plus ~2,25 rem sur la page d'un projet (`.montant`, après la liste de ce qui est compris, à droite sur PC), ~1,3 rem pour les « dès … € » (`.ligne .des`, `.f-tete .des`). Styles dans `css/site-pages.css`. L'ancien prix géant (jusqu'à 18 rem) est abandonné.
+## Les prix : discrets, la durée en grand (demande de Nicolas, 22 décembre 2026)
+« Ce qu'il faut surtout montrer, c'est le travail et pas le prix. » Sur la page d'un projet, le prix (`.montant`) reste petit (~2,25 rem au plus). **Sur PC (≥ 900 px)**, c'est la durée (`.duree-dite`, lue dans `duree` : « Environ » / « 5 h 30 » / « ensemble ») qui répond en grand à « Combien de temps ensemble ? », avec ce qui est compris à droite et le prix en face du bouton. Sur téléphone et tablette : liste, puis petit prix (« nickel »). Page Tarifs : les « dès … € » gardent leur taille d'origine sur PC (Nicolas préférait). L'ancien prix géant est abandonné. Styles dans `css/site-pages.css`.
