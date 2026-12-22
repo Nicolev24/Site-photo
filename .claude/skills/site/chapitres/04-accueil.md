@@ -7,7 +7,7 @@ Fichiers : `index.html`, `js/site/accueil.js`, `js/site/ouverture.js`, `js/site/
 ## Ce que voit le visiteur, en 5 blocs
 1. **Ouverture** : la photo arrive floue puis nette, le nom passe **derrière** les mariés, le point suit la souris ou le doigt. « La lumière d'abord. », Réserver, Particulier / Commerce. Photos : `scenes/etincelles` (particuliers), `scenes/salon` (commerces).
 2. **Mon travail** : 3 photos (`travail`), celle du milieu devant. On touche → « Mon travail ».
-3. **Le déclic.** : la photo se fait au défilement, à la vitesse du doigt — lumière, détail (feuille d'érable en 3D ; buste du barbier pour les commerces), instant, couleurs. Quatre phrases (`declic`).
+3. **Le déclic.** : la photo se fait au défilement, à la vitesse du doigt — lumière, détail (feuille d'érable en 3D ; le barbier et son client, vus de dos, pour les commerces : `scenes/tondeuse*`, choisie par Nicolas le 22 décembre), instant, couleurs. Quatre phrases (`declic`).
 4. **La phrase** : « Vous préparez *un mariage*, *une séance photo* ou *un événement* ? » (`choix`). On touche un mot → la page du projet.
 5. **À vous** : portrait rond de Nicolas (→ Qui suis-je), Réserver (`fin`).
 

@@ -96,8 +96,8 @@
       debut: [16, -34, -34], courbe: [0.3, -0.2], onde: 1, ombre: 1,
     },
     commerces: {
-      n: "barbier", alt: "Le barbier dans son salon, les mains posées sur la tête d'un client", plan: 0.16,
-      boite: [0.20023, 0.13, 0.87478, 0.5], pivot: [0.5, 1], recadre: [0.06, 0.3, 0.8], ech: 1, seule: { pc: 0.9, tel: 1.24, x: 0.655, y: 0.55 }, bas: [0.56, 0.98],
+      n: "tondeuse", alt: "Le barbier, vu de dos, passe la tondeuse sur la nuque d'un client", plan: 0.65,
+      boite: [0.2, 0.11, 1, 0.66], pivot: [0.5, 1], recadre: [0.2, 0.07, 0.8], ech: 1, seule: { pc: 0.82, tel: 1.02, x: 0.68, y: 0.54 }, bas: [0.86, 0.995],
       debut: [0, -16, 0], courbe: [0, 0], onde: 0, ombre: 0,
     },
   };
