@@ -3,6 +3,7 @@
 Source de vérité des règles fixées par Nicolas. Ajouter les nouvelles en haut, avec la date.
 
 **22 décembre 2026** (nouveau site, **validé et mis en ligne** le même soir)
+- **L'admin** : dans le même style que le site, mais « en mode dashboard », d'après sa vidéo (Starloom : une feuille blanche qui se divise en cartes, chiffres qui montent, menu à gauche). On peut le **publier directement** sans maquette : « je suis le seul à le voir ».
 - **Pas de galerie sur le site.** « Je préfère montrer quelques photos avec des textes, de façon présentable, plutôt qu'une galerie avec plein de photos. » Et **ne jamais mélanger commerce et privé**.
 - **Pas de description sous les photos** (le texte alternatif pour Google et les malvoyants reste, invisible).
 - **Accueil court** : le détail va sur la page dédiée au sujet, pour qu'elle ait quelque chose à dire. Une info = une seule place.

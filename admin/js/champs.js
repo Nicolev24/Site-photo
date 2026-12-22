@@ -1,0 +1,50 @@
+/* ============================================================
+   ADMIN — les champs d'un formulaire, fabriqués à partir d'une liste (voir editeur.js).
+   Un champ connaît son chemin dans le contenu : « travail.particuliers.0.image ».
+   ============================================================ */
+(function () {
+  "use strict";
+  const A = window.A, F = window.F, { $, $$ } = F, C = (A.champs = {}); let n = 0;
+  C.lire = (o, c) => c.split(".").reduce((x, k) => x?.[k], o); C.ecrire = (o, c, v) => { const k = c.split("."), d = k.pop(); k.reduce((x, q) => (x[q] ??= {}), o)[d] = v; };
+  const el = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstElementChild; };
+  const grandir = (t) => { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; };
+
+  const texte = (q, o, change) => {
+    const id = "c" + ++n, v = C.lire(o, q.c) ?? "", long = q.t === "long", e = el(`<div class="c-champ"><label for="${id}">${F.t(q.n)}</label>${long ? `<textarea id="${id}" rows="2"></textarea>` : `<input id="${id}" type="${q.genre || "text"}"${q.place ? ` placeholder="${F.h(q.place)}"` : ""}>`}${q.max ? `<small class="c-compte"></small>` : ""}${q.aide ? `<small>${F.t(q.aide)}</small>` : ""}</div>`), i = $(long ? "textarea" : "input", e), k = $(".c-compte", e);
+    i.value = v; const suivre = () => { if (long) grandir(i); if (k) { k.textContent = `${i.value.length} sur ${q.max} conseillés`; k.classList.toggle("trop", i.value.length > q.max); } }; i.addEventListener("input", () => { C.ecrire(o, q.c, i.value); suivre(); change(q); }); requestAnimationFrame(suivre); e._montrer = suivre; return e;
+  };
+  const choix = (q, o, change) => { const id = "c" + ++n, e = el(`<div class="c-champ"><label for="${id}">${F.t(q.n)}</label><select id="${id}">${q.options(o).map(([v, t]) => `<option value="${F.h(v)}">${F.t(t)}</option>`).join("")}</select></div>`), s = $("select", e); s.value = String(C.lire(o, q.c) ?? ""); s.addEventListener("change", () => { C.ecrire(o, q.c, q.nombre ? +s.value : s.value); change(q); }); return e; };
+  const bascule = (q, o, change) => { const e = el(`<label class="c-bascule"><span>${F.t(q.n)}${q.aide ? `<small>${F.t(q.aide)}</small>` : ""}</span><input type="checkbox" role="switch"><i aria-hidden="true"></i></label>`), i = $("input", e); i.checked = !!C.lire(o, q.c); i.addEventListener("change", () => { if (i.checked) C.ecrire(o, q.c, true); else if (q.vide === "retirer") { const k = q.c.split("."), d = k.pop(); delete (k.length ? C.lire(o, k.join(".")) : o)[d]; } else C.ecrire(o, q.c, false); q.apres?.(o, i.checked); change(q, true); }); return e; };
+
+  /** Une photo : la changer, faire le point (la partie qui reste visible quand elle est recadrée), la décrire. */
+  const photo = (q, o, change, retirer) => {
+    const lire = () => C.lire(o, q.c) || {}, point = q.point !== false, e = el(`<div class="c-photo">${q.n ? `<p class="c-nom">${F.t(q.n)}</p>` : ""}<div class="c-cadre"${point ? ` role="slider" tabindex="0" aria-label="Faire le point : la partie de la photo qui reste visible" aria-valuemin="0" aria-valuemax="100"` : ""}><img alt="" draggable="false">${point ? `<svg viewBox="0 0 90 90" aria-hidden="true"><path d="M2 26V14A12 12 0 0 1 14 2h12M64 2h12a12 12 0 0 1 12 12v12M88 64v12a12 12 0 0 1-12 12H64M26 88H14A12 12 0 0 1 2 76V64"/></svg>` : ""}</div><div class="c-actions"><button class="a-bouton leger petit" type="button">${A.ico("photos")}<span>Changer</span></button>${retirer ? `<button class="a-rond" type="button" data-retirer aria-label="Retirer cette photo">${A.ico("croix")}</button>` : ""}</div></div>`), im = $("img", e), cadre = $(".c-cadre", e), af = $("svg", cadre);
+    const poser = () => { const p = lire(), [x, y] = String(p.position || "50% 50%").split(" ").map(parseFloat); if (af) { af.style.left = x + "%"; af.style.top = y + "%"; cadre.setAttribute("aria-valuenow", Math.round(y)); cadre.setAttribute("aria-valuetext", `${Math.round(x)} % de large, ${Math.round(y)} % de haut`); } }, montrer = () => { const p = lire(); im.onerror = () => { im.onerror = null; im.src = F.racine + p.image; }; im.src = p.image ? A.photos.vignette(p.image) : ""; poser(); }; montrer();
+    const viser = (x, y) => { C.ecrire(o, q.c + ".position", `${Math.round(F.borne(x, 0, 100))}% ${Math.round(F.borne(y, 0, 100))}%`); poser(); change(q); };
+    if (point) { let tient = false; const a = (ev) => { const r = cadre.getBoundingClientRect(); viser(((ev.clientX - r.left) / r.width) * 100, ((ev.clientY - r.top) / r.height) * 100); }; cadre.addEventListener("pointerdown", (ev) => { tient = true; cadre.setPointerCapture(ev.pointerId); a(ev); }); cadre.addEventListener("pointermove", (ev) => tient && a(ev)); ["pointerup", "pointercancel"].forEach((t) => cadre.addEventListener(t, () => (tient = false))); cadre.addEventListener("keydown", (ev) => { const d = { ArrowLeft: [-3, 0], ArrowRight: [3, 0], ArrowUp: [0, -3], ArrowDown: [0, 3] }[ev.key]; if (d) { ev.preventDefault(); const [x, y] = String(lire().position || "50% 50%").split(" ").map(parseFloat); viser(x + d[0], y + d[1]); } }); }
+    $(".c-actions button", e).addEventListener("click", async () => { const r = await A.photos.choisir(); if (!r) return; const p = { ...lire(), image: r[0].image }; if (q.alt !== false) p.alt = r[0].alt || ""; if (point) p.position = "50% 50%"; C.ecrire(o, q.c, p); montrer(); if (alt) $("input", alt).value = p.alt; change(q); }); $("[data-retirer]", e)?.addEventListener("click", retirer);
+    let alt; if (q.alt !== false) { alt = texte({ c: q.c + ".alt", n: "Description, pour Google (jamais affichée)", place: "Exemple : les mariés sous les confettis" }, o, change); e.append(alt); } return e;
+  };
+
+  /** Une liste : ranger, retirer, ajouter. q.champs = les champs d'une ligne ; q.simple = des textes seuls ; q.photos = des photos. */
+  const liste = (q, o, change) => {
+    const e = el(`<div class="c-liste${q.photos ? " photos" : ""}${q.simple ? " simple" : ""}">${q.n ? `<p class="c-nom">${F.t(q.n)}</p>` : ""}${q.aide ? `<small>${F.t(q.aide)}</small>` : ""}<div class="c-lignes"></div>${q.fixe ? "" : `<button class="a-bouton leger petit" type="button">${A.ico("plus")}<span>${F.t(q.ajouter || "Ajouter")}</span></button>`}</div>`), z = $(".c-lignes", e), plus = e.lastElementChild.tagName === "BUTTON" ? e.lastElementChild : null; let ouvert = -1;
+    const L = () => { let l = C.lire(o, q.c); if (!Array.isArray(l)) C.ecrire(o, q.c, (l = [])); return l; }, bouger = (i, d) => { const l = L(); [l[i], l[i + d]] = [l[i + d], l[i]]; if (ouvert === i) ouvert = i + d; else if (ouvert === i + d) ouvert = i; dessiner(); change(q); z.children[i + d]?.querySelector(`[data-d="${d}"]`)?.focus(); };
+    const outils = (i, t) => `<span class="c-outils">${i ? `<button type="button" data-d="-1" aria-label="Monter">${A.ico("haut")}</button>` : ""}${i < t - 1 ? `<button type="button" data-d="1" aria-label="Descendre">${A.ico("bas")}</button>` : ""}${q.fixe || t <= (q.min || 0) ? "" : `<button type="button" data-x aria-label="Retirer">${A.ico("croix")}</button>`}</span>`;
+    function dessiner() {
+      const l = L(), t = l.length; z.replaceChildren(...l.map((x, i) => {
+        const retirer = () => { l.splice(i, 1); ouvert = -1; dessiner(); change(q); }; let r;
+        if (q.simple) { r = el(`<div class="c-ligne"><input type="text" aria-label="${F.h(q.n)} ${i + 1}">${outils(i, t)}</div>`); $("input", r).value = x; $("input", r).addEventListener("input", (ev) => { l[i] = ev.target.value; change(q); }); }
+        else if (q.photos) { const sous = q.chemins ? { get p() { return { image: l[i] }; }, set p(v) { l[i] = v.image; } } : l; r = photo({ c: q.chemins ? "p" : String(i), n: q.noms?.[i], point: !q.chemins && q.point, alt: !q.chemins }, sous, change, q.fixe || t <= (q.min || 0) ? null : retirer); if (!q.fixe && t > 1) r.querySelector(".c-actions").insertAdjacentHTML("beforeend", outils(i, t).replace(/<button type="button" data-x[\s\S]*?<\/button>/, "")); }
+        else { const nom = () => F.t(q.resume(x) || "Nouveau"); r = el(`<div class="c-pli"><div class="c-barre"><button type="button" class="c-titre" aria-expanded="${i === ouvert}">${A.ico("chevron")}<span>${nom()}</span></button>${outils(i, t)}</div><div class="c-corps"><div></div></div></div>`); const corps = $(".c-corps > div", r), b = $(".c-titre", r); r.classList.toggle("ouvert", i === ouvert); corps.append(...C.fabriquer(q.champs, x, (s, tout) => { $("span", b).innerHTML = nom(); change(s, tout); if (tout) dessiner(); })); b.addEventListener("click", () => { const oui = !r.classList.contains("ouvert"); $$(".c-pli", z).forEach((y) => { y.classList.toggle("ouvert", y === r && oui); $(".c-titre", y).setAttribute("aria-expanded", String(y === r && oui)); }); ouvert = oui ? i : -1; if (oui) $$(".c-champ", r).forEach((y) => y._montrer?.()); }); }
+        $$("[data-d]", r).forEach((b) => b.addEventListener("click", () => bouger(i, +b.dataset.d))); $("[data-x]", r)?.addEventListener("click", retirer); return r;
+      })); if (plus) plus.hidden = t >= (q.max || 99);
+    }
+    plus?.addEventListener("click", async () => { const l = L(); if (q.photos) { const r = await A.photos.choisir({ plusieurs: true }); if (!r) return; r.slice(0, (q.max || 99) - l.length).forEach((p) => l.push(q.chemins ? p.image : { image: p.image, alt: p.alt || "", ...(q.point ? { position: "50% 50%" } : {}) })); } else if (q.simple) l.push(""); else { l.push(JSON.parse(JSON.stringify(q.neuf || {}))); ouvert = l.length - 1; } dessiner(); change(q); if (!q.photos) z.lastElementChild?.querySelector("input, textarea")?.focus(); });
+    dessiner(); return e;
+  };
+
+  const FABRIQUES = { texte, long: texte, choix, bascule, photo, liste, mot: (q) => el(`<p class="c-mot">${F.t(q.n)}</p>`) };
+  /** Fabrique les champs. change(champ, toutRefaire) est appelé à chaque modification. */
+  C.fabriquer = (champs, o, change) => champs.filter((q) => !q.si || q.si(o)).map((q) => { const e = FABRIQUES[q.t](q, o, change); if (q.l) e.style.setProperty("--l", q.l); return e; });
+})();

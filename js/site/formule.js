@@ -4,7 +4,7 @@
   "use strict";
   const F = window.F, { $, $$ } = F, petit = (t) => String(t || "").replace(/^./, (x) => x.toLowerCase());
   const heures = (t) => { const m = String(t).match(/(\d+) h ?(\d+)?/); return m ? +m[1] + (m[2] ? +m[2] / 60 : 0) : 0; };
-  let choisie, guet;
+  let choisie, guet, montree = -1;
 
   function montant(el, prix) {
     const n = prix.match(/^(\d+)\s*€$/); if (!n) { el.className = "montant texte"; el.innerHTML = `<span>${F.t(prix)}</span>`; el._n = null; return; }
@@ -31,13 +31,13 @@
       const moments = (p.moments || []).length && F0.every((f) => f.devis || f.couvre), cases = moments ? p.moments : max ? Array.from({ length: Math.ceil(max) }, (_, k) => `${k + 1} h`) : [], n = cases.length;
       ol.innerHTML = cases.map((c) => `<li>${F.t(c)}</li>`).join(""); ol.parentElement.style.setProperty("--n", n); if (!n) $(".journee").hidden = true;
       const poser = (k) => {
-        const f = (choisie = F0[k]); montant(m, f.prix); l.innerHTML = f.inclus.map((x) => `<li>${F.t(x)}</li>`).join(""); if (!F.calme && !F.apercu) l.animate([{ opacity: 0, filter: "blur(9px)" }, { opacity: 1, filter: "blur(0)" }], { duration: 420, easing: "cubic-bezier(.16,1,.3,1)" });
+        const f = (choisie = F0[k]); montree = k; montant(m, f.prix); l.innerHTML = f.inclus.map((x) => `<li>${F.t(x)}</li>`).join(""); if (!F.calme && !F.apercu) l.animate([{ opacity: 0, filter: "blur(9px)" }, { opacity: 1, filter: "blur(0)" }], { duration: 420, easing: "cubic-bezier(.16,1,.3,1)" });
         let a, b; if (moments && f.couvre) [a, b] = [f.couvre[0] / n, (f.couvre[1] + 1) / n]; else [a, b] = [0, f.devis ? 1 : heures(f.duree) / n];
         i.style.setProperty("--g", a * 100 + "%"); i.style.setProperty("--d", (1 - b) * 100 + "%"); $$("li", ol).forEach((c, q) => c.classList.toggle("oui", (q + 0.5) / n > a && (q + 0.5) / n < b)); dit.textContent = F.fr(`${f.nom} : ${petit(f.duree)}.`);
         cta.href = vers(`${p.titre} : ${f.nom}`); $(".cta-t i", cta).textContent = f.devis ? "Demander un devis" : "Réserver cette formule";
       };
-      const k0 = Math.max(0, F0.findIndex((f) => f.phare)), o = $("#choix"); F.onglets(o, F0.map((f, k) => ({ v: k, t: f.nom.replace(/^(Formule|Séance|Événement) /, "").replace(/^./, (x) => x.toUpperCase()) })), k0, (v) => poser(+v)); o.setAttribute("aria-label", "La formule");
-      guet = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { guet.disconnect(); poser(k0); } }, { threshold: 0.2 }); montant(m, F0[k0].prix.replace(/\d/g, "0")); guet.observe(m);
+      const k0 = F.apercu && F0[montree] ? montree : Math.max(0, F0.findIndex((f) => f.phare)), o = $("#choix"); F.onglets(o, F0.map((f, k) => ({ v: k, t: f.nom.replace(/^(Formule|Séance|Événement) /, "").replace(/^./, (x) => x.toUpperCase()) })), k0, (v) => poser(+v)); o.setAttribute("aria-label", "La formule");
+      guet = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { guet.disconnect(); poser(k0); } }, { threshold: 0.2 }); if (F.apercu) poser(k0); else { montant(m, F0[k0].prix.replace(/\d/g, "0")); guet.observe(m); }   // dans l'admin, le prix est montré tout de suite
     }
     $$("#formule .cta").forEach(F.magnetique); F.reveler();
     if ($("#recit")) await F.recit($("#recit"), p, d.recit[p.univers], (date) => vers(`${p.titre} : ${choisie.nom}`, date));

@@ -72,7 +72,7 @@
   F.choisirUnivers = (u) => {
     if (u === univers) return; univers = u; H.dataset.univers = u;
     try { localStorage.setItem(CLE_U, u); } catch (e) {}
-    const url = new URL(location); url.searchParams.set("pour", u); url.hash = ""; history.replaceState(null, "", url); F.adresse();
+    if (!("prive" in H.dataset)) { const url = new URL(location); url.searchParams.set("pour", u); url.hash = ""; history.replaceState(null, "", url); F.adresse(); }   // l'admin garde son adresse
     abonnes.forEach((f) => f(u));
   };
 
@@ -91,7 +91,7 @@
   H.classList.add("js"); F.adresse();
 
   /* ---------- Statistiques de visite (Cloudflare, anonymes, sans cookie) ---------- */
-  if (!F.apercu) addEventListener("load", async () => {
+  if (!F.apercu && !("prive" in H.dataset)) addEventListener("load", async () => {
     const jeton = (await F.lire("site.json").catch(() => ({}))).statistiques_cloudflare; if (!/^[0-9a-f]{32}$/i.test(jeton || "")) return;
     const t = document.createElement("script"); t.defer = true; t.src = "https://static.cloudflareinsights.com/beacon.min.js"; t.setAttribute("data-cf-beacon", JSON.stringify({ token: jeton })); document.head.append(t);
   });

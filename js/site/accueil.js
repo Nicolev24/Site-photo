@@ -15,7 +15,7 @@
     [["#titre", d.ouverture.titre], ["#t-travail", d.travail.titre], ["#fin-titre", d.fin.titre]].forEach(([s, t]) => { const e = $(s), v = F.fr(t); if (e.dataset.vu === v) return; e.dataset.vu = v; if (e.textContent.replace(/\s+/g, " ").trim() !== v.replace(/\s+/g, " ")) { const net = e.classList.contains("net"); e.textContent = v; if (e.dataset.decoupe) { delete e.dataset.decoupe; F.decouper(e); if (net) requestAnimationFrame(() => e.classList.add("net")); } } });
   }
   function trio() {
-    $("#trio").innerHTML = d.travail[F.univers()].slice(0, 3).map((p, i) => `<a href="${F.lien("travail")}" tabindex="${i === 1 ? 0 : -1}">${F.image(p.image, p.alt, { position: p.position, sizes: i === 1 ? "(max-width: 899px) 94vw, 40vw" : "(max-width: 899px) 47vw, 31vw" })}</a>`).join("");
+    $("#trio").innerHTML = d.travail[F.univers()].slice(0, 3).map((p, i) => `<a href="${F.lien("travail")}" tabindex="${i === 1 ? 0 : -1}" aria-label="${F.h(`Mon travail${p.alt ? ` : ${p.alt}` : ""}`)}">${F.image(p.image, p.alt, { position: p.position, sizes: i === 1 ? "(max-width: 899px) 94vw, 40vw" : "(max-width: 899px) 47vw, 31vw" })}</a>`).join("");
     F.reveler($("#travail"));
   }
   // La phrase : on touche ce qu'on prépare
