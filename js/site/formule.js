@@ -7,9 +7,9 @@
   let choisie, guet, montree = -1;
 
   function montant(el, prix) {
-    const n = prix.match(/^(\d+)\s*€$/); if (!n) { el.className = "montant texte"; el.innerHTML = `<span>${F.t(prix)}</span>`; el._n = null; return; }
+    const n = prix.match(/^(\d+)\s*€$/); if (!n) { el.className = "montant texte"; el.innerHTML = `<span>${F.t(prix)}</span>`; el._n = null; el.removeAttribute("aria-label"); return; }
     const c = [...n[1]]; if (el._n !== c.length) { el.className = "montant"; el.innerHTML = c.map(() => `<span class="c"><span>${[...Array(10).keys()].map((i) => `<i>${i}</i>`).join("")}</span></span>`).join("") + '<span style="margin-left:.14em">€</span>'; el._n = c.length; el.offsetWidth; }
-    el.setAttribute("aria-label", `${n[1]} euros`); $$(".c > span", el).forEach((s, i) => { s.style.transitionDelay = i * 55 + "ms"; s.style.transform = `translateY(${-c[i] * 0.8}em)`; });
+    el.setAttribute("aria-label", `${n[1]} euros`); $$(".c > span", el).forEach((s, i) => { s.style.transitionDelay = i * 55 + "ms"; s.style.transform = `translateY(${-c[i] * 1.2}em)`; });
   }
   const fiches = (titre, liste) => `<section class="recevez grille"><h2 class="t-l point">${F.t(titre)}</h2><ul>${liste.map((r) => `<li><p class="t-m">${F.t(r.titre)}</p><p>${F.t(r.texte)}</p></li>`).join("")}</ul></section>`;
 
@@ -17,7 +17,7 @@
     const d = await F.lire("tarifs.json"), id = document.body.dataset.projet, p = d.projets.find((x) => x.id === id) || d.projets[0], F0 = p.formules, f1 = F0.find((f) => !f.devis);
     const vers = (formule, date) => `${F.lien("contact")}?pour=${p.univers}${date ? `&date=${date}` : ""}&formule=${encodeURIComponent(formule)}`;
     $("#formule").innerHTML = `<header class="f-tete ouverture-courte" data-ton="sombre"><div class="photo">${F.image(p.photo.image, p.photo.alt, { position: p.photo.position, eager: true })}</div><div class="grille"><h1 class="t-xl point">${F.t(p.titre)}</h1><p class="corps monte">${F.t(p.promesse)}</p><p class="des monte">${F.t(f1 ? "dès " + f1.prix : "maquette offerte")}</p></div></header>
-      ${F0.length ? `<section class="duree grille" id="duree"><h2 class="t-l point">Combien de temps ensemble ?</h2><div id="choix"></div><p class="montant" role="text"></p><ul class="compris"></ul>
+      ${F0.length ? `<section class="duree grille" id="duree"><h2 class="t-l point">Combien de temps ensemble ?</h2><div id="choix"></div><ul class="compris"></ul><p class="montant" role="text"></p>
         <div class="journee"><div class="rail"><i></i></div><ol></ol><p class="dit" aria-live="polite"></p></div><div style="grid-column:1/-1">${F.cta("Réserver cette formule", F.lien("contact"))}</div></section>` : `<section class="duree grille"><h2 class="t-l point" style="grid-column:1/span 9">Un prix fixe, donné avant de commencer.</h2><p class="corps monte" style="grid-column:1/-1;margin-top:-1em">${F.t(`Il dépend de ${["", "une", "deux", "trois", "quatre", "cinq", "six", "sept", "huit"][(p.facteurs || []).length] || "plusieurs"} chose${(p.facteurs || []).length > 1 ? "s" : ""} :`)}</p><ul class="compris" style="grid-column:1/span 7">${(p.facteurs || []).map((x) => `<li>${F.t(x)}</li>`).join("")}</ul><div style="grid-column:1/-1">${F.cta("Recevoir ma maquette offerte", vers("Site web (devis)"))}</div></section>`}
       ${p.pendant ? `<div id="recit"></div>` : `${fiches("Ce que vous recevez", p.recevez)}${(p.exemples || []).length ? fiches("Par exemple", p.exemples) : ""}
       <section class="parcours grille" data-ton="sombre"><h2 class="t-l point">Du premier message au site</h2><ol>${(p.etapes || []).map((e, i) => `<li><p class="num">${i + 1}</p><p class="t-m">${F.t(e.titre)}</p><p>${F.t(e.texte)}</p></li>`).join("")}</ol></section>`}

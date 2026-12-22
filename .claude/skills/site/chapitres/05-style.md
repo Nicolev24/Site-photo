@@ -50,3 +50,6 @@ Un seul point d'attention par écran, de l'espace, hiérarchie claire ; pas de p
 
 ---
 [← Table des matières](../SKILL.md)
+
+## Les prix : discrets (demande de Nicolas, 22 décembre 2026)
+« Ce qu'il faut surtout montrer, c'est le travail et pas le prix. » Un prix reste affiché, mais **jamais en grand** : au plus ~2,25 rem sur la page d'un projet (`.montant`, après la liste de ce qui est compris, à droite sur PC), ~1,3 rem pour les « dès … € » (`.ligne .des`, `.f-tete .des`). Styles dans `css/site-pages.css`. L'ancien prix géant (jusqu'à 18 rem) est abandonné.
