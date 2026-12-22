@@ -18,7 +18,7 @@ html[data-ciel="dore"] { --ciel: #ffd9a8; } html[data-ciel="bleu"] { --ciel: #a9
 html { scroll-behavior: auto; }
 body.admin { font-size: .9375rem; line-height: 1.42; letter-spacing: -.008em; min-height: 100svh; }
 body.admin::before { content: ""; position: fixed; inset: 0 0 auto; height: 62vh; z-index: -1; pointer-events: none; background: radial-gradient(90% 100% at 62% -30%, color-mix(in srgb, var(--ciel) 72%, transparent), transparent 72%); transition: opacity .6s; }
-.admin button { font: inherit; color: inherit; } .admin h1, .admin h2, .admin h3, .admin p, .admin ul { margin: 0; padding: 0; } .admin ul { list-style: none; }
+:where(.admin) button { font: inherit; color: inherit; } .admin h1, .admin h2, .admin h3, .admin p, .admin ul { margin: 0; padding: 0; } .admin ul { list-style: none; }
 .admin :focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
 .ico { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .a-doux, .a-carte header p { color: var(--doux); } .a-vide { color: var(--doux); padding: 10px 0; } .admin .erreur { margin: 0; font-size: .9375rem; min-height: 0; color: var(--alerte); }

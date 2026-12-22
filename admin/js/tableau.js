@@ -28,8 +28,8 @@
   function aVoir(galeries) {
     const l = [], vus = (() => { try { return JSON.parse(memo("admin-coeurs", "{}")); } catch (e) { return {}; } })();
     (galeries || []).forEach((g) => {
-      const nom = g.name || g.title; if (!g.photoCount) l.push({ icone: "photos", t: `« ${nom} » est vide`, d: "La galerie est créée, mais les photos ne sont pas encore envoyées.", u: "../galerie-admin/" });
-      if (g.favoriteCount && g.favoriteCount !== vus[g.id]) l.push({ icone: "galeries", t: `${nom} : ${g.favoriteCount} coup${g.favoriteCount > 1 ? "s" : ""} de cœur`, d: vus[g.id] ? `${g.favoriteCount > vus[g.id] ? "+" : "−"}${Math.abs(g.favoriteCount - vus[g.id])} depuis ta dernière visite.` : "Le client a commencé sa sélection.", u: "../galerie-admin/", coeur: [g.id, g.favoriteCount] });
+      const nom = g.name || g.title; if (!g.photoCount) l.push({ icone: "photos", t: `« ${nom} » est vide`, d: "La galerie est créée, mais les photos ne sont pas encore envoyées.", u: "../galerie-admin/#" + encodeURIComponent(g.id) });
+      if (g.favoriteCount && g.favoriteCount !== vus[g.id]) l.push({ icone: "galeries", t: `${nom} : ${g.favoriteCount} coup${g.favoriteCount > 1 ? "s" : ""} de cœur`, d: vus[g.id] ? `${g.favoriteCount > vus[g.id] ? "+" : "−"}${Math.abs(g.favoriteCount - vus[g.id])} depuis ta dernière visite.` : "Le client a commencé sa sélection.", u: "../galerie-admin/#" + encodeURIComponent(g.id), coeur: [g.id, g.favoriteCount] });
     });
     const f = faits(); RAPPELS.filter((r) => !f.includes(r.id)).forEach((r) => l.push(r)); return l;
   }
@@ -69,7 +69,7 @@
     }
     function clients() {
       const l = galeries, n = l.reduce((t, g) => t + (g.photoCount || 0), 0), c = l.reduce((t, g) => t + (g.favoriteCount || 0), 0), avec = l.filter((g) => g.favoriteCount).length; A.badge("galeries", l.length ? String(l.length) : "");
-      $("#g-liste").innerHTML = l.length ? `<ul class="a-galeries">${l.slice(0, 5).map((g) => `<li><a href="../galerie-admin/"><i data-g="${F.h(g.id)}">${A.ico("photos")}</i><span><b>${F.t(g.name || "Sans nom")}</b><small>${F.t(g.title || ilYA(g.createdAt))}</small></span><span class="n">${A.nb(g.photoCount || 0)}<small>photo${g.photoCount > 1 ? "s" : ""}</small></span>${g.favoriteCount ? `<em class="coeur">♥ ${A.nb(g.favoriteCount)}</em>` : `<em class="${g.photoCount ? "ok" : "vide"}">${g.photoCount ? "En ligne" : "Vide"}</em>`}</a></li>`).join("")}</ul>` : `<p class="a-vide">Aucune galerie pour l'instant.</p>`;
+      $("#g-liste").innerHTML = l.length ? `<ul class="a-galeries">${l.slice(0, 5).map((g) => `<li><a href="../galerie-admin/#${encodeURIComponent(g.id)}"><i data-g="${F.h(g.id)}">${A.ico("photos")}</i><span><b>${F.t(g.name || "Sans nom")}</b><small>${F.t(g.title || ilYA(g.createdAt))}</small></span><span class="n">${A.nb(g.photoCount || 0)}<small>photo${g.photoCount > 1 ? "s" : ""}</small></span>${g.favoriteCount ? `<em class="coeur">♥ ${A.nb(g.favoriteCount)}</em>` : `<em class="${g.photoCount ? "ok" : "vide"}">${g.photoCount ? "En ligne" : "Vide"}</em>`}</a></li>`).join("")}</ul>` : `<p class="a-vide">Aucune galerie pour l'instant.</p>`;
       // une vraie photo de la galerie, la première
       l.slice(0, 5).filter((g) => g.photoCount).forEach((g) => A.galeries.detail(g.id).then((d) => { const p = d.photos?.[0], i = p && $(`#g-liste [data-g="${CSS.escape(g.id)}"]`); if (i) { const m = new Image(); m.alt = ""; m.onload = () => i.replaceChildren(m); m.src = A.galeries.photo(g, p.filename); } }).catch(() => {}));
       return [remplir("k-galeries", { v: l.length, sous: `${A.nb(n)} photo${n > 1 ? "s" : ""} livrée${n > 1 ? "s" : ""}` }), remplir("k-coeurs", { v: c, sous: avec ? `chez ${avec} client${avec > 1 ? "s" : ""}` : "pas encore de sélection" })];

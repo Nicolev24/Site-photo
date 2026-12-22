@@ -1,6 +1,6 @@
 # Espace client et galeries
 
-*Mis à jour : 8 décembre 2026 (nuit)*
+*Mis à jour : 22 décembre 2026*
 
 ## Pour le client
 - Nicolas envoie un **lien** `galerie/index.html?g=<jeton>` + un **mot de passe** (ex. « Pivoine-Sable-48 »).
@@ -24,7 +24,8 @@
 - Déploiement : `cd worker && npx wrangler deploy` (compte Cloudflare de Nicolas), **ou** dans le tableau de bord Cloudflare : Workers → `galerie-api` → Modifier le code → coller tout `worker/src/index.js` → Déployer (c'est ce que fait Nicolas). Pas de clé Cloudflare dans les sessions Claude : le formulaire de secret ne marche pas depuis son téléphone (déc. 2026).
 
 ## Admin des galeries
-`/galerie-admin/` : mot de passe = `ADMIN_PASSWORD` du Worker. Créer une galerie (mot de passe client généré), envoyer les photos, choisir la couverture (+ version HD), régénérer le lien, voir les favoris du client, e-mail prêt à envoyer. Même thème que l'admin du site.
+`/galerie-admin/` : mot de passe = `ADMIN_PASSWORD` du Worker. Créer une galerie (mot de passe client généré), envoyer les photos, choisir la couverture (+ version HD), régénérer le lien, voir les favoris du client, e-mail prêt à envoyer.
+**Même style que l'admin du site depuis le 22 décembre 2026** : cadre commun (`admin/js/cadre.js` : menu, icônes, messages ; `admin/tableau.css`), ce qui est propre aux galeries dans `galerie-admin/style.css`. Les galeries sont des **tuiles avec leur couverture** ; « Nouvelle galerie » ouvre une fenêtre ; `galerie-admin/#<identifiant>` ouvre directement une galerie (liens du tableau de bord). La mécanique (`app.js` : envoi, reprise, parties, mots de passe, couverture HD) n'a pas changé. Tous les identifiants HTML lus par `app.js` doivent rester dans `index.html`.
 
 ## Apparence (validée le 17 novembre 2026)
 - `galerie/theme.css` (après `galerie/style.css` et `css/entete.css`) :

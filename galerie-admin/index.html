@@ -1,207 +1,172 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr-BE" data-prive>
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="robots" content="noindex" />
-<title>Espace galeries — Nicolas Leveugle Photographie</title>
-<link rel="stylesheet" href="../css/style.css" />
-<link rel="stylesheet" href="../admin/admin.css?v=2" />
-<link rel="stylesheet" href="style.css?v=6" />
-<link rel="stylesheet" href="../admin/theme-pro.css?v=4" />
+<title>Galeries clients · Admin</title>
 <link rel="icon" href="../favicon.ico" sizes="48x48" />
 <link rel="icon" href="../icones/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="../icones/apple-touch-icon.png" />
 <link rel="manifest" href="../site.webmanifest" />
-<meta name="theme-color" content="#121214" />
-<script>try{if(localStorage.getItem("admin-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<meta name="theme-color" content="#ededf0" />
+<link rel="preload" href="../fonts/ronde.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="../css/site.css?v=2" />
+<link rel="stylesheet" href="../admin/tableau.css?v=2" />
+<link rel="stylesheet" href="style.css?v=7" />
+<script src="../js/site/lumiere.js?v=2"></script>
+<script src="../js/site/commun.js?v=2"></script>
 </head>
-<body class="theme-clair admin-pro">
-
-<header class="site-header">
-  <div class="container">
-    <a href="../index.html" class="logo">Nicolas Leveugle</a>
-    <span class="entete-actions"><span class="admin-badge">Galeries clients</span><button type="button" class="theme-toggle" aria-label="Passer en mode nuit" title="Mode nuit"><svg class="ico-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ico-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></span>
-  </div>
-</header>
+<body class="admin galeries">
 
 <!-- Connexion -->
-<section id="login-screen" class="container admin-section admin-login-card">
-  <h1>Connexion</h1>
-  <p class="lead">Mot de passe de l'espace galeries.</p>
-  <div class="admin-field">
-    <label for="password-input">Mot de passe</label>
+<main id="login-screen" class="a-entree">
+  <form id="login-form">
+    <p class="a-doux" id="login-heure"></p>
+    <h1>Tes galeries.</h1>
+    <label for="password-input">Mot de passe des galeries</label>
     <input type="password" id="password-input" autocomplete="current-password" />
-  </div>
-  <button id="login-btn" class="btn btn-primary">Se connecter</button>
-  <p id="login-error" class="admin-error" hidden></p>
-</section>
+    <button id="login-btn" class="a-bouton plein" type="submit"><span>Entrer</span></button>
+    <p id="login-error" class="erreur" role="alert" hidden></p>
+    <a class="a-lien" href="../admin/">Aller à l'admin du site</a>
+  </form>
+</main>
 
-<!-- Application -->
-<section id="app-screen" class="container admin-section admin-section-wide" hidden>
-  <div id="admin-status" class="admin-status" hidden></div>
+<!-- L'admin des galeries : même cadre que l'admin du site (admin/tableau.css, admin/js/cadre.js) -->
+<div class="a-cadre" id="app-screen" hidden>
+  <aside class="a-menu" id="menu" aria-label="Menu de l'admin">
+    <a class="a-logo" href="../admin/#tableau"><svg viewBox="0 0 90 90" aria-hidden="true"><path d="M2 26V14A12 12 0 0 1 14 2h12M64 2h12a12 12 0 0 1 12 12v12M88 64v12a12 12 0 0 1-12 12H64M26 88H14A12 12 0 0 1 2 76V64" /><circle cx="45" cy="45" r="13" /></svg><span>Nicolas Leveugle</span></a>
+    <nav id="menu-liste"></nav>
+    <div class="a-pied"><div class="a-nuit"><span>Mode nuit</span><button class="interrupteur" type="button" role="switch" aria-checked="false" aria-label="Mode nuit"><span class="rail"></span><span class="pouce"></span></button></div><div class="a-qui" id="qui"></div></div>
+  </aside>
 
-  <!-- Liste des galeries -->
-  <div id="view-list">
-    <div class="galerie-admin-topbar">
-      <h1>Galeries clients</h1>
-      <button id="logout-btn" class="btn-outline btn-small" type="button">Déconnexion</button>
+  <main class="a-scene">
+    <!-- Liste des galeries -->
+    <div id="view-list">
+      <header class="a-tete">
+        <div><h1><span>Galeries clients</span></h1><p id="liste-resume">Une galerie privée par client, un seul lien à partager</p></div>
+        <div class="a-outils"><button id="nouvelle-galerie" class="a-bouton plein" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg><span>Nouvelle galerie</span></button></div>
+      </header>
+      <div class="a-vue"><section class="a-carte" style="--l:12"><div id="galleries-list"></div></section></div>
     </div>
-    <p class="lead">Crée une galerie privée pour un client, envoie ses photos, partage-lui le lien.</p>
 
-    <div class="admin-card">
-      <h3 style="margin-top:0">Nouvelle galerie</h3>
-      <div class="admin-field-row">
-        <div class="admin-field"><label>Nom du client</label><input type="text" id="new-gallery-name" placeholder="Sophie &amp; Marc" /></div>
-        <div class="admin-field"><label>Titre (optionnel)</label><input type="text" id="new-gallery-title" placeholder="Mariage — 12 juillet 2026" /></div>
-      </div>
-      <div class="admin-field">
-        <label for="new-gallery-password">Mot de passe client</label>
-        <div class="mdp-ligne">
-          <input type="text" id="new-gallery-password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Proposé automatiquement" />
-          <button id="new-password-btn" class="btn-outline btn-small" type="button">Un autre</button>
-          <label class="mdp-sans"><input type="checkbox" id="new-gallery-nopass" /> Sans mot de passe</label>
+    <!-- Détail d'une galerie -->
+    <div id="view-detail" hidden>
+      <header class="a-tete">
+        <div><h1><span id="detail-name"></span></h1><p><button id="back-to-list-btn" class="a-lien" type="button">← Toutes les galeries</button> <span id="detail-title"></span></p></div>
+        <div class="a-outils">
+          <a id="voir-galerie" class="btn-outline" target="_blank" rel="noopener">Voir la galerie</a>
+          <button id="regenerate-link-btn" class="btn-outline" type="button">Régénérer le lien</button>
+          <button id="copy-link-btn" class="btn btn-primary" type="button">Copier le lien client</button>
         </div>
-        <p class="admin-hint" id="new-password-hint">Le client le tape pour retrouver ce shooting dans l'espace client. Tu peux le changer ; sinon celui-ci est utilisé.</p>
-      </div>
-      <button id="create-gallery-btn" class="btn btn-primary btn-small" type="button">+ Créer la galerie</button>
-    </div>
+      </header>
+      <div class="a-vue">
+        <section class="a-carte" style="--l:7">
+          <header><div><h2>Envoyer des photos</h2><p>En JPEG, en gardant les noms de fichiers</p></div></header>
+          <div class="g-reglages">
+            <div class="c-champ"><label for="envoi-qualite">Qualité</label>
+              <select id="envoi-qualite">
+                <option value="allegee">Allégée (2400 px) : choix des photos</option>
+                <option value="pleine">Pleine qualité : livraison finale</option>
+              </select></div>
+            <div class="c-champ"><label for="envoi-debit">Débit</label>
+              <select id="envoi-debit">
+                <option value="normal">Normal (2 à la fois)</option>
+                <option value="discret">Discret (1 à la fois, avec pauses)</option>
+              </select></div>
+            <div class="c-champ" id="envoi-partie-ligne" hidden><label for="envoi-partie">Dans la partie</label><select id="envoi-partie"></select></div>
+          </div>
+          <div id="drop-zone" class="galerie-dropzone" tabindex="0" role="button" aria-label="Choisir des photos à envoyer">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 9.5 12 4.5l5 5M4.5 15.5V17a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-1.5" /></svg>
+            <p><strong>Glisse tes photos ici</strong><br />ou touche pour les choisir</p>
+            <input type="file" id="file-input" accept="image/*" multiple hidden />
+          </div>
+          <div id="envoi-resume" class="envoi-resume" hidden>
+            <div class="envoi-resume-ligne">
+              <span id="envoi-texte" role="status"></span>
+              <span class="envoi-resume-actions">
+                <button type="button" id="envoi-pause" class="btn-outline btn-small">⏸ Pause</button>
+                <button type="button" id="envoi-relancer" class="btn-outline btn-small" hidden>Relancer les échecs</button>
+              </span>
+            </div>
+            <div class="envoi-barre"><span id="envoi-barre"></span></div>
+          </div>
+          <div id="upload-progress-list" class="galerie-upload-list"></div>
+          <details class="g-aide"><summary>Quelle qualité choisir ?</summary><p><strong>Allégée</strong> : rapide, parfaite pour que ta cliente choisisse. <strong>Discret</strong> laisse de la place à ta connexion. <strong>Pas de RAW</strong> : un navigateur ne sait pas les lire. Exporte en JPEG depuis Lightroom (qualité 80, côté long 2400 px, sRGB) sans changer les noms : c'est ce qui permet de retrouver ses favoris. 500 photos font environ 1 Go.</p></details>
+        </section>
 
-    <div id="galleries-list" class="admin-list" style="margin-top:32px"></div>
-  </div>
+        <section class="a-carte" id="acces-client-card" style="--l:5">
+          <header><div><h2>Accès client et invités</h2><p>Un seul lien pour tous</p></div></header>
+          <div class="c-champ"><label for="gallery-password">Mot de passe client</label><input type="text" id="gallery-password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Aucun mot de passe" /></div>
+          <div class="g-actions-ligne"><button id="gallery-password-propose" class="btn-outline btn-small" type="button">Proposer</button><button id="gallery-password-copy" class="btn-outline btn-small" type="button">Copier</button></div>
+          <label class="c-bascule"><span>Sans mot de passe</span><input type="checkbox" role="switch" id="gallery-nopass" /><i aria-hidden="true"></i></label>
+          <button id="gallery-password-save" class="btn btn-primary" type="button">Enregistrer le mot de passe</button>
+          <p class="admin-hint" id="gallery-password-hint"></p>
+          <details class="g-aide"><summary>Client ou invité ?</summary><p>Qui ouvre le lien choisit. <strong>Client</strong>, avec le mot de passe : il retrouve le shooting dans l'espace client et met des cœurs. <strong>Invité</strong> : il voit et télécharge, sans les cœurs.</p></details>
+        </section>
 
-  <!-- Détail d'une galerie -->
-  <div id="view-detail" hidden>
-    <button id="back-to-list-btn" class="btn-outline btn-small" type="button">← Retour aux galeries</button>
-    <div class="galerie-admin-topbar" style="margin-top:16px">
-      <div>
-        <h1 id="detail-name" style="margin-bottom:4px"></h1>
-        <p class="lead" id="detail-title" style="margin:0"></p>
-      </div>
-      <div class="galerie-admin-card-actions">
-        <button id="copy-link-btn" class="btn-outline btn-small" type="button">Copier le lien client</button>
-        <button id="regenerate-link-btn" class="btn-outline btn-small" type="button">Régénérer le lien</button>
-      </div>
-    </div>
-
-    <div class="admin-card" id="acces-client-card">
-      <h3 style="margin-top:0">Accès client et invités</h3>
-      <p class="admin-hint" style="margin:0 0 10px">Un seul lien. Qui l'ouvre choisit « client » (avec le mot de passe : il retrouve le shooting dans l'espace client et peut mettre des cœurs) ou « invité » (il voit et télécharge, sans les cœurs, et doit repasser par le lien).</p>
-      <div class="admin-field">
-        <label for="gallery-password">Mot de passe client</label>
-        <div class="mdp-ligne">
-          <input type="text" id="gallery-password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Aucun mot de passe" />
-          <button id="gallery-password-propose" class="btn-outline btn-small" type="button">Proposer</button>
-          <button id="gallery-password-copy" class="btn-outline btn-small" type="button">Copier</button>
-          <label class="mdp-sans"><input type="checkbox" id="gallery-nopass" /> Sans mot de passe</label>
-        </div>
-      </div>
-      <button id="gallery-password-save" class="btn btn-primary btn-small" type="button">Enregistrer le mot de passe</button>
-      <p class="admin-hint" id="gallery-password-hint" style="margin-top:8px"></p>
-    </div>
-
-    <div class="admin-card" id="couverture-card">
-      <h3 style="margin-top:0">Photo de couverture</h3>
-      <div class="couv-corps">
-        <div class="couv-apercu"><img id="couv-img" alt="" hidden /><span id="couv-vide">Aucune photo</span></div>
-        <div class="couv-infos">
+        <section class="a-carte" id="couverture-card" style="--l:4">
+          <header><div><h2>Photo de couverture</h2><p>Touche l'étoile d'une photo pour la changer</p></div></header>
+          <div class="couv-apercu"><img id="couv-img" alt="" hidden /><span id="couv-vide">Aucune photo</span></div>
           <p class="couv-etat" id="couv-etat">Ajoute des photos : la première sert de couverture.</p>
           <p class="couv-qualite" id="couv-qualite" hidden></p>
-          <div class="couv-actions">
+          <div class="g-actions-ligne">
             <button type="button" id="couv-hd-btn" class="btn btn-outline btn-small">Envoyer une version haute qualité</button>
             <button type="button" id="couv-hd-retirer" class="btn btn-outline btn-small" hidden>Retirer</button>
             <input type="file" id="couv-hd-input" accept="image/*" hidden />
           </div>
-          <p class="admin-hint">Pour changer de couverture, passe sur une photo ci-dessous et clique sur l'étoile ★.</p>
-        </div>
+        </section>
+
+        <section class="a-carte" id="parties-card" style="--l:4">
+          <header><div><h2>Parties de la galerie</h2><p>Des onglets au-dessus des photos : Cérémonie, Soirée…</p></div></header>
+          <div id="parties-liste" class="parties-liste"></div>
+          <div class="g-ajout"><input type="text" id="partie-nouvelle" maxlength="60" placeholder="Nom d'une partie" aria-label="Nom d'une nouvelle partie" /><button id="partie-ajouter" class="btn-outline" type="button">Ajouter</button></div>
+          <button id="parties-enregistrer" class="btn btn-primary" type="button" hidden>Enregistrer les parties</button>
+        </section>
+
+        <section class="a-carte" style="--l:4">
+          <header><div><h2>Un mot pour tes clients</h2><p>Sous la couverture, signé « Nicolas »</p></div></header>
+          <textarea id="gallery-message" rows="4" maxlength="1500" aria-label="Un mot pour tes clients" placeholder="Merci pour cette belle journée ! Prenez le temps de regarder les photos, et mettez un cœur sur vos préférées."></textarea>
+          <button id="save-message-btn" class="btn-outline" type="button">Enregistrer le mot</button>
+          <div class="g-email"><div class="c-champ"><label for="client-email-input">Envoyer le lien par e-mail</label><input type="email" id="client-email-input" placeholder="client@exemple.be" /></div><button id="send-email-btn" class="btn-outline" type="button">Préparer l'e-mail</button></div>
+        </section>
+
+        <section class="a-carte" style="--l:12">
+          <header><div><h2>Les photos</h2></div><div id="favoris-resume" class="favoris-resume"></div></header>
+          <div id="photos-filtres" class="a-filtres photos-filtres" hidden></div>
+          <div id="photos-deplacer" class="photos-deplacer" hidden>
+            <span id="photos-deplacer-compte"></span>
+            <label for="photos-deplacer-vers">Mettre dans</label>
+            <select id="photos-deplacer-vers"></select>
+            <button id="photos-deplacer-btn" class="btn btn-primary btn-small" type="button">Déplacer</button>
+            <button id="photos-deplacer-tout" class="btn-outline btn-small" type="button">Tout sélectionner</button>
+            <button id="photos-deplacer-annuler" class="btn-outline btn-small" type="button">Annuler</button>
+          </div>
+          <div id="photos-grid" class="galerie-photos-grid"></div>
+        </section>
       </div>
     </div>
+  </main>
+</div>
 
-    <div class="admin-card" id="parties-card">
-      <h3 style="margin-top:0">Parties de la galerie</h3>
-      <p class="admin-hint" style="margin:0 0 12px">Découpe la galerie en parties, comme les « sets » de Pixieset : par exemple <em>Employés</em> / <em>Formateurs</em>, ou <em>Préparatifs</em> / <em>Cérémonie</em> / <em>Séance couple</em> / <em>Soirée</em>. Ton client les voit en onglets au-dessus des photos. Sans partie, la galerie reste une seule grille.</p>
-      <div id="parties-liste" class="parties-liste"></div>
-      <div class="mdp-ligne parties-ajout">
-        <input type="text" id="partie-nouvelle" maxlength="60" placeholder="Nom d'une partie (ex. Cérémonie)" />
-        <button id="partie-ajouter" class="btn-outline btn-small" type="button">+ Ajouter</button>
-      </div>
-      <button id="parties-enregistrer" class="btn btn-primary btn-small" type="button" hidden>Enregistrer les parties</button>
-    </div>
-
-    <div class="admin-card carte-moitie">
-      <h3 style="margin-top:0">Envoyer le lien par email</h3>
-      <div class="admin-field-row">
-        <div class="admin-field"><label>Email du client</label><input type="email" id="client-email-input" placeholder="client@exemple.be" /></div>
-      </div>
-      <button id="send-email-btn" class="btn btn-primary btn-small" type="button">Envoyer par email</button>
-      <p class="admin-hint" style="margin-top:8px">Ouvre ton client email habituel, message pré-rempli (le mot de passe client y est ajouté) — il ne reste qu'à cliquer sur Envoyer.</p>
-    </div>
-
-    <div class="admin-card carte-moitie">
-      <h3 style="margin-top:0">Un mot pour tes clients</h3>
-      <p class="admin-hint" style="margin:0 0 10px">S'affiche sous la couverture de la galerie, signé « Nicolas ». Facultatif : laisse vide pour ne rien afficher.</p>
-      <div class="admin-field">
-        <textarea id="gallery-message" rows="4" maxlength="1500" placeholder="Merci pour cette belle journée ! J'ai pris plaisir à vous suivre… Prenez le temps de regarder les photos, et mettez un cœur sur vos préférées."></textarea>
-      </div>
-      <button id="save-message-btn" class="btn btn-primary btn-small" type="button">Enregistrer le mot</button>
-    </div>
-
-    <div class="admin-card envoi-options">
-      <div class="admin-field-row">
-        <div class="admin-field">
-          <label for="envoi-qualite">Qualité d'envoi</label>
-          <select id="envoi-qualite">
-            <option value="allegee">Allégée (2400 px) : choix des photos</option>
-            <option value="pleine">Pleine qualité : livraison finale</option>
-          </select>
-        </div>
-        <div class="admin-field">
-          <label for="envoi-debit">Débit</label>
-          <select id="envoi-debit">
-            <option value="normal">Normal (2 à la fois)</option>
-            <option value="discret">Discret (1 à la fois, avec pauses)</option>
-          </select>
-        </div>
-      </div>
-      <p class="admin-hint" style="margin:8px 0 0"><strong>Allégée</strong> = rapide et légère (parfait pour que la cliente choisisse). <strong>Discret</strong> = laisse de la place à ta connexion. <strong>Pas de fichiers RAW :</strong> un navigateur ne peut pas les lire. Exporte d'abord tes photos en JPEG (Lightroom : Exporter → JPEG, qualité 80, côté long 2400 px, sRGB), en gardant les noms de fichiers : c'est ce qui permet de retrouver ses favoris dans Lightroom. 500 photos ainsi font environ 1 Go.</p>
-    </div>
-
-    <div id="envoi-partie-ligne" class="envoi-partie-ligne" hidden>
-      <label for="envoi-partie">Envoyer les photos dans la partie</label>
-      <select id="envoi-partie"></select>
-    </div>
-    <div id="drop-zone" class="galerie-dropzone" tabindex="0" role="button">
-      <p><strong>Glisse des photos ici</strong><br />ou clique pour les choisir</p>
-      <input type="file" id="file-input" accept="image/*" multiple hidden />
-    </div>
-
-    <div id="envoi-resume" class="envoi-resume" hidden>
-      <div class="envoi-resume-ligne">
-        <span id="envoi-texte"></span>
-        <span class="envoi-resume-actions">
-          <button type="button" id="envoi-pause" class="btn-outline btn-small">⏸ Pause</button>
-          <button type="button" id="envoi-relancer" class="btn-outline btn-small" hidden>Relancer les échecs</button>
-        </span>
-      </div>
-      <div class="envoi-barre"><span id="envoi-barre"></span></div>
-    </div>
-    <div id="upload-progress-list" class="galerie-upload-list"></div>
-
-    <div id="favoris-resume" class="favoris-resume"></div>
-    <div id="photos-filtres" class="photos-filtres" hidden></div>
-    <div id="photos-deplacer" class="photos-deplacer" hidden>
-      <span id="photos-deplacer-compte"></span>
-      <label for="photos-deplacer-vers">Mettre dans</label>
-      <select id="photos-deplacer-vers"></select>
-      <button id="photos-deplacer-btn" class="btn btn-primary btn-small" type="button">Déplacer</button>
-      <button id="photos-deplacer-tout" class="btn-outline btn-small" type="button">Tout sélectionner</button>
-      <button id="photos-deplacer-annuler" class="btn-outline btn-small" type="button">Annuler</button>
-    </div>
-    <div id="photos-grid" class="galerie-photos-grid"></div>
+<!-- Nouvelle galerie -->
+<dialog class="a-dialogue g-nouvelle" id="dialogue-nouvelle" aria-labelledby="nouvelle-titre">
+  <header><h2 id="nouvelle-titre">Nouvelle galerie</h2><button class="a-rond" type="button" id="fermer-nouvelle" aria-label="Fermer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></svg></button></header>
+  <div class="e-champs">
+    <div class="c-champ"><label for="new-gallery-name">Nom du client</label><input type="text" id="new-gallery-name" placeholder="Sophie &amp; Marc" /></div>
+    <div class="c-champ"><label for="new-gallery-title">Titre, si tu veux</label><input type="text" id="new-gallery-title" placeholder="Mariage, 12 juillet 2027" /></div>
+    <div class="c-champ"><label for="new-gallery-password">Mot de passe client</label><div class="g-ajout"><input type="text" id="new-gallery-password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Proposé automatiquement" /><button id="new-password-btn" class="btn-outline" type="button">Un autre</button></div></div>
+    <label class="c-bascule"><span>Sans mot de passe</span><input type="checkbox" role="switch" id="new-gallery-nopass" /><i aria-hidden="true"></i></label>
+    <p class="admin-hint" id="new-password-hint">Le client le tape pour retrouver ce shooting dans l'espace client. Tu peux le changer ; sinon celui-ci est utilisé.</p>
+    <button id="create-gallery-btn" class="btn btn-primary" type="button">Créer la galerie</button>
   </div>
-</section>
+</dialog>
 
-<script src="app.js?v=3"></script>
-<script src="../admin/theme-toggle.js"></script>
+<div class="a-fond" id="fond"></div>
+<button class="a-ouvrir" id="ouvrir-menu" type="button" aria-controls="menu" aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
+<div class="a-message" id="message" role="status" aria-live="polite"></div>
+
+<script src="../admin/js/cadre.js?v=1"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

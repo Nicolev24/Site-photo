@@ -5,6 +5,7 @@
 // dans ce navigateur pour se reconnecter sans rien demander quand elle expire.
 
 const API_BASE = "https://galerie-api.nicoleveugle.workers.dev";
+let galerieVoulue = decodeURIComponent(location.hash.slice(1));
 const SESSION_KEY = "galerie-admin-session";
 const UPLOAD_CONCURRENCY = 3;
 const THUMB_MAX_DIMENSION = 700;
@@ -95,13 +96,15 @@ async function apiFetch(path, options = {}, dejaReessaye = false) {
 
 // ---------- Statut ----------
 
-const statusEl = document.getElementById("admin-status");
+// Le même message que l'admin du site, en bas de l'écran (admin/js/cadre.js).
 function showStatus(message, type) {
-  statusEl.textContent = message;
-  statusEl.className = `admin-status ${type}`;
-  statusEl.hidden = false;
-  if (type === "success") setTimeout(() => (statusEl.hidden = true), 4000);
+  window.A.dire(message.replace(/ ✓/g, ""), type === "error" ? "erreur" : type === "loading" ? "attente" : "");
 }
+const statusEl = {
+  set hidden(oui) {
+    if (oui) document.getElementById("message").classList.remove("vu");
+  },
+};
 
 // ---------- Écrans ----------
 
@@ -109,6 +112,17 @@ const loginScreen = document.getElementById("login-screen");
 const appScreen = document.getElementById("app-screen");
 const viewList = document.getElementById("view-list");
 const viewDetail = document.getElementById("view-detail");
+
+// La grande feuille se divise en cartes, comme dans l'admin du site.
+function diviser(vue) {
+  const z = vue.querySelector(".a-vue");
+  if (window.F.calme || document.hidden) return;
+  z.classList.add("bloc");
+  requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => z.classList.remove("bloc"), 90)));
+}
+
+document.getElementById("login-heure").innerHTML = window.F.aujourdhui();
+document.getElementById("login-form").addEventListener("submit", (e) => e.preventDefault());
 
 function showLoginScreen(message) {
   loginScreen.hidden = false;
@@ -120,14 +134,43 @@ function showLoginScreen(message) {
   }
 }
 
+let menuPose = false;
 function showApp() {
   loginScreen.hidden = true;
   appScreen.hidden = false;
+  if (menuPose) return;
+  menuPose = true;
+  window.A.poserMenu({
+    base: "../admin/",
+    actif: "galeries",
+    sortir: () => {
+      clearSession();
+      try {
+        localStorage.removeItem(MDP_KEY);
+      } catch {}
+      window.location.reload();
+    },
+  });
+  // toucher « Galeries clients » dans le menu ramène à la liste
+  document.querySelector('#menu-liste a[data-id="galeries"]').addEventListener("click", (e) => {
+    e.preventDefault();
+    showListView();
+  });
 }
+
+const dialogueNouvelle = document.getElementById("dialogue-nouvelle");
+document.getElementById("nouvelle-galerie").addEventListener("click", () => dialogueNouvelle.showModal());
+document.getElementById("fermer-nouvelle").addEventListener("click", () => dialogueNouvelle.close());
+dialogueNouvelle.addEventListener("click", (e) => {
+  if (e.target === dialogueNouvelle) dialogueNouvelle.close();
+});
 
 function showListView() {
   viewList.hidden = false;
   viewDetail.hidden = true;
+  if (location.hash) history.replaceState(null, "", location.pathname);
+  scrollTo(0, 0);
+  diviser(viewList);
   loadGalleries();
   if (!document.getElementById("new-gallery-password").value) proposerMotDePasseCreation();
 }
@@ -135,6 +178,8 @@ function showListView() {
 function showDetailView() {
   viewList.hidden = true;
   viewDetail.hidden = false;
+  scrollTo(0, 0);
+  diviser(viewDetail);
 }
 
 // ---------- Connexion ----------
@@ -152,14 +197,6 @@ document.getElementById("login-btn").addEventListener("click", async () => {
     err.textContent = e.message;
     err.hidden = false;
   }
-});
-
-document.getElementById("logout-btn").addEventListener("click", () => {
-  clearSession();
-  try {
-    localStorage.removeItem(MDP_KEY);
-  } catch {}
-  showLoginScreen();
 });
 
 document.getElementById("back-to-list-btn").addEventListener("click", showListView);
@@ -185,40 +222,70 @@ function clientLinkFor(token) {
 
 function renderGalleriesList(galleries) {
   const list = document.getElementById("galleries-list");
+  const photos = galleries.reduce((t, g) => t + (g.photoCount || 0), 0);
+  window.A.badge("galeries", galleries.length ? String(galleries.length) : "");
+  document.getElementById("liste-resume").textContent = galleries.length ? `${galleries.length} galerie${galleries.length > 1 ? "s" : ""}, ${photos.toLocaleString("fr-BE")} photo${photos > 1 ? "s" : ""}` : "Une galerie privée par client, un seul lien à partager";
   list.innerHTML = "";
   if (!galleries.length) {
-    list.innerHTML = `<p class="admin-hint">Aucune galerie pour l'instant.</p>`;
+    list.innerHTML = `<p class="a-vide">Aucune galerie pour l'instant. Touche « Nouvelle galerie » pour commencer.</p>`;
     return;
   }
-  const table = document.createElement("div");
-  table.className = "admin-card galerie-table";
-  table.setAttribute("role", "table");
-  table.innerHTML = `
-    <div class="g-tete" role="row">
-      <span>Client</span><span>Photos</span><span>Favoris</span><span>Accès client</span><span>Créée le</span><span></span>
-    </div>`;
+  const grille = document.createElement("div");
+  grille.className = "g-tuiles";
   galleries.forEach((g) => {
-    const dateLabel = new Date(g.createdAt).toLocaleDateString("fr-BE", { day: "numeric", month: "short", year: "numeric" });
-    const ligne = document.createElement("div");
-    ligne.className = "g-ligne";
-    ligne.setAttribute("role", "row");
-    ligne.innerHTML = `
-      <span class="g-client"><strong>${escapeHtml(g.name)}</strong>${g.title ? `<small>${escapeHtml(g.title)}</small>` : ""}</span>
-      <span class="g-nombre">${g.photoCount}</span>
-      <span class="${g.favoriteCount ? "g-favoris" : "g-faible"}">${g.favoriteCount ? `♥ ${g.favoriteCount}` : "–"}</span>
-      <span class="g-acces">${g.motdepasse ? `<code>${escapeHtml(g.motdepasse)}</code>` : `<span class="g-lien">Lien seul</span>`}</span>
-      <span class="g-date">${dateLabel}</span>
-      <span class="g-actions">
-        <button type="button" class="btn-outline btn-small f-open">Ouvrir</button>
+    const date = new Date(g.createdAt).toLocaleDateString("fr-BE", { day: "numeric", month: "short", year: "numeric" });
+    const tuile = document.createElement("article");
+    tuile.className = "g-tuile";
+    tuile.innerHTML = `
+      <button type="button" class="g-couv f-open" aria-label="Ouvrir la galerie ${escapeHtml(g.name).replace(/"/g, "&quot;")}">
+        ${window.A.ico("photos")}
+        <span><em>${g.photoCount ? `${g.photoCount} photo${g.photoCount > 1 ? "s" : ""}` : "Vide"}</em>${g.favoriteCount ? `<em class="coeur">♥ ${g.favoriteCount}</em>` : ""}</span>
+      </button>
+      <div><p class="g-nom"><strong>${escapeHtml(g.name)}</strong><small>${date}</small></p>
+      <p class="g-sous">${g.title ? `${escapeHtml(g.title)} · ` : ""}${g.motdepasse ? `<code title="Mot de passe client">${escapeHtml(g.motdepasse)}</code>` : "Lien seul"}</p></div>
+      <div class="g-actions">
+        <button type="button" class="btn btn-primary btn-small f-open">Ouvrir</button>
         <button type="button" class="btn-outline btn-small f-copy">Copier le lien</button>
-        <button type="button" class="admin-icon-btn danger f-delete">Supprimer</button>
-      </span>`;
-    ligne.querySelector(".f-open").addEventListener("click", () => openGallery(g.id, g.token, g.name, g.title));
-    ligne.querySelector(".f-copy").addEventListener("click", () => copyClientLink(g.token));
-    ligne.querySelector(".f-delete").addEventListener("click", () => deleteGallery(g.id, g.name));
-    table.appendChild(ligne);
+        <button type="button" class="a-rond danger f-delete" aria-label="Supprimer la galerie ${escapeHtml(g.name).replace(/"/g, "&quot;")}" title="Supprimer">${window.A.ico("corbeille")}</button>
+      </div>`;
+    tuile.querySelectorAll(".f-open").forEach((b) => b.addEventListener("click", () => openGallery(g.id, g.token, g.name, g.title)));
+    tuile.querySelector(".f-copy").addEventListener("click", () => copyClientLink(g.token));
+    tuile.querySelector(".f-delete").addEventListener("click", () => deleteGallery(g.id, g.name));
+    grille.appendChild(tuile);
+    if (g.photoCount) regardCouvertures.observe(Object.assign(tuile, { galerie: g }));
   });
-  list.appendChild(table);
+  list.appendChild(grille);
+  ouvrirDepuisAdresse(galleries);
+}
+
+// La couverture de chaque galerie, demandée seulement quand sa tuile arrive à l'écran.
+const regardCouvertures = new IntersectionObserver(
+  (entrees) =>
+    entrees.forEach(async (e) => {
+      if (!e.isIntersecting) return;
+      regardCouvertures.unobserve(e.target);
+      const g = e.target.galerie;
+      try {
+        const d = await apiFetch(`/api/admin/galleries/${g.id}`);
+        const fichier = d.couverture || (d.photos && d.photos[0] && d.photos[0].filename);
+        if (!fichier) return;
+        const img = new Image();
+        img.alt = "";
+        img.onload = () => e.target.querySelector(".g-couv > .ico").replaceWith(img);
+        img.src = photoUrl(g.token, fichier, "thumb");
+      } catch {
+        // sans couverture, la tuile garde son icône
+      }
+    }),
+  { rootMargin: "200px" }
+);
+
+// Le tableau de bord ouvre directement une galerie : galerie-admin/#<identifiant>
+// (lu une seule fois, à l'arrivée : ensuite, « Toutes les galeries » ramène bien à la liste)
+function ouvrirDepuisAdresse(galleries) {
+  const g = galerieVoulue && galleries.find((x) => x.id === galerieVoulue);
+  galerieVoulue = "";
+  if (g) openGallery(g.id, g.token, g.name, g.title);
 }
 
 async function copyClientLink(token) {
@@ -299,7 +366,8 @@ document.getElementById("create-gallery-btn").addEventListener("click", async ()
     document.getElementById("new-gallery-password").value = "";
     document.getElementById("new-gallery-nopass").checked = false;
     majCreationSansMotDePasse();
-    showStatus("Galerie créée ✓", "success"); // son mot de passe client apparaît sur sa carte
+    showStatus("Galerie créée ✓", "success"); // son mot de passe client apparaît sur sa tuile
+    dialogueNouvelle.close();
     proposerMotDePasseCreation();
     loadGalleries();
   } catch (e) {
@@ -335,6 +403,8 @@ async function openGallery(id, token, name, title) {
   currentGalleryName = name;
   document.getElementById("detail-name").textContent = name;
   document.getElementById("detail-title").textContent = title || "";
+  document.getElementById("voir-galerie").href = clientLinkFor(token);
+  history.replaceState(null, "", `#${encodeURIComponent(id)}`);
   document.getElementById("upload-progress-list").innerHTML = "";
   currentPhotoNames = [];
   document.getElementById("client-email-input").value = "";
@@ -364,6 +434,7 @@ document.getElementById("regenerate-link-btn").addEventListener("click", async (
     showStatus("Régénération du lien…", "loading");
     const { token } = await apiFetch(`/api/admin/galleries/${currentGalleryId}/regenerate-link`, { method: "POST" });
     currentGalleryToken = token;
+    document.getElementById("voir-galerie").href = clientLinkFor(token);
     showStatus("Nouveau lien généré ✓", "success");
   } catch (e) {
     showStatus(`Erreur : ${e.message}`, "error");
