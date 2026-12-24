@@ -11,7 +11,7 @@
 | `services.html` | **Tarifs** : choisir son projet (« dès … € »), ce qui est toujours compris, les questions. | `content/tarifs.json`, `content/pages/services.json` | `tarifs.js` |
 | `tarifs-mariage.html`, `tarifs-seance-photo.html`, `tarifs-evenement.html`, `tarifs-photos-commerce.html`, `tarifs-site-web.html` | Tout le détail d'**un projet** : prix et durée, puis Avant / Pendant / Après, ce qu'on reçoit. | `content/tarifs.json` ; la page dit lequel : `<body data-projet="mariage">` | `formule.js` + `scenes.js` |
 | `moi.html` | La personne, et le déclencheur à essayer. | `content/pages/moi.json` | `moi.js`, `essai.js` |
-| `contact.html` | Une phrase à compléter. Préremplie par `?formule=`, `?date=AAAA-MM-JJ`, `?liste=`, `?message=`. | `content/pages/contact.json`, `content/contact.json` | `contact.js` |
+| `contact.html` | **Une question à la fois**, avec des boutons : quoi → quelle formule (durée, petit prix) → quand (et ville) → où répondre (prénom, e-mail **ou** téléphone). Le site web saute la formule et la date. Préremplie (les questions déjà répondues sont sautées) par `?formule=`, `?date=AAAA-MM-JJ`, `?liste=`, `?message=`. | `content/pages/contact.json`, `content/contact.json` | `contact.js` |
 | `mentions-legales.html`, `confidentialite.html` | Textes légaux. | `content/pages/<page>.json` (`blocs` : titre, texte, liste) | `texte.js` |
 
 - **Menu, en-tête, pied** : écrits une seule fois dans `js/site/commun.js` (`LIENS`, `F.charpente`, `F.pied`).

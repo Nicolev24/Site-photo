@@ -46,3 +46,4 @@ Source de vérité des règles fixées par Nicolas. Ajouter les nouvelles en hau
 
 ---
 [← Table des matières](../SKILL.md)
+- **Contact, une question à la fois (24 décembre 2026, demande de Nicolas, d'après une vidéo : « chaque champ en plus est une raison de partir »)** : ne pas demander le budget en chiffres, le client **choisit sa formule** (prix en petit). Garder le style du site. L'ancienne « phrase à compléter » est abandonnée. Ne pas ajouter de champ obligatoire.
