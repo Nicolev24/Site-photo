@@ -148,10 +148,10 @@
       [[0, 0.17], [0.17, 0.47], [0.47, 0.74], [0.74, 0.97]].forEach(([a, b], i) => es[i].style.setProperty("--k", part(p, a, b).toFixed(3)));
     }
     function tour(now) {
-      id = 0; if (!vis || !obj) return; const dt = Math.min(0.05, (now - avant) / 1000 || 0.016); if (avant && now - avant > 46 && now - avant < 400 && ++lents === 12) obj.alleger(); avant = now;
-      const r = s.getBoundingClientRect(), b = borne(-r.top / Math.max(1, r.height - G.H)); if (Math.abs(b - but) > 1e-4) { elan.vers(borne((b - but) / dt * 9, -13, 13)); dernier = now; } else elan.vers(0); but = b;
+      id = 0; if (!vis || !obj) return; const dt = Math.min(0.05, (now - avant) / 1000 || 0.016); if (avant && now - avant > 30 && now - avant < 400 && ++lents > 7) { lents = 0; if (obj.o.dprMax > 0.8) obj.alleger(0.8); } avant = now;
+      const r = s.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) { avant = 0; if (p >= 0) return; } const b = borne(-r.top / Math.max(1, r.height - G.H)); if (Math.abs(b - but) > 1e-4) { elan.vers(borne((b - but) / dt * 9, -13, 13)); dernier = now; } else elan.vers(0); but = b;
       p = p < 0 ? but : p + (but - p) * (1 - Math.exp(-dt * 11)); if (Math.abs(p - but) < 2e-4) p = but;
-      const actif = now - dernier < 9000; fige = borne(fige + (actif ? dt * 1.6 : -dt * 0.9)); temps += dt * fige; peindre(temps);
+      const actif = now - dernier < (q.onde ? 5000 : 900); fige = borne(fige + (actif ? dt * 1.6 : -dt * 0.9)); temps += dt * fige; peindre(temps);
       if (actif || fige > 0.01) id = requestAnimationFrame(tour); else avant = 0;
     }
     let temps = 2; const reveiller = () => { dernier = performance.now(); if (vis && obj && !F.calme) id ||= requestAnimationFrame(tour); };
@@ -165,7 +165,7 @@
       if (obj === undefined) {
         obj = null;
         try {
-          const o = new window.Objectif(toile, { taps: 40, dprMax: 2, grain: 0.008 }), v = new V(o.gl);
+          const o = new window.Objectif(toile, { taps: 40, dprMax: 1.5, grain: 0.008 }), v = new V(o.gl);
           const [f] = await Promise.all([o.preparer({ cle: q.n, photo: `${F.racine}scenes/${q.n}.webp`, prof: `${F.racine}scenes/${q.n}-prof.webp` }), v.charger(`${F.racine}scenes/${q.n}-avant.webp`)]);
           vol = v; o.direct = true; o.montrer(f); obj = o; mesurer(); o.siPerdu = secours; if (F.calme) { p = 1; peindre(2); }
         } catch (e) { secours(); return; }

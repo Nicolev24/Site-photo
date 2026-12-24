@@ -207,19 +207,19 @@ const RONDS_V = `#version 300 es
       this.sale = false;
       this.visible = true;
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-      this.pFlou = programme(gl, FLOU.replace("__N__", String(this.o.taps)));
+      // le flou et les ronds de lumière ne se préparent que si une scène s'en sert (c'est long sur un vieil ordinateur)
       this.pFinal = programme(gl, FINAL);
       const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-      this.pRonds = (() => {
+      this.faireRonds = () => {
         const p = gl.createProgram();
         gl.attachShader(p, compiler(gl, gl.VERTEX_SHADER, RONDS_V)); gl.attachShader(p, compiler(gl, gl.FRAGMENT_SHADER, RONDS_F));
         gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
         const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
         for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); }
         return { p, u };
-      })();
+      };
       this.vao = gl.createVertexArray(); this.vaoRonds = gl.createVertexArray(); this.bRonds = gl.createBuffer();
       gl.bindVertexArray(this.vao); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
       gl.bindVertexArray(this.vaoRonds); gl.bindBuffer(gl.ARRAY_BUFFER, this.bRonds);
@@ -361,6 +361,7 @@ const RONDS_V = `#version 300 es
       if (flouUtile && sig !== this.sig) {
         this.sig = sig;
         gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbo); gl.viewport(0, 0, fl, fh);
+        this.pFlou ||= programme(gl, FLOU.replace("__N__", String(this.o.taps)));
         commun(this.pFlou, fl, fh);
         const portee = Math.max(0.02, Math.min(1, e.voile + e.ouv * Math.max(0, Math.max(e.plan, 1 - e.plan) - this.o.net)));
         gl.uniform1f(this.pFlou.u.uMax, portee * this.o.maxFlou * Math.max(fh, fl * 0.62)); gl.uniform1f(this.pFlou.u.uPortee, portee); gl.uniform1f(this.pFlou.u.uEclat, this.o.eclat);
@@ -382,7 +383,7 @@ const RONDS_V = `#version 300 es
       }
       if (!e.carte || Math.min(e.carte[2], e.carte[3]) > 1.5) gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.SCISSOR_TEST);
       if (this.nRonds && flouUtile && e.ronds > 0.01) {
-        const r = this.pRonds; gl.useProgram(r.p); gl.bindVertexArray(this.vaoRonds); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE_MINUS_DST_COLOR, gl.ONE);
+        const r = (this.pRonds ||= this.faireRonds()); gl.useProgram(r.p); gl.bindVertexArray(this.vaoRonds); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE_MINUS_DST_COLOR, gl.ONE);
         gl.activeTexture(gl.TEXTURE1); gl.uniform1i(r.u.uProf, 1);
         gl.uniform4fv(r.u.uCadre, cadre); gl.uniform2f(r.u.uTaille, l, h); gl.uniform1f(r.u.uPlan, e.plan); gl.uniform1f(r.u.uOuv, e.ouv); gl.uniform1f(r.u.uVoile, e.voile);
         gl.uniform1f(r.u.uNet, this.o.net); gl.uniform2f(r.u.uVue, e.vueX, e.vueY); gl.uniform1f(r.u.uMax, this.o.maxFlou * Math.max(h, l * 0.62)); gl.uniform1f(r.u.uTemps, e.temps); gl.uniform1f(r.u.uPart, e.ronds * e.expo); carte(r);
@@ -392,7 +393,7 @@ const RONDS_V = `#version 300 es
       if (this.apresDessin) this.apresDessin();
     }
     /** Mesure la fluidité et allège tout seul sur un appareil lent. */
-    alleger() { this.o.reduit = Math.max(0.28, this.o.reduit * 0.72); this.o.dprMax = Math.max(1, this.o.dprMax * 0.8); this.sig = ""; this.redessiner(); }
+    alleger(mini = 1) { this.o.reduit = Math.max(0.28, this.o.reduit * 0.72); this.o.dprMax = Math.max(mini, this.o.dprMax * 0.8); this.sig = ""; this.redessiner(); }
     surveiller() {
       new IntersectionObserver((es) => { this.visible = es[es.length - 1].isIntersecting; if (this.visible && this.enAttente) { this.enAttente = false; this.dessiner(); } }, { rootMargin: "20%" }).observe(this.toile);
       new ResizeObserver(() => this.redessiner()).observe(this.toile);

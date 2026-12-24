@@ -252,22 +252,15 @@ ul, ol { list-style: none; }
 /* ============================================================ OUVERTURE */
 .ouverture { position: relative; margin: var(--bord) var(--bord) 0; height: calc(100svh - 2 * var(--bord)); min-height: 560px; overflow: clip; border-radius: var(--r-carte); --fond: #ededf0; background: var(--fond-page, #ededf0); }
 html[data-lumiere="nuit"] .ouverture { --fond-page: #1c1c1f; }
-.ouverture .encre { position: absolute; inset: 0; width: 100%; height: 100%; }
 .volet { position: absolute; inset: 0; overflow: hidden; border-radius: var(--r-carte); }
 .volet-int { position: absolute; inset: 0; background: #1a0f08; }
-.volet-int > * { position: absolute; inset: 0; width: 100%; height: 100%; }
-.toile { transform: translateZ(0); }
-.ouverture.sans .volet-int::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(12, 10, 10, .58), rgba(12, 10, 10, .22) 34%, rgba(12, 10, 10, 0) 52%); }
-.volet-int > img { object-fit: cover; }
-.tiers { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
-.tiers i { position: absolute; background: rgba(243, 243, 245, .5); }
-.tiers i:nth-child(1) { left: 33.333%; top: 0; bottom: 0; width: 1px; } .tiers i:nth-child(2) { left: 66.666%; top: 0; bottom: 0; width: 1px; }
-.tiers i:nth-child(3) { top: 33.333%; left: 0; right: 0; height: 1px; } .tiers i:nth-child(4) { top: 66.666%; left: 0; right: 0; height: 1px; }
+.volet-int { overflow: hidden; } .volet-int .vue, .volet-int .ombre { position: absolute; inset: 0; } .volet-int .vue img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 50% 50%; }
+.volet-int .nom { position: absolute; left: 0; top: 0; width: 100%; }
 
 /* Le bas de la photo s'assombrit sous les textes */
 .ouverture-bas::before { content: ""; position: absolute; inset: -22vh 0 -160px; z-index: -1; pointer-events: none; background: linear-gradient(rgba(16, 8, 3, 0), rgba(16, 8, 3, .34) 34%, rgba(16, 8, 3, .6)); opacity: 0; transition: opacity .9s; }
 .prete .ouverture-bas::before { opacity: var(--voile-bas, .55); }
-.tete { transition: transform .5s var(--sortie), background-color .3s, color .3s, opacity .6s; } .ouvre .tete { opacity: 0; }
+.tete { transition: transform .5s var(--sortie), background-color .3s, color .3s, opacity .6s; }
 
 /* Le cadre de mise au point : quatre coins, vert quand c'est net */
 .af { position: absolute; left: 0; top: 0; width: 92px; height: 92px; margin: -46px 0 0 -46px; pointer-events: none; opacity: 0; color: #f3f3f5; z-index: 3; }
@@ -283,9 +276,6 @@ html[data-lumiere="nuit"] .ouverture { --fond-page: #1c1c1f; }
 .o-phrase { grid-column: 1 / span 5; margin-top: 1.05em; max-width: 25em; color: var(--doux); }
 .o-actions { grid-column: 9 / -1; grid-row: 1 / span 2; justify-self: end; display: grid; gap: 14px; justify-items: end; }
 .o-actions .ligne { display: flex; gap: 10px; }
-.astuce { position: absolute; left: 50%; bottom: clamp(20px, 2.6vw, 36px); transform: translateX(-50%); z-index: 4; color: rgba(243, 243, 245, .84); font-size: .875rem; white-space: nowrap; transition: opacity .5s; opacity: 0; display: flex; gap: 9px; align-items: center; pointer-events: none; }
-.astuce::before { content: ""; width: 15px; height: 15px; background: currentColor; -webkit-mask: var(--viseur) 50% / contain no-repeat; mask: var(--viseur) 50% / contain no-repeat; --viseur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M1.500 5V4A2.500 2.500 0 0 1 4 1.500h1M11 1.500h1A2.500 2.500 0 0 1 14.500 4v1M14.500 11v1a2.500 2.500 0 0 1-2.500 2.500h-1M5 14.500H4A2.500 2.500 0 0 1 1.500 12v-1'/%3E%3C/svg%3E"); }
-.astuce.vu { opacity: 1; }
 @media (max-width: 899px) {
   .ouverture-bas { bottom: calc(92px + env(safe-area-inset-bottom)); display: block; }
   .o-titre .t-l { font-size: clamp(2.1rem, 10.5vw, 3.3rem); }
@@ -294,7 +284,6 @@ html[data-lumiere="nuit"] .ouverture { --fond-page: #1c1c1f; }
   .o-actions { display: block; margin-top: 18px; justify-self: start; }
   .ouverture-bas { --voile-bas: 1; }
   .o-actions .ligne { display: none; }
-  .astuce { display: none; }
 }
 
 /* ============================================================ MON TRAVAIL (accueil) : trois tirages qui s'écartent, comme posés sur une table */
